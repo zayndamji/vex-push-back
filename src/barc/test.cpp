@@ -25,20 +25,6 @@ void barc::trackDistanceOverDefinedTime(Chassis &chassis, Odometry &odometry, in
   }
 }
 
-void barc::colorSortTest(Chassis &chassis) {
-  intake.setColorSortEnabled(true);
-  intake.setTaskEnabled(true);
-
-  toggle_clamp();
-  pros::delay(400);
-
-  intake.setDirection(barc::FORWARDS);
-  chassis.move(40);
-  pros::delay(8000);
-  chassis.move(0);
-  intake.setDirection(STOPPED);
-}
-
 void barc::trackDistanceDriverControl(Chassis &chassis, Odometry &odometry,
                                       pros::Controller &controller) {
   double sumOfDistance = 0;

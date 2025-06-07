@@ -1,4 +1,3 @@
-#include "arm.hpp"
 #include "chassis.hpp"
 #include "distance.hpp"
 #include "exitCondition.hpp"

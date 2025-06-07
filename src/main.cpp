@@ -1,5 +1,4 @@
 #include "main.h"
-#include "barc/arm.hpp"
 #include "barc/intake.hpp"
 #include "barc/log.hpp"
 #include "barc/test.hpp"
@@ -30,8 +29,6 @@ void initialize() {
 
   twoWheelOdometry.run();
   chassis.run();
-  intake.run();
-  arm.run();
 
   lvgl_screen_init();
 
@@ -90,14 +87,6 @@ void autonomous() {
   // if (matchType == SKILLS) {
   //   lateralPID = {12, 0, 44};
   // }
-
-  intake.setTaskEnabled(true);
-  intake.setColorSortEnabled(true);
-  intake.setUsingVelocity(true);
-  intake.setMaxRPM(600);
-
-  arm.setTaskEnabled(true);
-  arm.setEnabled(true);
 
   // testing drive around field
   // chassis.moveToPoint(0, 96, {.voltMax = 70, .voltMin = 5, .exitRange = 0.5}).waitUntilDone();
@@ -204,31 +193,6 @@ void autonomous() {
 
   // return;
 
-  if (matchType == SKILLS) {
-    intake.setMaxRPM(550);
-    skills();
-  } else if (autonType == AWP) {
-    solo_awp();
-  } else if (autonType == NEGATIVE && riskLevel == RUSH) {
-    negative_rush();
-  } else if (autonType == POSITIVE && riskLevel == RUSH && matchType == QUALS) {
-    positive_quals_2_goal();
-    // } else if (autonType == POSITIVE && riskLevel == RUSH && matchType == ELIMS) {
-    //   positive_rush();
-  } else if (autonType == POSITIVE && riskLevel == RUSH && color == RED) {
-    positive_rush_red();
-  } else if (autonType == POSITIVE && riskLevel == RUSH && color == BLUE) {
-    positive_rush_blue();
-  } else if (autonType == NEGATIVE && riskLevel == SAFE) {
-    negative_safe();
-  } else if (autonType == POSITIVE && riskLevel == SAFE && matchType == QUALS) {
-    positive_safe_quals();
-  } else if (autonType == POSITIVE && riskLevel == SAFE && matchType == ELIMS && color == RED) {
-    positive_safe_elims_red();
-  } else if (autonType == POSITIVE && riskLevel == SAFE && matchType == ELIMS && color == BLUE) {
-    positive_safe_elims_blue();
-  }
-
   logMessage(INFO, "Autonomous Duration: %.3lf seconds.\n", (overallStopwatch.get() / 1000.0));
 }
 
@@ -256,112 +220,18 @@ void opcontrol() {
   chassis.setMovementsEnabled(false);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
-  intake.setTaskEnabled(true);
-  intake.setColorSortEnabled(true);
-  intake.setUsingVelocity(false);
-
-  arm.setTaskEnabled(false);
-  arm.setEnabled(true);
-
   // leftDistanceOdometry.setEnabled(true);
   // rightDistanceOdometry.setEnabled(true);
   // twoWheelOdometry.setPose({-41, 0, 90}, false);
 
   // trackDistanceDriverControl(chassis, twoWheelOdometry, controller);
 
-  // int c = 0;
   uint32_t last = pros::c::millis();
   while (true) {
-    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
-      toggle_clamp();
-    }
-
-    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
-      toggle_doinker();
-    }
-
-    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
-      if (!yoinker_enabled) {
-        arm.setState(barc::SCORING_NEUTRAL);
-      }
-
-      toggle_yoinker();
-    }
-
-    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
-      bool newState = !intake.getColorSortEnabled();
-      intake.setTaskEnabled(newState);
-      intake.setColorSortEnabled(newState);
-      controller.rumble(".");
-    }
-
-    if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-      intake.setDirection(FORWARDS);
-    } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-      intake.setDirection(REVERSE);
-    } else {
-      intake.setDirection(STOPPED);
-    }
-
-    if (!intake.getColorSortEnabled()) {
-      intake.move();
-    }
-
-    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
-      arm.setEnabled(true);
-      arm.setState(arm.nextState());
-    }
-
-    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
-      ArmState newState = arm.prevState();
-      arm.setEnabled(true);
-      arm.setState(newState);
-    }
-
-    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
-      arm.setEnabled(true);
-      arm.setState(barc::ABOVE_LOADING);
-    }
-
-    if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-      arm.setEnabled(false);
-      arm.move(127);
-    } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
-      arm.setEnabled(false);
-      arm.move(-127);
-    } else {
-      if (!arm.isEnabled()) {
-        arm.move(0);
-      }
-    }
-
-    if (arm.isEnabled()) {
-      arm.moveArm();
-    }
-
     int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
     int leftX = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_X);
 
     chassis.arcade(leftY, leftX);
-
-    // twoWheelOdometry.updateUsingDistance();
-
-    // leftDistanceOdometry.updateOdometry({0, 48, 90});
-    // rightDistanceOdometry.updateOdometry({0, 48, twoWheelOdometry.getPose().theta + 90});
-
-    // printf("%lf, %d, %lf\n", intakeMotors.get_efficiency(), intakeMotors.get_current_draw(),
-    //        intakeMotors.get_power());
-
-    // if (intakeMotors.get_current_draw() > 2500) {
-    //   c++;
-    //   if (c >= 5) {
-    //     intake.setMaxRPM(0);
-    //     intake.setUsingVelocity(true);
-    //     printf("Ring, %d\n", c);
-    //   }
-    // } else {
-    //   c = 0;
-    // }
 
     pros::c::task_delay_until(&last, 10);
   }
