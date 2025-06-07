@@ -26,14 +26,14 @@ pros::MotorGroup rightMotors{{RIGHT_MOTOR_PORT_F, RIGHT_MOTOR_PORT_M, RIGHT_MOTO
                              pros::MotorGears::blue,
                              pros::MotorUnits::degrees};
 
-#define VERTICAL_PORT 6
+#define VERTICAL_PORT -6
 #define VERTICAL_WHEEL_DIAMETER 1.99
 #define VERTICAL_DISTANCE 0
 
 pros::Rotation vertical{VERTICAL_PORT};
 TrackingWheel verticalWheel{&vertical, VERTICAL_WHEEL_DIAMETER, VERTICAL_DISTANCE};
 
-#define HORIZONTAL_PORT 7
+#define HORIZONTAL_PORT -7
 #define HORIZONTAL_WHEEL_DIAMETER 1.99
 #define HORIZONTAL_DISTANCE 6.5
 
@@ -64,7 +64,7 @@ ExitCondition lateralLargeExit{2, 600};
 const float trackWidth = 11;
 const float wheelDiameter = 3.25;
 const float rpm = 450;
-const float slew = 15;
+const float slew = 10;
 
 Chassis chassis{
     leftMotors,       rightMotors,      trackWidth,       wheelDiameter, rpm,
