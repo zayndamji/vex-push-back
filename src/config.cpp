@@ -42,7 +42,7 @@ TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL
 
 #define IMU_PORT 5
 
-Inertial imu{IMU_PORT, 360};
+Inertial imu{IMU_PORT, 358.7};
 
 Odometry twoWheelOdometry{verticalWheel, horizontalWheel, imu, {}};
 
