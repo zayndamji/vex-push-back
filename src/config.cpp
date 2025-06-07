@@ -46,9 +46,9 @@ Inertial imu{IMU_PORT, 358.7};
 
 Odometry twoWheelOdometry{verticalWheel, horizontalWheel, imu, {}};
 
-PID lateralPID = {10.5, 0, 44};
+PID lateralPID = {9, 0, 50};
 PID curvePID{3, 0, 9};
-PID angularPID{1.7, 0, 8};
+PID angularPID{1.7, 0, 9};
 
 ExitCondition angularSmallExit{
     2,   // small error range, in degrees

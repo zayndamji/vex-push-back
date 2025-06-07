@@ -32,7 +32,7 @@ void initialize() {
 
   lvgl_screen_init();
 
-  currentLevel = barc::NOTHING;
+  currentLevel = barc::DEBUG;
 }
 
 /**
@@ -103,34 +103,35 @@ void autonomous() {
   // return;
 
   // testing basic movement
-  for (int i = 0; i < 2; i++) {
-    chassis.moveDistance(24, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.move(0);
-    pros::delay(1000);
-    Pose pose = twoWheelOdometry.getPose();
-    printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  }
-  chassis.turnToHeading(180).waitUntilDone();
-  return;
+  // for (int i = 0; i < 2; i++) {
+  //   chassis.moveDistance(24, {.voltMin = 10, .exitRange = 1, .angularCorrection = false})
+  //       .waitUntilDone();
+  //   chassis.move(0);
+  //   pros::delay(1000);
+  //   Pose pose = twoWheelOdometry.getPose();
+  //   printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+  // }
+  // chassis.turnToHeading(180).waitUntilDone();
+  // return;
 
   // testing turn to heading
-  // chassis.turnToHeading(90, {.exitRange = 0.5}).waitUntilDone();
-  // pros::delay(1000);
-  // Pose pose = twoWheelOdometry.getPose();
-  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  // chassis.turnToHeading(225, {.exitRange = 0.5}).waitUntilDone();
-  // pros::delay(1000);
-  // pose = twoWheelOdometry.getPose();
-  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  // chassis.turnToHeading(315, {.exitRange = 0.5}).waitUntilDone();
-  // pros::delay(1000);
-  // pose = twoWheelOdometry.getPose();
-  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  // chassis.turnToHeading(0, {.exitRange = 0.5}).waitUntilDone();
-  // pros::delay(1000);
-  // pose = twoWheelOdometry.getPose();
-  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  // return;
+  chassis.turnToHeading(90, {.exitRange = 0.5}).waitUntilDone();
+  pros::delay(1000);
+  Pose pose = twoWheelOdometry.getPose();
+  printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+  chassis.turnToHeading(225, {.exitRange = 0.5}).waitUntilDone();
+  pros::delay(1000);
+  pose = twoWheelOdometry.getPose();
+  printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+  chassis.turnToHeading(315, {.exitRange = 0.5}).waitUntilDone();
+  pros::delay(1000);
+  pose = twoWheelOdometry.getPose();
+  printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+  chassis.turnToHeading(0, {.exitRange = 0.5}).waitUntilDone();
+  pros::delay(1000);
+  pose = twoWheelOdometry.getPose();
+  printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+  return;
 
   // testing basic turns
   // chassis.turnToPoint(24, 24).waitUntilDone();
