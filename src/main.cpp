@@ -103,15 +103,15 @@ void autonomous() {
   // return;
 
   // testing basic movement
-  // for (int i = 0; i < 3; i++) {
-  //   chassis.moveDistance(24, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  //   chassis.move(0);
-  //   pros::delay(1000);
-  //   Pose pose = twoWheelOdometry.getPose();
-  //   printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  // }
-  // chassis.turnToHeading(180).waitUntilDone();
-  // return;
+  for (int i = 0; i < 2; i++) {
+    chassis.moveDistance(24, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.move(0);
+    pros::delay(1000);
+    Pose pose = twoWheelOdometry.getPose();
+    printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+  }
+  chassis.turnToHeading(180).waitUntilDone();
+  return;
 
   // testing turn to heading
   // chassis.turnToHeading(90, {.exitRange = 0.5}).waitUntilDone();
