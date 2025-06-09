@@ -14,17 +14,15 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 #define LEFT_MOTOR_PORT_M -9
 #define LEFT_MOTOR_PORT_B -8
 
-pros::MotorGroup leftMotors{{LEFT_MOTOR_PORT_F, LEFT_MOTOR_PORT_M, LEFT_MOTOR_PORT_B},
-                            pros::MotorGears::blue,
-                            pros::MotorUnits::degrees};
+pros::MotorGroup leftMotors{
+    {LEFT_MOTOR_PORT_F, LEFT_MOTOR_PORT_M, LEFT_MOTOR_PORT_B}, pros::MotorGears::blue, pros::MotorUnits::degrees};
 
 #define RIGHT_MOTOR_PORT_F 20
 #define RIGHT_MOTOR_PORT_M 19
 #define RIGHT_MOTOR_PORT_B 18
 
-pros::MotorGroup rightMotors{{RIGHT_MOTOR_PORT_F, RIGHT_MOTOR_PORT_M, RIGHT_MOTOR_PORT_B},
-                             pros::MotorGears::blue,
-                             pros::MotorUnits::degrees};
+pros::MotorGroup rightMotors{
+    {RIGHT_MOTOR_PORT_F, RIGHT_MOTOR_PORT_M, RIGHT_MOTOR_PORT_B}, pros::MotorGears::blue, pros::MotorUnits::degrees};
 
 #define VERTICAL_PORT -6
 #define VERTICAL_WHEEL_DIAMETER 1.99
@@ -66,7 +64,6 @@ const float wheelDiameter = 3.25;
 const float rpm = 450;
 const float slew = 10;
 
-Chassis chassis{
-    leftMotors,       rightMotors,      trackWidth,       wheelDiameter, rpm,
-    twoWheelOdometry, lateralPID,       angularPID,       curvePID,      lateralLargeExit,
-    lateralSmallExit, angularLargeExit, angularSmallExit, slew};
+Chassis chassis{leftMotors,       rightMotors,      trackWidth,       wheelDiameter, rpm,
+                twoWheelOdometry, lateralPID,       angularPID,       curvePID,      lateralLargeExit,
+                lateralSmallExit, angularLargeExit, angularSmallExit, slew};

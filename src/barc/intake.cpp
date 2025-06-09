@@ -66,9 +66,7 @@ void Intake::move() {
 
 bool Intake::getColorSortEnabled() { return colorSortEnabled; }
 
-void Intake::setColorSortEnabled(bool colorSortEnabled) {
-  this->colorSortEnabled = colorSortEnabled;
-}
+void Intake::setColorSortEnabled(bool colorSortEnabled) { this->colorSortEnabled = colorSortEnabled; }
 
 bool Intake::getUsingVelocity() { return usingVelocity; }
 
@@ -170,8 +168,8 @@ void Intake::colorSort() {
 
       logMessage(TRACE, "Ring type %d is above optical sensor\n", current_color);
       double rotations = motors.get_position();
-      while (direction == FORWARDS && std::abs(motors.get_position() - rotations) < 120 &&
-             current_color != color && colorSortEnabled) {
+      while (direction == FORWARDS && std::abs(motors.get_position() - rotations) < 120 && current_color != color &&
+             colorSortEnabled) {
         if (usingVelocity) {
           motors.move_velocity(maxRPM);
         } else {

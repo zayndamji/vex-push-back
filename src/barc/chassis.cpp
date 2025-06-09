@@ -15,15 +15,13 @@
 
 using namespace barc;
 
-Chassis::Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors, float trackWidth,
-                 float wheelDiameter, float rpm, Odometry &odometry, PID &lateralPID,
-                 PID &angularPID, PID &curvePID, ExitCondition &lateralLargeExit,
-                 ExitCondition &lateralSmallExit, ExitCondition &angularLargeExit,
+Chassis::Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors, float trackWidth, float wheelDiameter,
+                 float rpm, Odometry &odometry, PID &lateralPID, PID &angularPID, PID &curvePID,
+                 ExitCondition &lateralLargeExit, ExitCondition &lateralSmallExit, ExitCondition &angularLargeExit,
                  ExitCondition &angularSmallExit, float slew)
-    : leftMotors(leftMotors), rightMotors(rightMotors), trackWidth(trackWidth),
-      wheelDiameter(wheelDiameter), rpm(rpm), odometry{odometry}, lateralPID(lateralPID),
-      curvePID(curvePID), angularPID(angularPID), lateralLargeExit(lateralLargeExit),
-      lateralSmallExit(lateralSmallExit), angularLargeExit(angularLargeExit),
+    : leftMotors(leftMotors), rightMotors(rightMotors), trackWidth(trackWidth), wheelDiameter(wheelDiameter),
+      rpm(rpm), odometry{odometry}, lateralPID(lateralPID), curvePID(curvePID), angularPID(angularPID),
+      lateralLargeExit(lateralLargeExit), lateralSmallExit(lateralSmallExit), angularLargeExit(angularLargeExit),
       angularSmallExit(angularSmallExit), slew(slew){};
 
 void Chassis::setMovementsEnabled(bool enabled) {
@@ -45,8 +43,7 @@ Chassis &Chassis::moveDistance(float distance, Movement movement, float startX, 
   return moveDistance(distance, movement, startX, startY, odometry.getPose().theta);
 }
 
-Chassis &Chassis::moveDistance(float distance, Movement movement, float startX, float startY,
-                               float startTheta) {
+Chassis &Chassis::moveDistance(float distance, Movement movement, float startX, float startY, float startTheta) {
   movement.type = MOVE_TO_POINT;
   movement.distance = distance;
   movement.x = startX + movement.distance * sin(degToRad(startTheta));
@@ -158,8 +155,7 @@ void Chassis::runMovement(Movement movement) {
 
   chassis.move(0);
   logMessage(DEBUG, "Movement id %d time: %.3lf seconds.\n", id, (movementWatch.get() / 1000.0));
-  logMessage(DEBUG, "Movement id %d overall time: %.3lf seconds.\n", id,
-             (overallStopwatch.get() / 1000.0));
+  logMessage(DEBUG, "Movement id %d overall time: %.3lf seconds.\n", id, (overallStopwatch.get() / 1000.0));
 }
 
 void Chassis::run() {
@@ -208,8 +204,7 @@ void Chassis::moveToPointInternal(Movement movement) {
   logMessage(DEBUG, "Starting movement to %f, %f\n", movement.x, movement.y);
 
   // main loop
-  while (!timer.isDone() &&
-         ((!lateralSmallExit.getExit() && !lateralLargeExit.getExit()) || !close) &&
+  while (!timer.isDone() && ((!lateralSmallExit.getExit() && !lateralLargeExit.getExit()) || !close) &&
          movementsEnabled) {
     // update position
     const Pose pose = odometry.getPose(true, true);
@@ -228,8 +223,8 @@ void Chassis::moveToPointInternal(Movement movement) {
     }
 
     // motion chaining
-    const bool side = (pose.y - target.y) * -sin(target.theta) <=
-                      (pose.x - target.x) * cos(target.theta) + movement.exitRange;
+    const bool side =
+        (pose.y - target.y) * -sin(target.theta) <= (pose.x - target.x) * cos(target.theta) + movement.exitRange;
     if (prevSide == std::nullopt)
       prevSide = side;
     const bool sameSide = side == prevSide;
@@ -289,8 +284,7 @@ void Chassis::moveToPointInternal(Movement movement) {
 
     if (movement.driveClamping) {
       if (distTarget < (distanceTraveled / 4.0)) {
-        logMessage(TRACE, "Clamping speed within %lf inches to %lf cV.\n", (distanceTraveled / 3.0),
-                   distTarget * 4);
+        logMessage(TRACE, "Clamping speed within %lf inches to %lf cV.\n", (distanceTraveled / 3.0), distTarget * 4);
         lateralOut = std::clamp(lateralOut, -distTarget * 4, distTarget * 4);
         if (movement.forwards) {
           if (lateralOut < 0 && lateralOut > -15)
@@ -319,8 +313,7 @@ void Chassis::moveToPointInternal(Movement movement) {
       rightPower /= ratio;
     }
 
-    logMessage(TRACE, " | pow-%f, %f | dist-%f | pos-%f, %f\n", leftPower, rightPower, distTarget,
-               pose.x, pose.y);
+    logMessage(TRACE, " | pow-%f, %f | dist-%f | pos-%f, %f\n", leftPower, rightPower, distTarget, pose.x, pose.y);
 
     // if (fabs(leftPower) < 1.5 && fabs(rightPower) < 1.5)
     //   break;
@@ -353,8 +346,7 @@ void Chassis::turnToPointInternal(Movement movement) {
   angularPID.reset();
 
   // main loop
-  while (!timer.isDone() && !angularLargeExit.getExit() && !angularSmallExit.getExit() &&
-         movementsEnabled) {
+  while (!timer.isDone() && !angularLargeExit.getExit() && !angularSmallExit.getExit() && movementsEnabled) {
     // update variables
     Pose pose = odometry.getPose();
     pose.theta = (movement.forwards) ? fmod(pose.theta, 360) : fmod(pose.theta - 180, 360);
@@ -408,10 +400,8 @@ void Chassis::turnToPointInternal(Movement movement) {
 
     if (movement.turnClamping) {
       if (std::abs(deltaTheta) < (distanceTraveled / 2)) {
-        logMessage(TRACE, "Clamping speed within %lf inches to %lf cV.\n", (distanceTraveled / 2),
-                   deltaTheta * 2);
-        motorPower =
-            std::clamp(motorPower, -std::abs(deltaTheta) * 2.0, std::abs(deltaTheta) * 2.0);
+        logMessage(TRACE, "Clamping speed within %lf inches to %lf cV.\n", (distanceTraveled / 2), deltaTheta * 2);
+        motorPower = std::clamp(motorPower, -std::abs(deltaTheta) * 2.0, std::abs(deltaTheta) * 2.0);
         if (motorPower < 0 && motorPower > -5)
           motorPower = -5;
         else if (motorPower > 0 && motorPower < 5)
@@ -454,8 +444,7 @@ void Chassis::turnToHeadingInternal(Movement movement) {
   angularPID.reset();
 
   uint32_t last = pros::c::millis();
-  while (!timer.isDone() && !angularLargeExit.getExit() && !angularSmallExit.getExit() &&
-         movementsEnabled) {
+  while (!timer.isDone() && !angularLargeExit.getExit() && !angularSmallExit.getExit() && movementsEnabled) {
     // update variables
     Pose pose = odometry.getPose();
     targetTheta = movement.theta;
@@ -478,8 +467,7 @@ void Chassis::turnToHeadingInternal(Movement movement) {
     // motion chaining
     if ((movement.voltMin != 0 || movement.exitRange != 0) && fabs(deltaTheta) < movement.exitRange)
       break;
-    if ((movement.voltMin != 0 || movement.exitRange != 0) &&
-        sgn(deltaTheta) != sgn(prevDeltaTheta))
+    if ((movement.voltMin != 0 || movement.exitRange != 0) && sgn(deltaTheta) != sgn(prevDeltaTheta))
       break;
 
     // calculate the speed
@@ -503,8 +491,7 @@ void Chassis::turnToHeadingInternal(Movement movement) {
 
     if (movement.turnClamping) {
       if (std::abs(deltaTheta) < (distanceTraveled / 2.0)) {
-        logMessage(TRACE, "Clamping speed within %lf inches to %lf cV.\n", (distanceTraveled / 2.0),
-                   deltaTheta * 2);
+        logMessage(TRACE, "Clamping speed within %lf inches to %lf cV.\n", (distanceTraveled / 2.0), deltaTheta * 2);
         motorPower = std::clamp(motorPower, -std::abs(deltaTheta) * 2, std::abs(deltaTheta) * 2);
         if (motorPower < 0 && motorPower > -10)
           motorPower = -10;

@@ -36,8 +36,8 @@ void Odometry::updateUsingDistance() {
   for (int i = 0; i < distanceSensors.size(); i++) {
     Pose p = distanceSensors.at(i)->updateOdometry(getPose());
     if (p.x != infinityf()) {
-      logMessage(DEBUG, "Setting pose to {%f, %f} (distance %d) (old pose %.2f, %.2f, %.2f)\n", p.x,
-                 p.y, i, getPose().x, getPose().y, getPose().theta);
+      logMessage(DEBUG, "Setting pose to {%f, %f} (distance %d) (old pose %.2f, %.2f, %.2f)\n", p.x, p.y, i,
+                 getPose().x, getPose().y, getPose().theta);
       setPose({p.x, p.y, getPose().theta}, false);
     }
   }

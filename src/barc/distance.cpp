@@ -8,8 +8,7 @@
 using namespace barc;
 
 DistanceOdometry::DistanceOdometry(pros::Distance &distance, float distanceSensorHeadingOffset,
-                                   float distanceFromLadderToCenter,
-                                   float distanceBetweenCenterAndSensor)
+                                   float distanceFromLadderToCenter, float distanceBetweenCenterAndSensor)
     : distance(distance), distanceSensorHeadingOffset(distanceSensorHeadingOffset),
       distanceFromLadderToCenter(distanceFromLadderToCenter),
       distanceBetweenCenterAndSensor(distanceBetweenCenterAndSensor) {
@@ -37,8 +36,7 @@ float DistanceOdometry::validReading(Pose currentPose) {
 
   float distanceSensorReading = distance.get_distance();
   float angledDistanceToLadder = mmToIn(distanceSensorReading);
-  float distanceToLadder =
-      (distanceBetweenCenterAndSensor + angledDistanceToLadder) * cosf(degToRad(angleDiff));
+  float distanceToLadder = (distanceBetweenCenterAndSensor + angledDistanceToLadder) * cosf(degToRad(angleDiff));
 
   // check that distance to ladder isn't more than 36 inches
   if (distanceToLadder > 36)

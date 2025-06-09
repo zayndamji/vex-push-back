@@ -3,8 +3,7 @@
 
 using namespace barc;
 
-TrackingWheel::TrackingWheel(pros::Rotation *rotation, float diameter, float distance,
-                             float gearRatio)
+TrackingWheel::TrackingWheel(pros::Rotation *rotation, float diameter, float distance, float gearRatio)
     : rotation(rotation), diameter(diameter), distance(distance), gearRatio(gearRatio) {
   rotation->set_data_rate(5);
 }
@@ -23,8 +22,7 @@ float TrackingWheel::getOffset() { return distance; }
 
 float TrackingWheel::getDistanceTraveled() {
   if (this->rotation != nullptr) {
-    return (float(this->rotation->get_position()) * this->diameter * M_PI / 36000) /
-           this->gearRatio;
+    return (float(this->rotation->get_position()) * this->diameter * M_PI / 36000) / this->gearRatio;
   } else if (this->motors != nullptr) {
     std::vector<pros::MotorGears> gearsets = this->motors->get_gearing_all();
     std::vector<double> positions = this->motors->get_position_all();

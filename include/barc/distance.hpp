@@ -10,8 +10,8 @@ namespace barc {
 
 class DistanceOdometry {
 public:
-  DistanceOdometry(pros::Distance &distance, float distanceSensorHeadingOffset,
-                   float distanceFromLadderToCenter, float distanceBetweenCenterAndSensor);
+  DistanceOdometry(pros::Distance &distance, float distanceSensorHeadingOffset, float distanceFromLadderToCenter,
+                   float distanceBetweenCenterAndSensor);
   float validReading(Pose currentPose);
   Pose updateOdometry(Pose currentPose);
   void setEnabled(bool enabled);

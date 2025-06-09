@@ -28,10 +28,10 @@ struct Movement {
 
 class Chassis {
 public:
-  Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors, float trackWidth,
-          float wheelDiameter, float rpm, Odometry &odometry, PID &lateralPID, PID &angularPID,
-          PID &curvePID, ExitCondition &lateralLargeExit, ExitCondition &lateralSmallExit,
-          ExitCondition &angularLargeExit, ExitCondition &angularSmallExit, float slew);
+  Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors, float trackWidth, float wheelDiameter, float rpm,
+          Odometry &odometry, PID &lateralPID, PID &angularPID, PID &curvePID, ExitCondition &lateralLargeExit,
+          ExitCondition &lateralSmallExit, ExitCondition &angularLargeExit, ExitCondition &angularSmallExit,
+          float slew);
 
   void setMovementsEnabled(bool enabled);
   Chassis &queue(MovementType type, Movement movement);
@@ -40,8 +40,7 @@ public:
 
   Chassis &moveDistance(float distance, Movement movement = {});
   Chassis &moveDistance(float distance, Movement movement, float startX, float startY);
-  Chassis &moveDistance(float distance, Movement movement, float startX, float startY,
-                        float startTheta);
+  Chassis &moveDistance(float distance, Movement movement, float startX, float startY, float startTheta);
 
   Chassis &moveToPoint(float x, float y, Movement movement = {});
   Chassis &turnToPoint(float x, float y, Movement movement = {});

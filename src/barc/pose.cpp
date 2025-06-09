@@ -15,23 +15,15 @@ Pose::Pose(const Pose &other) {
   this->theta = other.theta;
 }
 
-Pose Pose::operator+(const Pose &other) const {
-  return Pose(this->x + other.x, this->y + other.y, this->theta);
-}
+Pose Pose::operator+(const Pose &other) const { return Pose(this->x + other.x, this->y + other.y, this->theta); }
 
-Pose Pose::operator-(const Pose &other) const {
-  return Pose(this->x - other.x, this->y - other.y, this->theta);
-}
+Pose Pose::operator-(const Pose &other) const { return Pose(this->x - other.x, this->y - other.y, this->theta); }
 
 float Pose::operator*(const Pose &other) const { return this->x * other.x + this->y * other.y; }
 
-Pose Pose::operator*(const float &other) const {
-  return Pose(this->x * other, this->y * other, this->theta);
-}
+Pose Pose::operator*(const float &other) const { return Pose(this->x * other, this->y * other, this->theta); }
 
-Pose Pose::operator/(const float &other) const {
-  return Pose(this->x / other, this->y / other, this->theta);
-}
+Pose Pose::operator/(const float &other) const { return Pose(this->x / other, this->y / other, this->theta); }
 
 Pose Pose::lerp(Pose other, float t) const {
   return Pose(this->x + (other.x - this->x) * t, this->y + (other.y - this->y) * t, this->theta);
