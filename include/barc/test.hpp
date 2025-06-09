@@ -3,8 +3,14 @@
 #include "barc/chassis.hpp"
 
 namespace barc {
+namespace test {
 
 void trackDistanceOverDefinedTime(Chassis &chassis, Odometry &odometry, int voltage, int ms);
 void trackDistanceDriverControl(Chassis &chassis, Odometry &odometry, pros::Controller &controller);
+void driveSquare(Chassis &chassis, Odometry &odometry, double squareWidth);
+void driveForward(Chassis &chassis, Odometry &odometry, double lengthOfMovement, int numOfTimes,
+                  bool angularCorrection);
+void turnToHeading(Chassis &chassis, Odometry &odometry);
 
+} // namespace test
 } // namespace barc
