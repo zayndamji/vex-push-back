@@ -192,7 +192,7 @@ void Chassis::moveToPoseInternal(Movement movement) {
   lateralPID.reset();
   lateralLargeExit.reset();
   lateralSmallExit.reset();
-  angularPID.reset();
+  curvePID.reset();
   angularLargeExit.reset();
   angularSmallExit.reset();
 
@@ -214,9 +214,7 @@ void Chassis::moveToPoseInternal(Movement movement) {
   logMessage(DEBUG, "Starting movement to %f, %f, %f\n", movement.x, movement.y, movement.theta);
 
   // main loop
-  while (!timer.isDone() &&
-         ((!lateralSettled || (!angularLargeExit.getExit() && !angularSmallExit.getExit())) || !close) &&
-         movementsEnabled) {
+  while (!timer.isDone() && ((!lateralSettled) || !close) && movementsEnabled) {
     // update position
     const Pose pose = odometry.getPose(true, true);
 
@@ -274,10 +272,10 @@ void Chassis::moveToPoseInternal(Movement movement) {
 
     // get output from PIDs
     float lateralOut = lateralPID.update(lateralError);
-    float angularOut = angularPID.update(radToDeg(angularError));
+    float curveOut = curvePID.update(radToDeg(angularError));
 
     // apply restrictions on angular speed
-    angularOut = std::clamp(angularOut, -movement.voltMax, movement.voltMax);
+    curveOut = std::clamp(curveOut, -movement.voltMax, movement.voltMax);
 
     // apply restrictions on lateral speed
     lateralOut = std::clamp(lateralOut, -movement.voltMax, movement.voltMax);
@@ -292,7 +290,7 @@ void Chassis::moveToPoseInternal(Movement movement) {
     const float maxSlipSpeed(sqrt(8 /* horizontal drift = 8 based on documentation */ * radius * 9.8));
     lateralOut = std::clamp(lateralOut, -maxSlipSpeed, maxSlipSpeed);
     // prioritize angular movement over lateral movement
-    const float overturn = fabs(angularOut) + fabs(lateralOut) - movement.voltMax;
+    const float overturn = fabs(curveOut) + fabs(lateralOut) - movement.voltMax;
     if (overturn > 0)
       lateralOut -= lateralOut > 0 ? overturn : -overturn;
 
@@ -309,12 +307,12 @@ void Chassis::moveToPoseInternal(Movement movement) {
       lateralOut = -fabs(movement.voltMin);
 
     // update previous output
-    prevAngularOut = angularOut;
+    prevAngularOut = curveOut;
     prevLateralOut = lateralOut;
 
     // ratio the speeds to respect the max speed
-    float leftPower = lateralOut + angularOut;
-    float rightPower = lateralOut - angularOut;
+    float leftPower = lateralOut + curveOut;
+    float rightPower = lateralOut - curveOut;
     const float ratio = std::max(std::fabs(leftPower), std::fabs(rightPower)) / movement.voltMax;
     if (ratio > 1) {
       leftPower /= ratio;
@@ -329,8 +327,9 @@ void Chassis::moveToPoseInternal(Movement movement) {
     pros::delay(10);
   }
 
+  Pose currentPose = odometry.getPose();
   logMessage(DEBUG, "Finished movement to %f, %f, %f\n", movement.x, movement.y, movement.theta);
-  logMessage(DEBUG, "Actual location: %f, %f, %f\n", lastPose.x, lastPose.y, lastPose.theta);
+  logMessage(DEBUG, "Actual location: %f, %f, %f\n", currentPose.x, currentPose.y, currentPose.theta);
 }
 
 void Chassis::moveToPointInternal(Movement movement) {
