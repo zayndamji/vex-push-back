@@ -3,10 +3,7 @@
 #include <cmath>
 
 AllianceColor color = barc::RED;
-AutonType autonType = POSITIVE;
-MatchType matchType = ELIMS;
-RiskLevel riskLevel = SAFE;
-bool withAllianceStake = true;
+AutonType autonType = ELIMS;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 

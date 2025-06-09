@@ -72,14 +72,7 @@ void autonomous() {
   overallStopwatch.reset();
 
   logMessage(INFO, "Battery Level: %.0lf%%\n", pros::battery::get_capacity());
-
-  if (matchType != SKILLS) {
-    logMessage(INFO, "Autonomous Type: %s %s %s %s\n", ((color == RED) ? "Red" : "Blue"),
-               ((autonType == AWP) ? "AWP" : ((autonType == NEGATIVE) ? "Negative" : "Positive")),
-               ((matchType == QUALS) ? "Quals" : "Elims"), ((riskLevel == SAFE) ? "Safe" : "Rush"));
-  } else {
-    logMessage(INFO, "Autonomous Type: Skills\n");
-  }
+  logMessage(INFO, "Autonomous Type: %s\n", ((autonType == ELIMS) ? "Elims" : "Unknown"));
 
   chassis.setMovementsEnabled(true);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
@@ -149,6 +142,10 @@ void autonomous() {
   // chassis.move(0);
 
   // return;
+
+  if (autonType == ELIMS) {
+    auton::elims();
+  }
 
   logMessage(INFO, "Autonomous Duration: %.3lf seconds.\n", (overallStopwatch.get() / 1000.0));
 }
