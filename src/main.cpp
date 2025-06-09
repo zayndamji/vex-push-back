@@ -144,7 +144,7 @@ void autonomous() {
   // return;
 
   if (autonType == ELIMS) {
-    auton::elims();
+    auton::elims_test_2();
   }
 
   logMessage(INFO, "Autonomous Duration: %.3lf seconds.\n", (overallStopwatch.get() / 1000.0));
