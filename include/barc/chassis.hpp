@@ -8,7 +8,7 @@
 
 namespace barc {
 
-enum MovementType { MOVE_TO_POINT = 0, TURN_TO_POINT, TURN_TO_HEADING };
+enum MovementType { MOVE_TO_POINT = 0, TURN_TO_POINT, TURN_TO_HEADING, MOVE_TO_POSE };
 
 struct Movement {
   MovementType type;
@@ -20,6 +20,7 @@ struct Movement {
   float voltMax = 127;
   float voltMin = 0;
   float exitRange = 0;
+  float lead = 0.6;
   bool angularCorrection = true;
   bool driveClamping = true;
   bool turnClamping = true;
@@ -37,6 +38,8 @@ public:
   Chassis &queue(MovementType type, Movement movement);
   Chassis &queue(Movement movement);
   void waitUntilDone();
+
+  Chassis &moveToPose(float x, float y, float theta, Movement movement = {});
 
   Chassis &moveDistance(float distance, Movement movement = {});
   Chassis &moveDistance(float distance, Movement movement, float startX, float startY);
@@ -84,6 +87,7 @@ private:
 
   void runMovement(Movement movement);
 
+  void moveToPoseInternal(Movement movement);
   void moveToPointInternal(Movement movement);
   void turnToPointInternal(Movement movement);
   void turnToHeadingInternal(Movement movement);

@@ -29,6 +29,14 @@ void Chassis::setMovementsEnabled(bool enabled) {
   logMessage(DEBUG, "Set movements enabled to %d\n", enabled);
 }
 
+Chassis &Chassis::moveToPose(float x, float y, float theta, Movement movement) {
+  movement.type = MOVE_TO_POSE;
+  movement.x = x;
+  movement.y = y;
+  movement.theta = theta;
+  return queue(movement);
+}
+
 Chassis &Chassis::moveDistance(float distance, Movement movement) {
   Pose pose = odometry.getPose();
 
@@ -82,6 +90,7 @@ Chassis &Chassis::queue(Movement movement) {
   if (movement.exitRange > 0 && movement.voltMin == 0)
     movement.voltMin = 10;
   movements.push(movement);
+
   logMessage(DEBUG, "Queued movement type %d\n", movement.type);
   return *this;
 }
@@ -151,6 +160,9 @@ void Chassis::runMovement(Movement movement) {
   case TURN_TO_HEADING:
     turnToHeadingInternal(movement);
     break;
+  case MOVE_TO_POSE:
+    moveToPoseInternal(movement);
+    break;
   }
 
   chassis.move(0);
@@ -179,6 +191,152 @@ void Chassis::run() {
       }
     }};
   }
+}
+
+void Chassis::moveToPoseInternal(Movement movement) {
+  // reset PIDs and exit conditions
+  lateralPID.reset();
+  lateralLargeExit.reset();
+  lateralSmallExit.reset();
+  angularPID.reset();
+  angularLargeExit.reset();
+  angularSmallExit.reset();
+
+  // calculate target pose in standard form
+  Pose target(movement.x, movement.y, M_PI_2 - degToRad(movement.theta));
+  if (!movement.forwards)
+    target.theta = fmod(target.theta + M_PI, 2 * M_PI); // backwards movement
+
+  // initialize vars used between iterations
+  Pose lastPose = odometry.getPose();
+  distanceTraveled = 0;
+  Timer timer(movement.timeout);
+  bool close = false;
+  bool lateralSettled = false;
+  bool prevSameSide = false;
+  float prevLateralOut = 0; // previous lateral power
+  float prevAngularOut = 0; // previous angular power
+
+  logMessage(DEBUG, "Starting movement to %f, %f, %f\n", movement.x, movement.y, movement.theta);
+
+  // main loop
+  while (!timer.isDone() &&
+         ((!lateralSettled || (!angularLargeExit.getExit() && !angularSmallExit.getExit())) || !close) &&
+         movementsEnabled) {
+    // update position
+    const Pose pose = odometry.getPose(true, true);
+
+    // update distance traveled
+    distanceTraveled += pose.distance(lastPose);
+    lastPose = pose;
+
+    // calculate distance to the target point
+    const float distTarget = pose.distance(target);
+
+    // check if the robot is close enough to the target to start settling
+    if (distTarget < 7.5 && close == false) {
+      close = true;
+      movement.voltMax = fmax(fabs(prevLateralOut), 60);
+    }
+
+    // check if the lateral controller has settled
+    if (lateralLargeExit.getExit() && lateralSmallExit.getExit())
+      lateralSettled = true;
+
+    // calculate the carrot point
+    Pose carrot = target - Pose(cos(target.theta), sin(target.theta)) * movement.lead * distTarget;
+    if (close)
+      carrot = target; // settling behavior
+
+    // calculate if the robot is on the same side as the carrot point
+    const bool robotSide =
+        (pose.y - target.y) * -sin(target.theta) <= (pose.x - target.x) * cos(target.theta) + movement.exitRange;
+    const bool carrotSide =
+        (carrot.y - target.y) * -sin(target.theta) <= (carrot.x - target.x) * cos(target.theta) + movement.exitRange;
+    const bool sameSide = robotSide == carrotSide;
+    // exit if close
+    if (!sameSide && prevSameSide && close && movement.voltMin != 0)
+      break;
+    prevSameSide = sameSide;
+
+    // calculate error
+    const float adjustedRobotTheta = movement.forwards ? pose.theta : pose.theta + M_PI;
+    const float angularError =
+        close ? angleError(adjustedRobotTheta, target.theta) : angleError(adjustedRobotTheta, pose.angle(carrot));
+    float lateralError = pose.distance(carrot);
+    // only use cos when settling
+    // otherwise just multiply by the sign of cos
+    // maxSlipSpeed takes care of lateralOut
+    if (close)
+      lateralError *= cos(angleError(pose.theta, pose.angle(carrot)));
+    else
+      lateralError *= sgn(cos(angleError(pose.theta, pose.angle(carrot))));
+
+    // update exit conditions
+    lateralSmallExit.update(lateralError);
+    lateralLargeExit.update(lateralError);
+    angularSmallExit.update(radToDeg(angularError));
+    angularLargeExit.update(radToDeg(angularError));
+
+    // get output from PIDs
+    float lateralOut = lateralPID.update(lateralError);
+    float angularOut = angularPID.update(radToDeg(angularError));
+
+    // apply restrictions on angular speed
+    angularOut = std::clamp(angularOut, -movement.voltMax, movement.voltMax);
+
+    // apply restrictions on lateral speed
+    lateralOut = std::clamp(lateralOut, -movement.voltMax, movement.voltMax);
+
+    // constrain lateral output by max accel
+    if (!close)
+      lateralOut = slewValue(lateralOut, prevLateralOut, slew);
+
+    // constrain lateral output by the max speed it can travel at without
+    // slipping
+    const float radius = 1 / fabs(getCurvature(pose, carrot));
+    const float maxSlipSpeed(sqrt(8 /* horizontal drift = 8 based on documentation */ * radius * 9.8));
+    lateralOut = std::clamp(lateralOut, -maxSlipSpeed, maxSlipSpeed);
+    // prioritize angular movement over lateral movement
+    const float overturn = fabs(angularOut) + fabs(lateralOut) - movement.voltMax;
+    if (overturn > 0)
+      lateralOut -= lateralOut > 0 ? overturn : -overturn;
+
+    // prevent moving in the wrong direction
+    if (movement.forwards && !close)
+      lateralOut = std::fmax(lateralOut, 0);
+    else if (!movement.forwards && !close)
+      lateralOut = std::fmin(lateralOut, 0);
+
+    // constrain lateral output by the minimum speed
+    if (movement.forwards && lateralOut < fabs(movement.voltMin) && lateralOut > 0)
+      lateralOut = fabs(movement.voltMin);
+    if (!movement.forwards && -lateralOut < fabs(movement.voltMin) && lateralOut < 0)
+      lateralOut = -fabs(movement.voltMin);
+
+    // update previous output
+    prevAngularOut = angularOut;
+    prevLateralOut = lateralOut;
+
+    // ratio the speeds to respect the max speed
+    float leftPower = lateralOut + angularOut;
+    float rightPower = lateralOut - angularOut;
+    const float ratio = std::max(std::fabs(leftPower), std::fabs(rightPower)) / movement.voltMax;
+    if (ratio > 1) {
+      leftPower /= ratio;
+      rightPower /= ratio;
+    }
+
+    // move the drivetrain
+    leftMotors.move(leftPower);
+    rightMotors.move(rightPower);
+
+    // delay to save resources
+    pros::delay(10);
+  }
+
+  logMessage(DEBUG, "Finished movement to %f, %f, %f\n", movement.x, movement.y, movement.theta);
+  logMessage(DEBUG, "Actual location: %f, %f, %f\n", lastPose.x, lastPose.y, lastPose.theta);
 }
 
 void Chassis::moveToPointInternal(Movement movement) {
