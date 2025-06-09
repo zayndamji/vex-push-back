@@ -145,11 +145,6 @@ void Chassis::runMovement(Movement movement) {
   Stopwatch movementWatch{"movement"};
   logMessage(DEBUG, "Movement %d running (id %d).\n", movement.type, id);
 
-  if (color == BLUE) {
-    movement.x = -movement.x;
-    movement.theta = 360 - movement.theta;
-  }
-
   switch (movement.type) {
   case MOVE_TO_POINT:
     moveToPointInternal(movement);
