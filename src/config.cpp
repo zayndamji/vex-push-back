@@ -2,10 +2,15 @@
 #include "main.h"
 #include <cmath>
 
+// default alliance color (can be changed on brain)
 AllianceColor color = barc::RED;
+
+// auton program to run by default (can be changed on brain)
 AutonType autonType = ELIMS;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
+
+// left side of drivetrain motors (negative means reversed)
 
 #define LEFT_MOTOR_PORT_F -10
 #define LEFT_MOTOR_PORT_M -9
@@ -14,12 +19,16 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 pros::MotorGroup leftMotors{
     {LEFT_MOTOR_PORT_F, LEFT_MOTOR_PORT_M, LEFT_MOTOR_PORT_B}, pros::MotorGears::blue, pros::MotorUnits::degrees};
 
+// right side of drivetrain motors
+
 #define RIGHT_MOTOR_PORT_F 20
 #define RIGHT_MOTOR_PORT_M 19
 #define RIGHT_MOTOR_PORT_B 18
 
 pros::MotorGroup rightMotors{
     {RIGHT_MOTOR_PORT_F, RIGHT_MOTOR_PORT_M, RIGHT_MOTOR_PORT_B}, pros::MotorGears::blue, pros::MotorUnits::degrees};
+
+// vertical odometry wheel port, diameter, and distance
 
 #define VERTICAL_PORT -6
 #define VERTICAL_WHEEL_DIAMETER 1.99
@@ -28,6 +37,8 @@ pros::MotorGroup rightMotors{
 pros::Rotation vertical{VERTICAL_PORT};
 TrackingWheel verticalWheel{&vertical, VERTICAL_WHEEL_DIAMETER, VERTICAL_DISTANCE};
 
+// horizontal odometry wheel port, diameter, and distance
+
 #define HORIZONTAL_PORT -7
 #define HORIZONTAL_WHEEL_DIAMETER 1.99
 #define HORIZONTAL_DISTANCE 6.5
@@ -35,15 +46,24 @@ TrackingWheel verticalWheel{&vertical, VERTICAL_WHEEL_DIAMETER, VERTICAL_DISTANC
 pros::Rotation horizontal{HORIZONTAL_PORT};
 TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL_DISTANCE};
 
-#define IMU_PORT 5
+// inertial sensor (IMU_SCALE is how much the imu reports when the robot spins 360 deg)
 
-Inertial imu{IMU_PORT, 358.7};
+#define IMU_PORT 5
+#define IMU_SCALE 358.7
+
+Inertial imu{IMU_PORT, IMU_SCALE};
 
 Odometry twoWheelOdometry{verticalWheel, horizontalWheel, imu, {}};
+
+// lateralPID = forward/backward movement
+// curvePID = curve movement in move to point & move to pose
+// angularPID = turning movement
 
 PID lateralPID = {9, 0, 50};
 PID curvePID{2.5, 0, 9};
 PID angularPID{1.7, 0, 9};
+
+// when to exit in turning movements
 
 ExitCondition angularSmallExit{
     2,   // small error range, in degrees
@@ -53,8 +73,13 @@ ExitCondition angularLargeExit{
     10, // large error range, in degrees
     300 // large error range timeout, in milliseconds
 };
+
+// when to exit in forward/backward/curve movements
+
 ExitCondition lateralSmallExit{0.5, 300};
 ExitCondition lateralLargeExit{2, 600};
+
+// physical configuration of drivetrain
 
 const float trackWidth = 11;
 const float wheelDiameter = 3.25;
