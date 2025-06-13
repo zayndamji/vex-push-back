@@ -8,22 +8,42 @@
 
 namespace barc {
 
-enum MovementType { MOVE_TO_POINT = 0, TURN_TO_POINT, TURN_TO_HEADING, MOVE_TO_POSE };
+enum class AngularDirection {
+  CW_CLOCKWISE,         /** turn clockwise */
+  CCW_COUNTERCLOCKWISE, /** turn counter-clockwise */
+  AUTO                  /** turn in the direction with the shortest distance to target */
+};
+
+enum class DriveSide {
+  LEFT, /** lock the left side of the drivetrain */
+  RIGHT /** lock the right side of the drivetrain */
+};
+
+enum MovementType { MOVE_TO_POINT = 0, TURN_TO_POINT, TURN_TO_HEADING, MOVE_TO_POSE, SWING_TO_HEADING };
 
 struct Movement {
   MovementType type;
+
   float x = 0;
   float y = 0;
   float theta = 0;
   float distance = 0;
+
   bool forwards = true;
+
   float voltMax = 127;
   float voltMin = 0;
   float exitRange = 0;
   float lead = 0.6;
+
+  DriveSide lockedSide = DriveSide::LEFT;
+  AngularDirection direction = AngularDirection::AUTO;
+
   bool angularCorrection = true;
+
   bool driveClamping = true;
   bool turnClamping = true;
+
   int timeout = 3000;
 };
 
@@ -47,7 +67,9 @@ public:
 
   Chassis &moveToPoint(float x, float y, Movement movement = {});
   Chassis &turnToPoint(float x, float y, Movement movement = {});
+
   Chassis &turnToHeading(float theta, Movement movement = {});
+  Chassis &swingToHeading(float theta, Movement movement = {});
 
   float getDistanceTraveled();
   void waitUntilDistance(float distance);
@@ -91,6 +113,7 @@ private:
   void moveToPointInternal(Movement movement);
   void turnToPointInternal(Movement movement);
   void turnToHeadingInternal(Movement movement);
+  void swingToHeadingInternal(Movement movement);
 
   float distanceTraveled = 0;
 };

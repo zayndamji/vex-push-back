@@ -79,6 +79,12 @@ Chassis &Chassis::turnToHeading(float theta, Movement movement) {
   return queue(movement);
 }
 
+Chassis &Chassis::swingToHeading(float theta, Movement movement) {
+  movement.type = SWING_TO_HEADING;
+  movement.theta = theta;
+  return queue(movement);
+}
+
 Chassis &Chassis::queue(MovementType type, Movement movement) {
   movement.type = type;
   return queue(movement);
@@ -156,6 +162,9 @@ void Chassis::runMovement(Movement movement) {
     break;
   case MOVE_TO_POSE:
     moveToPoseInternal(movement);
+    break;
+  case SWING_TO_HEADING:
+    swingToHeadingInternal(movement);
     break;
   }
 
@@ -661,6 +670,111 @@ void Chassis::turnToHeadingInternal(Movement movement) {
   }
 
   logMessage(DEBUG, "Finished turn to heading %f\n", movement.theta);
+  Pose pose = odometry.getPose();
+  logMessage(DEBUG, "Actual location: %f, %f, %f\n", pose.x, pose.y, pose.theta);
+}
+
+void Chassis::swingToHeadingInternal(Movement movement) {
+  float targetTheta;
+  float deltaTheta;
+  float motorPower;
+  float prevMotorPower = 0;
+  float startTheta = odometry.getPose().theta;
+  bool settling = false;
+
+  std::optional<float> prevRawDeltaTheta = std::nullopt;
+  std::optional<float> prevDeltaTheta = std::nullopt;
+
+  distanceTraveled = 0;
+
+  Timer timer(movement.timeout);
+
+  angularLargeExit.reset();
+  angularSmallExit.reset();
+  angularPID.reset();
+
+  // get original braking mode of that side of the drivetrain so we can set it back to it after this motion ends
+  pros::MotorBrake brakeMode = (movement.lockedSide == DriveSide::LEFT) ? leftMotors.get_brake_mode_all().at(0)
+                                                                        : rightMotors.get_brake_mode_all().at(0);
+  // set brake mode of the locked side to hold
+  if (movement.lockedSide == DriveSide::LEFT)
+    leftMotors.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
+  else
+    rightMotors.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
+
+  logMessage(DEBUG, "Starting swing to %f\n", movement.theta);
+
+  // main loop
+  while (!timer.isDone() && !angularLargeExit.getExit() && !angularSmallExit.getExit() && movementsEnabled) {
+    // update variables
+    Pose pose = odometry.getPose();
+    pose.theta = fmod(pose.theta, 360);
+
+    // update completion vars
+    distanceTraveled = fabs(angleError(pose.theta, startTheta, false));
+    targetTheta = movement.theta;
+
+    // check if settling
+    const float rawDeltaTheta = angleError(targetTheta, pose.theta, false);
+    if (prevRawDeltaTheta == std::nullopt)
+      prevRawDeltaTheta = rawDeltaTheta;
+    if (sgn(rawDeltaTheta) != sgn(prevRawDeltaTheta))
+      settling = true;
+    prevRawDeltaTheta = rawDeltaTheta;
+
+    // calculate deltaTheta
+    if (settling)
+      deltaTheta = angleError(targetTheta, pose.theta, false);
+    else
+      deltaTheta = angleError(targetTheta, pose.theta, false, movement.direction);
+    if (prevDeltaTheta == std::nullopt)
+      prevDeltaTheta = deltaTheta;
+
+    // motion chaining
+    if (movement.voltMin != 0 && fabs(deltaTheta) < movement.exitRange)
+      break;
+    if (movement.voltMin != 0 && sgn(deltaTheta) != sgn(prevDeltaTheta))
+      break;
+
+    // calculate the speed
+    motorPower = angularPID.update(deltaTheta);
+    angularLargeExit.update(deltaTheta);
+    angularSmallExit.update(deltaTheta);
+
+    // cap the speed
+    if (motorPower > movement.voltMax)
+      motorPower = movement.voltMax;
+    else if (motorPower < -movement.voltMax)
+      motorPower = -movement.voltMax;
+    if (fabs(deltaTheta) > 20)
+      motorPower = slewValue(motorPower, prevMotorPower, slew);
+    if (motorPower < 0 && motorPower > -movement.voltMin)
+      motorPower = -movement.voltMin;
+    else if (motorPower > 0 && motorPower < movement.voltMin)
+      motorPower = movement.voltMin;
+    prevMotorPower = motorPower;
+
+    // move the drivetrain
+    if (movement.lockedSide == DriveSide::LEFT) {
+      rightMotors.move(-motorPower);
+      leftMotors.brake();
+    } else {
+      leftMotors.move(motorPower);
+      rightMotors.brake();
+    }
+
+    // delay to save resources
+    pros::delay(10);
+  }
+
+  // set the brake mode of the locked side of the drivetrain to its
+  // original value
+  if (movement.lockedSide == DriveSide::LEFT)
+    leftMotors.set_brake_mode_all(brakeMode);
+  else
+    rightMotors.set_brake_mode_all(brakeMode);
+
+  logMessage(DEBUG, "Finished swing to heading %f\n", movement.theta);
   Pose pose = odometry.getPose();
   logMessage(DEBUG, "Actual location: %f, %f, %f\n", pose.x, pose.y, pose.theta);
 }
