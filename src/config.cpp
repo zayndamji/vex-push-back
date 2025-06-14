@@ -11,25 +11,25 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
 // left side of drivetrain motors (negative means reversed)
 
-#define LEFT_MOTOR_PORT_F -10
-#define LEFT_MOTOR_PORT_M -9
-#define LEFT_MOTOR_PORT_B -8
+#define LEFT_MOTOR_PORT_F -3
+#define LEFT_MOTOR_PORT_M -2
+#define LEFT_MOTOR_PORT_B -1
 
 pros::MotorGroup leftMotors{
     {LEFT_MOTOR_PORT_F, LEFT_MOTOR_PORT_M, LEFT_MOTOR_PORT_B}, pros::MotorGears::blue, pros::MotorUnits::degrees};
 
 // right side of drivetrain motors
 
-#define RIGHT_MOTOR_PORT_F 20
-#define RIGHT_MOTOR_PORT_M 19
-#define RIGHT_MOTOR_PORT_B 18
+#define RIGHT_MOTOR_PORT_F 6
+#define RIGHT_MOTOR_PORT_M 9
+#define RIGHT_MOTOR_PORT_B 10
 
 pros::MotorGroup rightMotors{
     {RIGHT_MOTOR_PORT_F, RIGHT_MOTOR_PORT_M, RIGHT_MOTOR_PORT_B}, pros::MotorGears::blue, pros::MotorUnits::degrees};
 
 // vertical odometry wheel port, diameter, and distance
 
-#define VERTICAL_PORT -6
+#define VERTICAL_PORT -8
 #define VERTICAL_WHEEL_DIAMETER 1.99
 #define VERTICAL_DISTANCE 0
 
@@ -109,3 +109,15 @@ Chassis chassis{leftMotors,
                 swingLargeExit,
                 swingSmallExit,
                 slew};
+
+// three motor intake
+
+#define INTAKE_MOTOR_FRONT 20
+#define INTAKE_MOTOR_STORAGE 19
+#define INTAKE_MOTOR_TOP 11
+
+pros::Motor intakeMotorFront{INTAKE_MOTOR_FRONT, pros::MotorGears::blue, pros::MotorUnits::degrees};
+pros::Motor intakeMotorStorage{INTAKE_MOTOR_STORAGE, pros::MotorGears::green, pros::MotorUnits::degrees};
+pros::Motor intakeMotorTop{INTAKE_MOTOR_TOP, pros::MotorGears::green, pros::MotorUnits::degrees};
+
+Intake intake{intakeMotorFront, intakeMotorStorage, intakeMotorTop};
