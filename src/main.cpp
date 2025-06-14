@@ -1,4 +1,5 @@
 #include "main.h"
+#include "barc/chassis.hpp"
 #include "barc/intake.hpp"
 #include "barc/log.hpp"
 #include "barc/test.hpp"
@@ -142,6 +143,16 @@ void autonomous() {
   // chassis.move(0);
 
   // return;
+
+  // chassis
+  //     .swingToHeading(180, {.voltMin = 10,
+  //                           .exitRange = 1,
+  //                           .lockedSide = barc::DriveSide::RIGHT,
+  //                           .direction = barc::AngularDirection::CW_CLOCKWISE})
+  //     .waitUntilDone();
+
+  // chassis.turnToHeading(180, {.voltMin = 10, .exitRange = 1, .direction = barc::AngularDirection::CW_CLOCKWISE})
+  //     .waitUntilDone();
 
   if (autonType == ELIMS) {
     auton::elims_test_2();
