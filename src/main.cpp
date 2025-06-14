@@ -1,5 +1,6 @@
 #include "main.h"
 #include "barc/chassis.hpp"
+#include "barc/intake.hpp"
 #include "barc/log.hpp"
 #include "barc/test.hpp"
 #include "config.hpp"
@@ -192,6 +193,18 @@ void opcontrol() {
 
   uint32_t last = pros::c::millis();
   while (true) {
+    if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+      intake.move(INTAKE);
+    } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
+      intake.move(OUTTAKE);
+    } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+      intake.move(SCORE_LONG);
+    } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+      intake.move(SCORE_CENTER);
+    } else {
+      intake.move(OFF);
+    }
+
     int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
     int leftX = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_X);
 

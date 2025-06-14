@@ -3,6 +3,7 @@
 #include "barc/chassis.hpp"
 #include "barc/distance.hpp"
 #include "barc/imu.hpp"
+#include "barc/intake.hpp"
 #include "barc/pid.hpp"
 #include "barc/stopwatch.h"
 #include "pros/adi.hpp"
@@ -29,3 +30,5 @@ extern pros::Rotation vertical;
 
 extern barc::TrackingWheel horizontalWheel;
 extern barc::TrackingWheel verticalWheel;
+
+extern barc::Intake intake;
