@@ -9,7 +9,7 @@ AutonType autonType = ELIMS;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
-// #define NEW_ROBOT
+#define NEW_ROBOT
 
 // left side of drivetrain motors (negative means reversed)
 
