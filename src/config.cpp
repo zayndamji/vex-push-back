@@ -9,7 +9,7 @@ AutonType autonType = ELIMS;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
-#define NEW_ROBOT
+// #define NEW_ROBOT
 
 // left side of drivetrain motors (negative means reversed)
 
@@ -51,7 +51,11 @@ pros::MotorGroup rightMotors{
 
 // vertical odometry wheel port, diameter, and distance
 
+#ifdef NEW_ROBOT
 #define VERTICAL_PORT -8
+#else
+#define VERTICAL_PORT -6
+#endif
 #define VERTICAL_WHEEL_DIAMETER 1.99
 #define VERTICAL_DISTANCE 0
 
