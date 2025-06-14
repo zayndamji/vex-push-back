@@ -9,20 +9,42 @@ AutonType autonType = ELIMS;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
+#define NEW_ROBOT
+
 // left side of drivetrain motors (negative means reversed)
+
+#ifdef NEW_ROBOT
 
 #define LEFT_MOTOR_PORT_F -3
 #define LEFT_MOTOR_PORT_M -2
 #define LEFT_MOTOR_PORT_B -1
+
+#else
+
+#define LEFT_MOTOR_PORT_F -10
+#define LEFT_MOTOR_PORT_M -9
+#define LEFT_MOTOR_PORT_B -8
+
+#endif
 
 pros::MotorGroup leftMotors{
     {LEFT_MOTOR_PORT_F, LEFT_MOTOR_PORT_M, LEFT_MOTOR_PORT_B}, pros::MotorGears::blue, pros::MotorUnits::degrees};
 
 // right side of drivetrain motors
 
+#ifdef NEW_ROBOT
+
 #define RIGHT_MOTOR_PORT_F 6
 #define RIGHT_MOTOR_PORT_M 9
 #define RIGHT_MOTOR_PORT_B 10
+
+#else
+
+#define RIGHT_MOTOR_PORT_F 20
+#define RIGHT_MOTOR_PORT_M 19
+#define RIGHT_MOTOR_PORT_B 18
+
+#endif
 
 pros::MotorGroup rightMotors{
     {RIGHT_MOTOR_PORT_F, RIGHT_MOTOR_PORT_M, RIGHT_MOTOR_PORT_B}, pros::MotorGears::blue, pros::MotorUnits::degrees};
@@ -112,9 +134,19 @@ Chassis chassis{leftMotors,
 
 // three motor intake
 
+#ifdef NEW_ROBOT
+
 #define INTAKE_MOTOR_FRONT 20
 #define INTAKE_MOTOR_STORAGE -19
 #define INTAKE_MOTOR_TOP 11
+
+#else
+
+#define INTAKE_MOTOR_FRONT 13
+#define INTAKE_MOTOR_STORAGE -14
+#define INTAKE_MOTOR_TOP 15
+
+#endif
 
 pros::Motor intakeMotorFront{INTAKE_MOTOR_FRONT, pros::MotorGears::blue, pros::MotorUnits::degrees};
 pros::Motor intakeMotorStorage{INTAKE_MOTOR_STORAGE, pros::MotorGears::green, pros::MotorUnits::degrees};
