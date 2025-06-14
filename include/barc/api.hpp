@@ -1,8 +1,9 @@
+#pragma once
+
 #include "chassis.hpp"
 #include "distance.hpp"
 #include "exitCondition.hpp"
 #include "imu.hpp"
-#include "intake.hpp"
 #include "log.hpp"
 #include "odom.hpp"
 #include "pid.hpp"
@@ -12,3 +13,7 @@
 #include "timer.hpp"
 #include "trackingWheel.hpp"
 #include "util.hpp"
+
+namespace barc {
+enum AllianceColor { NONE = 0, RED, BLUE };
+}

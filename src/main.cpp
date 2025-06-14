@@ -1,6 +1,5 @@
 #include "main.h"
 #include "barc/chassis.hpp"
-#include "barc/intake.hpp"
 #include "barc/log.hpp"
 #include "barc/test.hpp"
 #include "config.hpp"

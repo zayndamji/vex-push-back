@@ -1,6 +1,5 @@
 #include "barc/test.hpp"
 #include "config.hpp"
-#include "intake.hpp"
 #include "pros/misc.hpp"
 #include <cmath>
 
