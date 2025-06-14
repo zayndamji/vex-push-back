@@ -50,9 +50,9 @@ struct Movement {
 class Chassis {
 public:
   Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors, float trackWidth, float wheelDiameter, float rpm,
-          Odometry &odometry, PID &lateralPID, PID &angularPID, PID &curvePID, ExitCondition &lateralLargeExit,
-          ExitCondition &lateralSmallExit, ExitCondition &angularLargeExit, ExitCondition &angularSmallExit,
-          float slew);
+          Odometry &odometry, PID &lateralPID, PID &angularPID, PID &curvePID, PID &swingPID,
+          ExitCondition &lateralLargeExit, ExitCondition &lateralSmallExit, ExitCondition &angularLargeExit,
+          ExitCondition &angularSmallExit, ExitCondition &swingLargeExit, ExitCondition &swingSmallExit, float slew);
 
   void setMovementsEnabled(bool enabled);
   Chassis &queue(MovementType type, Movement movement);
@@ -92,13 +92,18 @@ private:
   float rpm;
 
   Odometry &odometry;
+
   PID &lateralPID;
   PID &angularPID;
   PID &curvePID;
+  PID &swingPID;
+
   ExitCondition &lateralLargeExit;
   ExitCondition &lateralSmallExit;
   ExitCondition &angularLargeExit;
   ExitCondition &angularSmallExit;
+  ExitCondition &swingLargeExit;
+  ExitCondition &swingSmallExit;
 
   float slew;
 

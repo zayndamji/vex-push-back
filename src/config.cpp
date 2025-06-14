@@ -58,10 +58,12 @@ Odometry twoWheelOdometry{verticalWheel, horizontalWheel, imu, {}};
 // lateralPID = forward/backward movement
 // curvePID = curve movement in move to point & move to pose
 // angularPID = turning movement
+// swingPID = swing movement
 
 PID lateralPID = {9, 0, 50};
 PID curvePID{2.5, 0, 9};
 PID angularPID{1.7, 0, 9};
+PID swingPID{2, 0, 9};
 
 // when to exit in turning movements
 
@@ -79,6 +81,11 @@ ExitCondition angularLargeExit{
 ExitCondition lateralSmallExit{0.5, 300};
 ExitCondition lateralLargeExit{2, 600};
 
+// when to exit in swing movements
+
+ExitCondition swingSmallExit{2, 200};
+ExitCondition swingLargeExit{5, 300};
+
 // physical configuration of drivetrain
 
 const float trackWidth = 11;
@@ -86,6 +93,20 @@ const float wheelDiameter = 3.25;
 const float rpm = 450;
 const float slew = 10;
 
-Chassis chassis{leftMotors,       rightMotors,      trackWidth,       wheelDiameter, rpm,
-                twoWheelOdometry, lateralPID,       angularPID,       curvePID,      lateralLargeExit,
-                lateralSmallExit, angularLargeExit, angularSmallExit, slew};
+Chassis chassis{leftMotors,
+                rightMotors,
+                trackWidth,
+                wheelDiameter,
+                rpm,
+                twoWheelOdometry,
+                lateralPID,
+                angularPID,
+                curvePID,
+                swingPID,
+                lateralLargeExit,
+                lateralSmallExit,
+                angularLargeExit,
+                angularSmallExit,
+                swingLargeExit,
+                swingSmallExit,
+                slew};

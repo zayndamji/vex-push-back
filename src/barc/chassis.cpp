@@ -16,13 +16,15 @@
 using namespace barc;
 
 Chassis::Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors, float trackWidth, float wheelDiameter,
-                 float rpm, Odometry &odometry, PID &lateralPID, PID &angularPID, PID &curvePID,
+                 float rpm, Odometry &odometry, PID &lateralPID, PID &angularPID, PID &curvePID, PID &swingPID,
                  ExitCondition &lateralLargeExit, ExitCondition &lateralSmallExit, ExitCondition &angularLargeExit,
-                 ExitCondition &angularSmallExit, float slew)
+                 ExitCondition &angularSmallExit, ExitCondition &swingLargeExit, ExitCondition &swingSmallExit,
+                 float slew)
     : leftMotors(leftMotors), rightMotors(rightMotors), trackWidth(trackWidth), wheelDiameter(wheelDiameter),
       rpm(rpm), odometry{odometry}, lateralPID(lateralPID), curvePID(curvePID), angularPID(angularPID),
-      lateralLargeExit(lateralLargeExit), lateralSmallExit(lateralSmallExit), angularLargeExit(angularLargeExit),
-      angularSmallExit(angularSmallExit), slew(slew){};
+      swingPID(swingPID), lateralLargeExit(lateralLargeExit), lateralSmallExit(lateralSmallExit),
+      angularLargeExit(angularLargeExit), angularSmallExit(angularSmallExit), swingLargeExit(swingLargeExit),
+      swingSmallExit(swingSmallExit), slew(slew){};
 
 void Chassis::setMovementsEnabled(bool enabled) {
   movementsEnabled = enabled;
@@ -689,9 +691,9 @@ void Chassis::swingToHeadingInternal(Movement movement) {
 
   Timer timer(movement.timeout);
 
-  angularLargeExit.reset();
-  angularSmallExit.reset();
-  angularPID.reset();
+  swingLargeExit.reset();
+  swingSmallExit.reset();
+  swingPID.reset();
 
   // get original braking mode of that side of the drivetrain so we can set it back to it after this motion ends
   pros::MotorBrake brakeMode = (movement.lockedSide == DriveSide::LEFT) ? leftMotors.get_brake_mode_all().at(0)
@@ -705,7 +707,7 @@ void Chassis::swingToHeadingInternal(Movement movement) {
   logMessage(DEBUG, "Starting swing to %f\n", movement.theta);
 
   // main loop
-  while (!timer.isDone() && !angularLargeExit.getExit() && !angularSmallExit.getExit() && movementsEnabled) {
+  while (!timer.isDone() && !swingLargeExit.getExit() && !swingSmallExit.getExit() && movementsEnabled) {
     // update variables
     Pose pose = odometry.getPose();
     pose.theta = fmod(pose.theta, 360);
@@ -737,9 +739,9 @@ void Chassis::swingToHeadingInternal(Movement movement) {
       break;
 
     // calculate the speed
-    motorPower = angularPID.update(deltaTheta);
-    angularLargeExit.update(deltaTheta);
-    angularSmallExit.update(deltaTheta);
+    motorPower = swingPID.update(deltaTheta);
+    swingLargeExit.update(deltaTheta);
+    swingSmallExit.update(deltaTheta);
 
     // cap the speed
     if (motorPower > movement.voltMax)
