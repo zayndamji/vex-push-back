@@ -39,6 +39,7 @@ void Intake::move() {
     front.move(0);
     storage.move(0);
     top.move(0);
+    break;
   }
 }
 
