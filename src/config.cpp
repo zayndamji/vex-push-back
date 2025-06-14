@@ -113,7 +113,7 @@ Chassis chassis{leftMotors,
 // three motor intake
 
 #define INTAKE_MOTOR_FRONT 20
-#define INTAKE_MOTOR_STORAGE 19
+#define INTAKE_MOTOR_STORAGE -19
 #define INTAKE_MOTOR_TOP 11
 
 pros::Motor intakeMotorFront{INTAKE_MOTOR_FRONT, pros::MotorGears::blue, pros::MotorUnits::degrees};
