@@ -157,3 +157,16 @@ pros::Motor intakeMotorStorage{INTAKE_MOTOR_STORAGE, pros::MotorGears::green, pr
 pros::Motor intakeMotorTop{INTAKE_MOTOR_TOP, pros::MotorGears::green, pros::MotorUnits::degrees};
 
 Intake intake{intakeMotorFront, intakeMotorStorage, intakeMotorTop};
+
+#define INTAKE_PISTON_PORT 'A'
+
+pros::adi::Pneumatics intakePiston{INTAKE_PISTON_PORT, false};
+
+bool intake_piston_enabled = false;
+
+void toggle_intake_piston() { toggle_intake_piston(!intake_piston_enabled); }
+
+void toggle_intake_piston(bool enabled) {
+  intake_piston_enabled = enabled;
+  intakePiston.set_value(enabled);
+}

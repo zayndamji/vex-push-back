@@ -32,3 +32,7 @@ extern barc::TrackingWheel horizontalWheel;
 extern barc::TrackingWheel verticalWheel;
 
 extern barc::Intake intake;
+
+extern pros::adi::Pneumatics intakePiston;
+void toggle_intake_piston();
+void toggle_intake_piston(bool enabled);
