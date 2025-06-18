@@ -1,4 +1,5 @@
 #include "barc/trackingWheel.hpp"
+#include "pros/abstract_motor.hpp"
 #include <cmath>
 
 using namespace barc;
@@ -9,7 +10,9 @@ TrackingWheel::TrackingWheel(pros::Rotation *rotation, float diameter, float dis
 }
 
 TrackingWheel::TrackingWheel(pros::MotorGroup *motors, float diameter, float distance, float rpm)
-    : motors(motors), diameter(diameter), distance(distance), rpm(rpm) {}
+    : motors(motors), diameter(diameter), distance(distance), rpm(rpm) {
+  motors->set_encoder_units_all(pros::MotorUnits::degrees);
+}
 
 TrackingWheel::TrackingWheel() : diameter(0), distance(0), rpm(0) {}
 
@@ -46,8 +49,13 @@ float TrackingWheel::getDistanceTraveled() {
         in = 200;
         break;
       }
-      distances.push_back(positions[i] * (diameter * M_PI) * (rpm / in));
+      distances.push_back((positions[i] / 360) * (diameter * M_PI) * (rpm / in));
+      // if (positions[i] != 0)
+      //   printf("%d, %lf, %f, ", i, positions[i], distances[i]);
     }
+
+    // if (positions[0] != 0)
+    //   printf("\n");
 
     float sum = 0;
     for (float distance : distances) {

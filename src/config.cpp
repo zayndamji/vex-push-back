@@ -123,6 +123,8 @@ TrackingWheel leftMotorsTracking{&leftMotors, wheelDiameter, trackWidth / 2, rpm
 TrackingWheel fakeHorizontalTracker{};
 Odometry leftDrivetrainOdometry{leftMotorsTracking, fakeHorizontalTracker, imu, {}};
 
+Odometry leftDrivePlusHorizOdometry{leftMotorsTracking, horizontalWheel, imu, {}};
+
 Chassis chassis{leftMotors,
                 rightMotors,
                 trackWidth,
