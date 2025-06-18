@@ -15,9 +15,9 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
 #ifdef NEW_ROBOT
 
-#define LEFT_MOTOR_PORT_F -3
-#define LEFT_MOTOR_PORT_M -2
-#define LEFT_MOTOR_PORT_B -1
+#define LEFT_MOTOR_PORT_F -13
+#define LEFT_MOTOR_PORT_M -12
+#define LEFT_MOTOR_PORT_B -11
 
 #else
 
@@ -34,9 +34,9 @@ pros::MotorGroup leftMotors{
 
 #ifdef NEW_ROBOT
 
-#define RIGHT_MOTOR_PORT_F 6
-#define RIGHT_MOTOR_PORT_M 9
-#define RIGHT_MOTOR_PORT_B 10
+#define RIGHT_MOTOR_PORT_F 16
+#define RIGHT_MOTOR_PORT_M 17
+#define RIGHT_MOTOR_PORT_B 20
 
 #else
 
@@ -140,9 +140,9 @@ Chassis chassis{leftMotors,
 
 #ifdef NEW_ROBOT
 
-#define INTAKE_MOTOR_FRONT 20
-#define INTAKE_MOTOR_STORAGE -19
-#define INTAKE_MOTOR_TOP 11
+#define INTAKE_MOTOR_FRONT 9
+#define INTAKE_MOTOR_STORAGE -10
+#define INTAKE_MOTOR_TOP 2
 
 #else
 
