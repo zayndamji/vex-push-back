@@ -82,7 +82,7 @@ int refresh_screen_loop() {
   char text[100];
 
   while (true) {
-    barc::Pose odomPos = twoWheelOdometry.getPose();
+    barc::Pose odomPos = chassis.getOdometry().getPose();
 
     sprintf(text, "(%.2lf, %.2lf, %.2lf)     ", odomPos.x, odomPos.y, odomPos.theta);
     if (print_to_controller) {

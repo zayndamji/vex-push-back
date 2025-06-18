@@ -2,7 +2,7 @@
 #include "config.hpp"
 
 void auton::elims_test_1() {
-  twoWheelOdometry.setPose({-55.25, 16.5, 90}, false);
+  chassis.getOdometry().setPose({-55.25, 16.5, 90}, false);
 
   chassis
       .moveToPose(-26, 18, 80,
@@ -36,7 +36,7 @@ void auton::elims_test_1() {
 }
 
 void auton::elims_test_2() {
-  twoWheelOdometry.setPose({-55.25, 16.5, 90}, false);
+  chassis.getOdometry().setPose({-55.25, 16.5, 90}, false);
 
   chassis
       .moveToPose(-26, 18, 80,

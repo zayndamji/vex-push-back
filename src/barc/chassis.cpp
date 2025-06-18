@@ -26,6 +26,8 @@ Chassis::Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors, fl
       angularLargeExit(angularLargeExit), angularSmallExit(angularSmallExit), swingLargeExit(swingLargeExit),
       swingSmallExit(swingSmallExit), slew(slew){};
 
+Odometry &Chassis::getOdometry() { return odometry; }
+
 void Chassis::setMovementsEnabled(bool enabled) {
   movementsEnabled = enabled;
   logMessage(DEBUG, "Set movements enabled to %d\n", enabled);

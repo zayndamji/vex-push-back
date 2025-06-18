@@ -28,7 +28,7 @@ void initialize() {
 
   pros::delay(50);
 
-  twoWheelOdometry.run();
+  chassis.getOdometry().run();
   chassis.run();
 
   lvgl_screen_init();
@@ -79,51 +79,51 @@ void autonomous() {
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
   // testing functions (un-comment functions to test various autonomous functions)
-  // test::driveSquare(chassis, twoWheelOdometry, 96);
-  // test::driveForward(chassis, twoWheelOdometry, 24, 3, false);
-  // test::turnToHeading(chassis, twoWheelOdometry);
+  // test::driveSquare(chassis, chassis.getOdometry(), 96);
+  // test::driveForward(chassis, chassis.getOdometry(), 24, 3, false);
+  // test::turnToHeading(chassis, chassis.getOdometry());
 
   // testing basic turns
   // chassis.turnToPoint(24, 24).waitUntilDone();
   // chassis.move(0);
   // pros::delay(1000);
-  // Pose pose = twoWheelOdometry.getPose();
+  // Pose pose = chassis.getOdometry().getPose();
   // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
   // chassis.turnToPoint(-24, 24).waitUntilDone();
   // chassis.move(0);
   // pros::delay(1000);
-  // pose = twoWheelOdometry.getPose();
+  // pose = chassis.getOdometry().getPose();
   // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
   // chassis.turnToHeading(45).waitUntilDone();
   // chassis.move(0);
   // pros::delay(1000);
-  // Pose pose = twoWheelOdometry.getPose();
+  // Pose pose = chassis.getOdometry().getPose();
   // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
 
   // testing long movement
   // chassis.moveToPoint(-24, 72).waitUntilDone();
   // pros::delay(1000);
-  // Pose pose = twoWheelOdometry.getPose();
+  // Pose pose = chassis.getOdometry().getPose();
   // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
   // chassis.moveToPoint(0, -24, {.forwards = false}).waitUntilDone();
   // pros::delay(1000);
-  // pose = twoWheelOdometry.getPose();
+  // pose = chassis.getOdometry().getPose();
   // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
   // chassis.moveToPoint(0, 0).waitUntilDone();
   // pros::delay(1000);
-  // pose = twoWheelOdometry.getPose();
+  // pose = chassis.getOdometry().getPose();
   // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
 
   // testing drive distance movements
   // chassis.turnToHeading(50).waitUntilDone();
   // chassis.moveDistance({.distance = 24}).waitUntilDone();
   // pros::delay(1000);
-  // Pose pose = twoWheelOdometry.getPose();
+  // Pose pose = chassis.getOdometry().getPose();
   // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
   // chassis.turnToHeading(250).waitUntilDone();
   // chassis.moveDistance({.distance = 24}).waitUntilDone();
   // pros::delay(1000);
-  // pose = twoWheelOdometry.getPose();
+  // pose = chassis.getOdometry().getPose();
   // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
 
   // return;
@@ -187,9 +187,9 @@ void opcontrol() {
 
   // leftDistanceOdometry.setEnabled(true);
   // rightDistanceOdometry.setEnabled(true);
-  // twoWheelOdometry.setPose({-41, 0, 90}, false);
+  // chassis.getOdometry().setPose({-41, 0, 90}, false);
 
-  // trackDistanceDriverControl(chassis, twoWheelOdometry, controller);
+  // trackDistanceDriverControl(chassis, chassis.getOdometry(), controller);
 
   uint32_t last = pros::c::millis();
   while (true) {

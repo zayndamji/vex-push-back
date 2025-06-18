@@ -54,6 +54,8 @@ public:
           ExitCondition &lateralLargeExit, ExitCondition &lateralSmallExit, ExitCondition &angularLargeExit,
           ExitCondition &angularSmallExit, ExitCondition &swingLargeExit, ExitCondition &swingSmallExit, float slew);
 
+  Odometry &getOdometry();
+
   void setMovementsEnabled(bool enabled);
   Chassis &queue(MovementType type, Movement movement);
   Chassis &queue(Movement movement);
