@@ -11,6 +11,8 @@ TrackingWheel::TrackingWheel(pros::Rotation *rotation, float diameter, float dis
 TrackingWheel::TrackingWheel(pros::MotorGroup *motors, float diameter, float distance, float rpm)
     : motors(motors), diameter(diameter), distance(distance), rpm(rpm) {}
 
+TrackingWheel::TrackingWheel() : diameter(0), distance(0), rpm(0) {}
+
 void TrackingWheel::reset() {
   if (rotation != nullptr)
     rotation->reset_position();

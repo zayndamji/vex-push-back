@@ -1,3 +1,4 @@
+#include "barc/trackingWheel.hpp"
 #include "main.h"
 #include <cmath>
 
@@ -119,7 +120,8 @@ const float rpm = 450;
 const float slew = 10;
 
 TrackingWheel leftMotorsTracking{&leftMotors, wheelDiameter, trackWidth / 2, rpm};
-Odometry leftDrivetrainOdometry{leftMotorsTracking, horizontalWheel, imu, {}};
+TrackingWheel fakeHorizontalTracker{};
+Odometry leftDrivetrainOdometry{leftMotorsTracking, fakeHorizontalTracker, imu, {}};
 
 Chassis chassis{leftMotors,
                 rightMotors,

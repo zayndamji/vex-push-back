@@ -9,6 +9,7 @@ class TrackingWheel {
 public:
   TrackingWheel(pros::Rotation *rotation, float diameter, float distance, float gearRatio = 1);
   TrackingWheel(pros::MotorGroup *motors, float diameter, float distance, float rpm);
+  TrackingWheel();
 
   void reset();
   float getOffset();
