@@ -118,6 +118,9 @@ const float wheelDiameter = 3.25;
 const float rpm = 450;
 const float slew = 10;
 
+TrackingWheel leftMotorsTracking{&leftMotors, wheelDiameter, trackWidth / 2, rpm};
+Odometry leftDrivetrainOdometry{leftMotorsTracking, horizontalWheel, imu, {}};
+
 Chassis chassis{leftMotors,
                 rightMotors,
                 trackWidth,
