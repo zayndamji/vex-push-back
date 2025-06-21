@@ -10,71 +10,45 @@ AutonType autonType = ELIMS;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
-#define NEW_ROBOT
-
 // left side of drivetrain motors (negative means reversed)
-
-#ifdef NEW_ROBOT
 
 #define LEFT_MOTOR_PORT_F -13
 #define LEFT_MOTOR_PORT_M -12
 #define LEFT_MOTOR_PORT_B -11
-
-#else
-
-#define LEFT_MOTOR_PORT_F -10
-#define LEFT_MOTOR_PORT_M -9
-#define LEFT_MOTOR_PORT_B -8
-
-#endif
 
 pros::MotorGroup leftMotors{
     {LEFT_MOTOR_PORT_F, LEFT_MOTOR_PORT_M, LEFT_MOTOR_PORT_B}, pros::MotorGears::blue, pros::MotorUnits::degrees};
 
 // right side of drivetrain motors
 
-#ifdef NEW_ROBOT
-
 #define RIGHT_MOTOR_PORT_F 16
 #define RIGHT_MOTOR_PORT_M 17
 #define RIGHT_MOTOR_PORT_B 20
-
-#else
-
-#define RIGHT_MOTOR_PORT_F 20
-#define RIGHT_MOTOR_PORT_M 19
-#define RIGHT_MOTOR_PORT_B 18
-
-#endif
 
 pros::MotorGroup rightMotors{
     {RIGHT_MOTOR_PORT_F, RIGHT_MOTOR_PORT_M, RIGHT_MOTOR_PORT_B}, pros::MotorGears::blue, pros::MotorUnits::degrees};
 
 // vertical odometry wheel port, diameter, and distance
 
-#ifdef NEW_ROBOT
-#define VERTICAL_PORT -8
-#else
 #define VERTICAL_PORT -6
-#endif
 #define VERTICAL_WHEEL_DIAMETER 1.99
-#define VERTICAL_DISTANCE 0
+#define VERTICAL_DISTANCE 0.25
 
 pros::Rotation vertical{VERTICAL_PORT};
 TrackingWheel verticalWheel{&vertical, VERTICAL_WHEEL_DIAMETER, VERTICAL_DISTANCE};
 
 // horizontal odometry wheel port, diameter, and distance
 
-#define HORIZONTAL_PORT -7
+#define HORIZONTAL_PORT -5
 #define HORIZONTAL_WHEEL_DIAMETER 1.99
-#define HORIZONTAL_DISTANCE 6.5
+#define HORIZONTAL_DISTANCE -4.375
 
 pros::Rotation horizontal{HORIZONTAL_PORT};
 TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL_DISTANCE};
 
 // inertial sensor (IMU_SCALE is how much the imu reports when the robot spins 360 deg)
 
-#define IMU_PORT 5
+#define IMU_PORT 15
 #define IMU_SCALE 358.7
 
 Inertial imu{IMU_PORT, IMU_SCALE};
@@ -145,19 +119,9 @@ Chassis chassis{leftMotors,
 
 // three motor intake
 
-#ifdef NEW_ROBOT
-
-#define INTAKE_MOTOR_FRONT 9
+#define INTAKE_MOTOR_FRONT 8
 #define INTAKE_MOTOR_STORAGE -10
 #define INTAKE_MOTOR_TOP 2
-
-#else
-
-#define INTAKE_MOTOR_FRONT 13
-#define INTAKE_MOTOR_STORAGE -14
-#define INTAKE_MOTOR_TOP 15
-
-#endif
 
 pros::Motor intakeMotorFront{INTAKE_MOTOR_FRONT, pros::MotorGears::blue, pros::MotorUnits::degrees};
 pros::Motor intakeMotorStorage{INTAKE_MOTOR_STORAGE, pros::MotorGears::green, pros::MotorUnits::degrees};
