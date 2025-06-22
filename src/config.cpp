@@ -1,9 +1,13 @@
+#include "barc/log.hpp"
 #include "barc/trackingWheel.hpp"
 #include "main.h"
 #include <cmath>
 
 // default alliance color (can be changed on brain)
 AllianceColor color = barc::RED;
+
+// side of field to run auton (can be changed on brain)
+AutonSide side = LEFT;
 
 // auton program to run by default (can be changed on brain)
 AutonType autonType = ELIMS;
@@ -119,7 +123,7 @@ Chassis chassis{leftMotors,
 
 // three motor intake
 
-#define INTAKE_MOTOR_FRONT 8
+#define INTAKE_MOTOR_FRONT 9
 #define INTAKE_MOTOR_STORAGE -10
 #define INTAKE_MOTOR_TOP 2
 
@@ -140,4 +144,5 @@ void toggle_intake_piston() { toggle_intake_piston(!intake_piston_enabled); }
 void toggle_intake_piston(bool enabled) {
   intake_piston_enabled = enabled;
   intakePiston.set_value(enabled);
+  logMessage(barc::DEBUG, "Intake piston set to %d.\n", enabled);
 }
