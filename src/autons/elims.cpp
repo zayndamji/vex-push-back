@@ -1,5 +1,73 @@
 #include "autons.h"
+#include "barc/intake.hpp"
 #include "config.hpp"
+#include "pros/rtos.hpp"
+
+using namespace barc;
+
+void auton::elims() {
+  chassis.getOdometry().setPose({-55.5, 17, 90}, false);
+
+  // intake 3 blocks
+  intake.move(INTAKE);
+  chassis.moveToPoint(-38, 16, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-25, 24, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+
+  // move towards 2 center blocks
+  chassis.moveToPoint(-13.75, 28, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.swingToHeading(0, {.voltMin = 20, .exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(5.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  toggle_intake_piston();
+  chassis.turnToHeading(15, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  pros::delay(300);
+
+  // go to loader
+  chassis.swingToHeading(90, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-48, 45, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  toggle_intake_piston();
+  chassis.moveToPoint(-48, 45, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  toggle_intake_piston();
+  chassis.turnToHeading(269, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+
+  // intake blocks from loader
+  chassis.move(70);
+  pros::delay(700);
+  chassis.move(0);
+  pros::delay(100);
+
+  // move and turn to goal
+  chassis.moveToPoint(-37.5, 46, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  toggle_intake_piston();
+  chassis.turnToHeading(90, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  pros::delay(100);
+
+  // score blocks in goal
+  chassis.move(30);
+  pros::delay(300);
+  intake.move(SCORE_LONG);
+  //   for (int i = 0; i < 2; i++) {
+  //     chassis.move(50, -50);
+  //     pros::delay(100);
+  //     chassis.move(-50, 50);
+  //     pros::delay(100);
+  //   }
+  chassis.move(10);
+  pros::delay(1500);
+
+  // stop robot (continue scoring blocks)
+  chassis.move(0);
+
+  // anti-jam
+  intake.move(ANTI_JAM_LONG);
+  pros::delay(300);
+  intake.move(SCORE_LONG);
+
+  while ((overallStopwatch.get() / 1000.0) < 15) {
+    pros::delay(10);
+  }
+
+  intake.move(OFF);
+}
 
 void auton::elims_test_1() {
   chassis.getOdometry().setPose({-55.25, 16.5, 90}, false);

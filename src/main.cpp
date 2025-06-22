@@ -155,7 +155,7 @@ void autonomous() {
   //     .waitUntilDone();
 
   if (autonType == ELIMS) {
-    auton::elims_test_2();
+    auton::elims();
   }
 
   logMessage(INFO, "Autonomous Duration: %.3lf seconds.\n", (overallStopwatch.get() / 1000.0));
@@ -184,6 +184,8 @@ void opcontrol() {
 
   chassis.setMovementsEnabled(false);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+
+  intake.setVoltage(127);
 
   // leftDistanceOdometry.setEnabled(true);
   // rightDistanceOdometry.setEnabled(true);

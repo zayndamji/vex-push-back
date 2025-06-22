@@ -5,7 +5,7 @@
 
 namespace barc {
 
-enum IntakeDirection { INTAKE = 0, SCORE_CENTER, SCORE_LONG, OUTTAKE, OFF };
+enum IntakeDirection { INTAKE = 0, SCORE_CENTER, SCORE_LONG, OUTTAKE, ANTI_JAM_LONG, OFF };
 
 class Intake {
 public:

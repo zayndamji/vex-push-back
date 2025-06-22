@@ -35,6 +35,11 @@ void Intake::move() {
     storage.move(-voltage);
     top.move(0);
     break;
+  case ANTI_JAM_LONG:
+    front.move(voltage);
+    storage.move(voltage);
+    top.move(voltage);
+    break;
   case OFF:
     front.move(0);
     storage.move(0);
