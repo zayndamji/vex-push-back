@@ -534,7 +534,7 @@ void Chassis::turnToPointInternal(Movement movement) {
     if (settling)
       deltaTheta = angleError(targetTheta, pose.theta, false);
     else
-      deltaTheta = angleError(targetTheta, pose.theta, false);
+      deltaTheta = angleError(targetTheta, pose.theta, false, movement.direction);
     if (prevDeltaTheta == std::nullopt)
       prevDeltaTheta = deltaTheta;
 
@@ -622,7 +622,7 @@ void Chassis::turnToHeadingInternal(Movement movement) {
     if (settling)
       deltaTheta = angleError(targetTheta, pose.theta, false);
     else
-      deltaTheta = angleError(targetTheta, pose.theta, false);
+      deltaTheta = angleError(targetTheta, pose.theta, false, movement.direction);
 
     prevDeltaTheta = deltaTheta;
     if (clockwise == std::nullopt)
