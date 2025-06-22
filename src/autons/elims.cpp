@@ -38,6 +38,7 @@ void auton::elims() {
   // move and turn to goal
   chassis.moveToPoint(-37.5, 46, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
+  chassis.turnToHeading(180, {.voltMax = 60, .voltMin = 40, .exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(90, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(100);
 
