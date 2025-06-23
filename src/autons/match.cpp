@@ -5,7 +5,30 @@
 
 using namespace barc;
 
-void auton::six_plus_three() {}
+void auton::six_plus_three() {
+  chassis.getOdometry().setPose({-48 + 7.125f + twoWheelOdometry.getPose().y,
+                                 48 - 6.125f - twoWheelOdometry.getPose().x, 90 + twoWheelOdometry.getPose().theta},
+                                false);
+
+  // intake 3 blocks
+  intake.move(INTAKE);
+  chassis.moveToPoint(-38, 16, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-25, 24, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+
+  // go to center goal
+  chassis.turnToPoint(-16.5, 18, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-16.5, 18, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(135, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+
+  // score blocks
+  intake.setVoltage(70);
+  intake.move(SCORE_CENTER);
+  chassis.move(10);
+  pros::delay(1500);
+
+  chassis.move(0);
+  intake.move(OFF);
+}
 
 void auton::nine_long() {
   chassis.getOdometry().setPose({-48 + 7.125f + twoWheelOdometry.getPose().y,
