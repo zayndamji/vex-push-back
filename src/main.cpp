@@ -79,6 +79,10 @@ void autonomous() {
   chassis.setMovementsEnabled(true);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
+  intake.setFrontVoltage(127);
+  intake.setStorageVoltage(127);
+  intake.setTopVoltage(127);
+
   // testing functions (un-comment functions to test various autonomous functions)
   // test::driveSquare(chassis, chassis.getOdometry(), 96);
   // test::driveForward(chassis, chassis.getOdometry(), 24, 3, false);
@@ -188,7 +192,13 @@ void opcontrol() {
   chassis.setMovementsEnabled(false);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
-  intake.setVoltage(127);
+  intake.setFrontVoltage(127);
+  intake.setStorageVoltage(127);
+  intake.setTopVoltage(127);
+
+  if (intake_piston_enabled) {
+    toggle_intake_piston();
+  }
 
   // leftDistanceOdometry.setEnabled(true);
   // rightDistanceOdometry.setEnabled(true);

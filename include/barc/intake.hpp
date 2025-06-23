@@ -11,7 +11,10 @@ class Intake {
 public:
   Intake(pros::Motor &front, pros::Motor &storage, pros::Motor &top);
 
-  void setVoltage(int voltage);
+  void setFrontVoltage(int voltage);
+  void setStorageVoltage(int voltage);
+  void setTopVoltage(int voltage);
+
   void move();
   void move(IntakeDirection direction);
 
@@ -20,7 +23,9 @@ private:
   pros::Motor &storage;
   pros::Motor &top;
 
-  int voltage = 127;
+  int frontVoltage = 127;
+  int storageVoltage = 127;
+  int topVoltage = 127;
 
   IntakeDirection direction = OFF;
 };

@@ -8,37 +8,47 @@ Intake::Intake(pros::Motor &front, pros::Motor &storage, pros::Motor &top) : fro
   top.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
 }
 
-void Intake::setVoltage(int voltage) {
-  this->voltage = voltage;
+void Intake::setTopVoltage(int voltage) {
+  this->topVoltage = voltage;
+  move();
+}
+
+void Intake::setStorageVoltage(int voltage) {
+  this->storageVoltage = voltage;
+  move();
+}
+
+void Intake::setFrontVoltage(int voltage) {
+  this->frontVoltage = voltage;
   move();
 }
 
 void Intake::move() {
   switch (direction) {
   case INTAKE:
-    front.move(voltage);
-    storage.move(voltage);
+    front.move(frontVoltage);
+    storage.move(storageVoltage);
     top.move(0);
     break;
   case SCORE_CENTER:
-    front.move(voltage);
-    storage.move(-voltage);
-    top.move(-voltage);
+    front.move(frontVoltage);
+    storage.move(-storageVoltage);
+    top.move(-topVoltage);
     break;
   case SCORE_LONG:
-    front.move(voltage);
-    storage.move(-voltage);
-    top.move(voltage);
+    front.move(frontVoltage);
+    storage.move(-storageVoltage);
+    top.move(topVoltage);
     break;
   case OUTTAKE:
-    front.move(-voltage);
-    storage.move(-voltage);
+    front.move(-frontVoltage);
+    storage.move(-storageVoltage);
     top.move(0);
     break;
   case ANTI_JAM_LONG:
-    front.move(voltage);
-    storage.move(voltage);
-    top.move(voltage);
+    front.move(frontVoltage);
+    storage.move(storageVoltage);
+    top.move(topVoltage);
     break;
   case OFF:
     front.move(0);
