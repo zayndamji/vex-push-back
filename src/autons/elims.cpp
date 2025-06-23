@@ -5,7 +5,9 @@
 
 using namespace barc;
 
-void auton::elims() {
+void auton::six_plus_three() {}
+
+void auton::nine_long() {
   chassis.getOdometry().setPose({-48 + 7.125f + twoWheelOdometry.getPose().y,
                                  48 - 6.125f - twoWheelOdometry.getPose().x, 90 + twoWheelOdometry.getPose().theta},
                                 false);
