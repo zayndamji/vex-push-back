@@ -17,9 +17,12 @@ void refresh_all_buttons() {
     lv_style_set_text_color(button_map.at(1).style, lv_color_hex(0x00D2FF));
   }
 
-  if (autonType == ELIMS) {
+  if (autonType == NINE_LONG) {
     lv_style_set_border_color(button_map.at(2).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(2).style, lv_color_hex(0x39FF14));
+  } else if (autonType == SIX_PLUS_THREE) {
+    lv_style_set_border_color(button_map.at(3).style, lv_color_hex(0x39FF14));
+    lv_style_set_text_color(button_map.at(3).style, lv_color_hex(0x39FF14));
   }
 
   for (int i = 0; i < button_map.size(); i++) {
@@ -47,8 +50,12 @@ static void event_handler(lv_event_t *e) {
       color = BLUE;
       break;
     case 2:
-      // printf("Elims\n");
-      autonType = ELIMS;
+      // printf("Nine Long\n");
+      autonType = NINE_LONG;
+      break;
+    case 3:
+      // printf("Six plus Three\n");
+      autonType = SIX_PLUS_THREE;
       break;
     }
 
@@ -101,7 +108,8 @@ void lvgl_screen_init() {
   create_button("Red", 120, 40, 5, 5);
   create_button("Blue", 120, 40, 135, 5);
 
-  create_button("Elims", 75, 40, 5, 50);
+  create_button("9 Long", 75, 40, 5, 50);
+  create_button("6 + 3", 75, 40, 90, 50);
 
   stats_label = lv_label_create(lv_scr_act());
   lv_label_set_text(stats_label, "Position is loading...");
