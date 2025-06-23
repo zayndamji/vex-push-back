@@ -30,7 +30,7 @@ Odometry &Chassis::getOdometry() { return odometry; }
 
 void Chassis::setMovementsEnabled(bool enabled) {
   movementsEnabled = enabled;
-  logMessage(DEBUG, "Set movements enabled to %d\n", enabled);
+  logMessage(DEBUG, "[chassis] movements %s\n", enabled ? "enabled" : "disabled");
 }
 
 Chassis &Chassis::moveToPose(float x, float y, float theta, Movement movement) {
@@ -100,7 +100,7 @@ Chassis &Chassis::queue(Movement movement) {
     movement.voltMin = 10;
   movements.push(movement);
 
-  logMessage(DEBUG, "Queued movement type %d\n", movement.type);
+  logMessage(DEBUG, "[chassis] queued movement type %d\n", movement.type);
   return *this;
 }
 
@@ -113,7 +113,7 @@ void Chassis::waitUntilDone() {
     pros::c::task_delay_until(&last, 10);
   }
 
-  logMessage(DEBUG, "Movement has been completed\n");
+  logMessage(DEBUG, "[chassis] movement has been completed\n");
 }
 
 float Chassis::getDistanceTraveled() { return distanceTraveled; }
@@ -130,7 +130,7 @@ void Chassis::waitUntilDistance(float distance) {
     pros::c::task_delay_until(&last, 10);
   }
 
-  logMessage(DEBUG, "Movement has traveled %f units.\n", distance);
+  logMessage(DEBUG, "[chassis] movement has traveled %f units\n", distance);
 }
 
 void Chassis::stop() { move(0); }
