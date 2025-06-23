@@ -6,7 +6,9 @@
 using namespace barc;
 
 void auton::elims() {
-  chassis.getOdometry().setPose({-55.5, 17, 90}, false);
+  chassis.getOdometry().setPose({-48 + 7.125f + twoWheelOdometry.getPose().y,
+                                 48 - 6.125f - twoWheelOdometry.getPose().x, 90 + twoWheelOdometry.getPose().theta},
+                                false);
 
   // intake 3 blocks
   intake.move(INTAKE);
@@ -18,28 +20,27 @@ void auton::elims() {
   chassis.swingToHeading(0, {.voltMin = 20, .exitRange = 1}).waitUntilDone();
   chassis.moveDistance(5.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
-  chassis.turnToHeading(15, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  pros::delay(300);
+  chassis.turnToHeading(15, {.voltMin = 10, .exitRange = 1, .timeout = 500}).waitUntilDone();
 
   // go to loader
-  chassis.swingToHeading(90, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.turnToPoint(-48, 45, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-20, 24, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-48, 46.5, {.voltMax = 60, .voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
   toggle_intake_piston();
-  chassis.moveToPoint(-48, 45, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-48, 46.5, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
-  chassis.turnToHeading(269, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(268, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // intake blocks from loader
   chassis.move(70);
-  pros::delay(700);
+  pros::delay(800);
   chassis.move(0);
   pros::delay(100);
 
   // move and turn to goal
-  chassis.moveToPoint(-37.5, 46, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-37.5, 48, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
   chassis.turnToHeading(180, {.voltMax = 60, .voltMin = 40, .exitRange = 1}).waitUntilDone();
-  chassis.turnToHeading(90, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(89, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(100);
 
   // score blocks in goal
