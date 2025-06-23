@@ -16,15 +16,18 @@ void auton::six_plus_three() {
   chassis.moveToPoint(-25, 24, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // go to center goal
-  chassis.turnToPoint(-16.5, 18, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-16.5, 18, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-17, 18.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  toggle_intake_piston();
+  chassis.moveToPoint(-17, 18.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(135, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // score blocks
   intake.setVoltage(70);
   intake.move(SCORE_CENTER);
+  chassis.move(30);
+  pros::delay(200);
   chassis.move(10);
-  pros::delay(1500);
+  pros::delay(1300);
 
   chassis.move(0);
   intake.move(OFF);
