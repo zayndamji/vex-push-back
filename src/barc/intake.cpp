@@ -139,7 +139,17 @@ void Intake::colorSort() {
       logMessage(TRACE, "Sensed ring type %d\n", current_color);
 
       double deg = front.get_position();
-      while (direction == INTAKE && std::abs(front.get_position() - deg) < 1400 && current_color != color &&
+      while (direction == INTAKE && std::abs(front.get_position() - deg) < 300 && current_color != color &&
+             colorSortEnabled) {
+        front.move(127);
+        storage.move(-127);
+        top.move(-127);
+        current_color = get_current_color();
+        pros::delay(10);
+      }
+
+      deg = front.get_position();
+      while (direction == INTAKE && std::abs(front.get_position() - deg) < 1100 && current_color != color &&
              colorSortEnabled) {
         front.move(127);
         storage.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
