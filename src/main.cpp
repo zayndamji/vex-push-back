@@ -74,7 +74,7 @@ void autonomous() {
   overallStopwatch.reset();
 
   logMessage(INFO, "Battery Level: %.0lf%%\n", pros::battery::get_capacity());
-  logMessage(INFO, "Autonomous Type: %s\n",
+  logMessage(INFO, "Autonomous Type: %s %s\n", ((side == LEFT) ? "Left" : "Right"),
              ((autonType == NINE_LONG)
                   ? "9 Long"
                   : ((autonType == FOUR_PLUS_THREE) ? "4+3" : ((autonType == SOLO_AWP) ? "Solo AWP" : "Unknown"))));

@@ -17,15 +17,23 @@ void refresh_all_buttons() {
     lv_style_set_text_color(button_map.at(1).style, lv_color_hex(0x00D2FF));
   }
 
+  if (side == LEFT) {
+    lv_style_set_border_color(button_map.at(2).style, lv_color_hex(0xFF3131));
+    lv_style_set_text_color(button_map.at(2).style, lv_color_hex(0xFF3131));
+  } else if (side == RIGHT) {
+    lv_style_set_border_color(button_map.at(3).style, lv_color_hex(0x00D2FF));
+    lv_style_set_text_color(button_map.at(3).style, lv_color_hex(0x00D2FF));
+  }
+
   if (autonType == NINE_LONG) {
-    lv_style_set_border_color(button_map.at(2).style, lv_color_hex(0x39FF14));
-    lv_style_set_text_color(button_map.at(2).style, lv_color_hex(0x39FF14));
-  } else if (autonType == FOUR_PLUS_THREE) {
-    lv_style_set_border_color(button_map.at(3).style, lv_color_hex(0x39FF14));
-    lv_style_set_text_color(button_map.at(3).style, lv_color_hex(0x39FF14));
-  } else if (autonType == SOLO_AWP) {
     lv_style_set_border_color(button_map.at(4).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(4).style, lv_color_hex(0x39FF14));
+  } else if (autonType == FOUR_PLUS_THREE) {
+    lv_style_set_border_color(button_map.at(5).style, lv_color_hex(0x39FF14));
+    lv_style_set_text_color(button_map.at(5).style, lv_color_hex(0x39FF14));
+  } else if (autonType == SOLO_AWP) {
+    lv_style_set_border_color(button_map.at(6).style, lv_color_hex(0x39FF14));
+    lv_style_set_text_color(button_map.at(6).style, lv_color_hex(0x39FF14));
   }
 
   for (int i = 0; i < button_map.size(); i++) {
@@ -53,14 +61,22 @@ static void event_handler(lv_event_t *e) {
       color = BLUE;
       break;
     case 2:
+      // printf("Left\n");
+      side = LEFT;
+      break;
+    case 3:
+      // printf("Right\n");
+      side = RIGHT;
+      break;
+    case 4:
       // printf("Nine Long\n");
       autonType = NINE_LONG;
       break;
-    case 3:
+    case 5:
       // printf("Four plus Three\n");
       autonType = FOUR_PLUS_THREE;
       break;
-    case 4:
+    case 6:
       // printf("Solo AWP\n");
       autonType = SOLO_AWP;
       break;
@@ -115,9 +131,12 @@ void lvgl_screen_init() {
   create_button("Red", 120, 40, 5, 5);
   create_button("Blue", 120, 40, 135, 5);
 
-  create_button("9 Long", 75, 40, 5, 50);
-  create_button("4 + 3", 75, 40, 90, 50);
-  create_button("SAWP", 75, 40, 175, 50);
+  create_button("Left", 120, 40, 5, 50);
+  create_button("Right", 120, 40, 135, 50);
+
+  create_button("9 Long", 75, 40, 5, 95);
+  create_button("4 + 3", 75, 40, 90, 95);
+  create_button("SAWP", 75, 40, 175, 95);
 
   stats_label = lv_label_create(lv_scr_act());
   lv_label_set_text(stats_label, "Position is loading...");

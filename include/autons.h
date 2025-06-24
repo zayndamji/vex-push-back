@@ -1,9 +1,13 @@
+#include "barc/allianceColor.hpp"
 #include "barc/api.hpp"
 
+namespace barc {
 enum AutonType { NINE_LONG, FOUR_PLUS_THREE, SOLO_AWP };
+}
 
 extern barc::AllianceColor color;
-extern AutonType autonType;
+extern barc::AutonType autonType;
+extern barc::AutonSide side;
 
 namespace auton {
 
