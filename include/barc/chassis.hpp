@@ -19,7 +19,7 @@ enum class DriveSide {
   RIGHT /** lock the right side of the drivetrain */
 };
 
-enum MovementType { MOVE_TO_POINT = 0, TURN_TO_POINT, TURN_TO_HEADING, MOVE_TO_POSE, SWING_TO_HEADING };
+enum MovementType { MOVE_TO_POINT = 0, TURN_TO_POINT, TURN_TO_HEADING, MOVE_TO_POSE, SWING_TO_HEADING, MOVE_DISTANCE };
 
 struct Movement {
   MovementType type;

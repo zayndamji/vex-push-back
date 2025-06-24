@@ -142,9 +142,15 @@ void auton::four_plus_three() {
 }
 
 void auton::nine_long() {
-  chassis.getOdometry().setPose({-48 + 7.125f + twoWheelOdometry.getPose().y,
-                                 48 - 6.125f - twoWheelOdometry.getPose().x, 90 + twoWheelOdometry.getPose().theta},
-                                false);
+  if (side == LEFT) {
+    chassis.getOdometry().setPose({-48 + 7.125f + twoWheelOdometry.getPose().y,
+                                   48 - 6.125f - twoWheelOdometry.getPose().x, 90 + twoWheelOdometry.getPose().theta},
+                                  false);
+  } else {
+    chassis.getOdometry().setPose({-48 + 7.125f + twoWheelOdometry.getPose().y,
+                                   -48 + 6.125f - twoWheelOdometry.getPose().x, 90 + twoWheelOdometry.getPose().theta},
+                                  false);
+  }
 
   // intake 3 blocks
   intake.move(INTAKE);
@@ -154,7 +160,7 @@ void auton::nine_long() {
   // move towards 2 center blocks
   chassis.moveToPoint(-13.75, 28, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.swingToHeading(0, {.voltMin = 20, .exitRange = 1}).waitUntilDone();
-  chassis.moveDistance(5.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(6.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
   chassis.turnToHeading(15, {.voltMin = 10, .exitRange = 1, .timeout = 500}).waitUntilDone();
 
@@ -173,7 +179,11 @@ void auton::nine_long() {
   pros::delay(100);
 
   // move and turn to goal
-  chassis.moveToPoint(-37.5, 48, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  if (side == LEFT) {
+    chassis.moveToPoint(-37.5, 48, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  } else {
+    chassis.moveToPoint(-37.5, 47.5, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  }
   toggle_intake_piston();
   chassis.turnToHeading(180, {.voltMax = 60, .voltMin = 40, .exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(89, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();

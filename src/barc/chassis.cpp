@@ -55,7 +55,7 @@ Chassis &Chassis::moveDistance(float distance, Movement movement, float startX, 
 }
 
 Chassis &Chassis::moveDistance(float distance, Movement movement, float startX, float startY, float startTheta) {
-  movement.type = MOVE_TO_POINT;
+  movement.type = MOVE_DISTANCE;
   movement.distance = distance;
   movement.x = startX + movement.distance * sin(degToRad(startTheta));
   movement.y = startY + movement.distance * cos(degToRad(startTheta));
@@ -154,6 +154,20 @@ void Chassis::runMovement(Movement movement) {
   Stopwatch movementWatch{"movement"};
   logMessage(DEBUG, "Movement %d running (id %d).\n", movement.type, id);
 
+  if (side == RIGHT && movement.type != MOVE_DISTANCE) {
+    movement.y = -movement.y;
+    movement.theta = 180 - movement.theta;
+    if (movement.theta < 0) {
+      movement.theta += 360;
+    }
+
+    if (movement.lockedSide == DriveSide::LEFT) {
+      movement.lockedSide = DriveSide::RIGHT;
+    } else {
+      movement.lockedSide = DriveSide::LEFT;
+    }
+  }
+
   switch (movement.type) {
   case MOVE_TO_POINT:
     moveToPointInternal(movement);
@@ -169,6 +183,9 @@ void Chassis::runMovement(Movement movement) {
     break;
   case SWING_TO_HEADING:
     swingToHeadingInternal(movement);
+    break;
+  case MOVE_DISTANCE:
+    moveToPointInternal(movement);
     break;
   }
 

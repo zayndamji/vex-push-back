@@ -1,3 +1,4 @@
+#include "barc/allianceColor.hpp"
 #include "barc/log.hpp"
 #include "barc/trackingWheel.hpp"
 #include "main.h"
@@ -8,10 +9,10 @@
 AllianceColor color = barc::RED;
 
 // side of field to run auton (can be changed on brain)
-AutonSide side = LEFT;
+AutonSide side = barc::RIGHT;
 
 // auton program to run by default (can be changed on brain)
-AutonType autonType = SOLO_AWP;
+AutonType autonType = barc::NINE_LONG;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
