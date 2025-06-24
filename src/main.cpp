@@ -74,10 +74,14 @@ void autonomous() {
   overallStopwatch.reset();
 
   logMessage(INFO, "Battery Level: %.0lf%%\n", pros::battery::get_capacity());
-  logMessage(INFO, "Autonomous Type: %s %s\n", ((side == LEFT) ? "Left" : "Right"),
-             ((autonType == NINE_LONG)
-                  ? "9 Long"
-                  : ((autonType == FOUR_PLUS_THREE) ? "4+3" : ((autonType == SOLO_AWP) ? "Solo AWP" : "Unknown"))));
+  if (autonType == SKILLS) {
+    logMessage(INFO, "Autonomous Type: Skills\n");
+  } else {
+    logMessage(INFO, "Autonomous Type: %s %s\n", ((side == LEFT) ? "Left" : "Right"),
+               ((autonType == NINE_LONG)
+                    ? "9 Long"
+                    : ((autonType == FOUR_PLUS_THREE) ? "4+3" : ((autonType == SOLO_AWP) ? "Solo AWP" : "Unknown"))));
+  }
 
   chassis.setMovementsEnabled(true);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
@@ -85,6 +89,7 @@ void autonomous() {
   intake.setFrontVoltage(127);
   intake.setStorageVoltage(127);
   intake.setTopVoltage(127);
+
   intake.setColorSortEnabled(true);
   intake.setTaskEnabled(true);
 
@@ -170,6 +175,10 @@ void autonomous() {
     auton::four_plus_three();
   } else if (autonType == SOLO_AWP) {
     auton::solo_awp();
+  } else if (autonType == SKILLS) {
+    intake.setColorSortEnabled(false);
+    side = AutonSide::LEFT;
+    auton::skills();
   }
 
   logMessage(INFO, "Autonomous Duration: %.3lf seconds.\n", (overallStopwatch.get() / 1000.0));
@@ -217,6 +226,13 @@ void opcontrol() {
 
   uint32_t last = pros::c::millis();
   while (true) {
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
+      bool newState = !intake.getColorSortEnabled();
+      intake.setTaskEnabled(newState);
+      intake.setColorSortEnabled(newState);
+      controller.rumble(".");
+    }
+
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
       intake.setDirection(INTAKE);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
@@ -229,7 +245,7 @@ void opcontrol() {
       intake.setDirection(OFF);
     }
 
-    if (!intake.getColorSortEnabled()) {
+    if (!intake.getTaskEnabled()) {
       intake.move();
     }
 
