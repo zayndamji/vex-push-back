@@ -1,6 +1,7 @@
 #include "barc/log.hpp"
 #include "barc/trackingWheel.hpp"
 #include "main.h"
+#include "pros/optical.hpp"
 #include <cmath>
 
 // default alliance color (can be changed on brain)
@@ -131,7 +132,11 @@ pros::Motor intakeMotorFront{INTAKE_MOTOR_FRONT, pros::MotorGears::blue, pros::M
 pros::Motor intakeMotorStorage{INTAKE_MOTOR_STORAGE, pros::MotorGears::green, pros::MotorUnits::degrees};
 pros::Motor intakeMotorTop{INTAKE_MOTOR_TOP, pros::MotorGears::green, pros::MotorUnits::degrees};
 
-Intake intake{intakeMotorFront, intakeMotorStorage, intakeMotorTop};
+#define INTAKE_OPTICAL 1
+
+pros::Optical intakeOptical{INTAKE_OPTICAL};
+
+Intake intake{intakeMotorFront, intakeMotorStorage, intakeMotorTop, intakeOptical};
 
 #define INTAKE_PISTON_PORT 'A'
 

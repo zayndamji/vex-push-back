@@ -30,6 +30,7 @@ void initialize() {
 
   chassis.getOdometry().run();
   chassis.run();
+  intake.run();
 
   lvgl_screen_init();
 
@@ -84,6 +85,8 @@ void autonomous() {
   intake.setFrontVoltage(127);
   intake.setStorageVoltage(127);
   intake.setTopVoltage(127);
+  intake.setColorSortEnabled(true);
+  intake.setTaskEnabled(true);
 
   // testing functions (un-comment functions to test various autonomous functions)
   // test::driveSquare(chassis, chassis.getOdometry(), 96);
@@ -199,6 +202,8 @@ void opcontrol() {
   intake.setFrontVoltage(127);
   intake.setStorageVoltage(127);
   intake.setTopVoltage(127);
+  intake.setColorSortEnabled(true);
+  intake.setTaskEnabled(true);
 
   if (intake_piston_enabled) {
     toggle_intake_piston();
@@ -213,15 +218,19 @@ void opcontrol() {
   uint32_t last = pros::c::millis();
   while (true) {
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-      intake.move(INTAKE);
+      intake.setDirection(INTAKE);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-      intake.move(OUTTAKE);
+      intake.setDirection(OUTTAKE);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-      intake.move(SCORE_LONG);
+      intake.setDirection(SCORE_LONG);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
-      intake.move(SCORE_CENTER);
+      intake.setDirection(SCORE_CENTER);
     } else {
-      intake.move(OFF);
+      intake.setDirection(OFF);
+    }
+
+    if (!intake.getColorSortEnabled()) {
+      intake.move();
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {

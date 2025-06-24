@@ -1,5 +1,6 @@
 #pragma once
 
+#include "allianceColor.hpp"
 #include "chassis.hpp"
 #include "distance.hpp"
 #include "exitCondition.hpp"
@@ -14,8 +15,3 @@
 #include "timer.hpp"
 #include "trackingWheel.hpp"
 #include "util.hpp"
-
-namespace barc {
-enum AllianceColor { NONE = 0, RED, BLUE };
-enum AutonSide { LEFT = 0, RIGHT };
-} // namespace barc

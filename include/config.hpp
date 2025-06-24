@@ -1,5 +1,6 @@
 #pragma once
 
+#include "barc/api.hpp"
 #include "barc/chassis.hpp"
 #include "barc/distance.hpp"
 #include "barc/imu.hpp"
