@@ -74,7 +74,9 @@ void autonomous() {
 
   logMessage(INFO, "Battery Level: %.0lf%%\n", pros::battery::get_capacity());
   logMessage(INFO, "Autonomous Type: %s\n",
-             ((autonType == NINE_LONG) ? "9 Long" : ((autonType == FOUR_PLUS_THREE) ? "4+3" : "Unknown")));
+             ((autonType == NINE_LONG)
+                  ? "9 Long"
+                  : ((autonType == FOUR_PLUS_THREE) ? "4+3" : ((autonType == SOLO_AWP) ? "Solo AWP" : "Unknown"))));
 
   chassis.setMovementsEnabled(true);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
@@ -163,6 +165,8 @@ void autonomous() {
     auton::nine_long();
   } else if (autonType == FOUR_PLUS_THREE) {
     auton::four_plus_three();
+  } else if (autonType == SOLO_AWP) {
+    auton::solo_awp();
   }
 
   logMessage(INFO, "Autonomous Duration: %.3lf seconds.\n", (overallStopwatch.get() / 1000.0));

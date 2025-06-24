@@ -23,6 +23,9 @@ void refresh_all_buttons() {
   } else if (autonType == FOUR_PLUS_THREE) {
     lv_style_set_border_color(button_map.at(3).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(3).style, lv_color_hex(0x39FF14));
+  } else if (autonType == SOLO_AWP) {
+    lv_style_set_border_color(button_map.at(4).style, lv_color_hex(0x39FF14));
+    lv_style_set_text_color(button_map.at(4).style, lv_color_hex(0x39FF14));
   }
 
   for (int i = 0; i < button_map.size(); i++) {
@@ -56,6 +59,10 @@ static void event_handler(lv_event_t *e) {
     case 3:
       // printf("Four plus Three\n");
       autonType = FOUR_PLUS_THREE;
+      break;
+    case 4:
+      // printf("Solo AWP\n");
+      autonType = SOLO_AWP;
       break;
     }
 
@@ -110,6 +117,7 @@ void lvgl_screen_init() {
 
   create_button("9 Long", 75, 40, 5, 50);
   create_button("4 + 3", 75, 40, 90, 50);
+  create_button("SAWP", 75, 40, 175, 50);
 
   stats_label = lv_label_create(lv_scr_act());
   lv_label_set_text(stats_label, "Position is loading...");

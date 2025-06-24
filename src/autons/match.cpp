@@ -5,6 +5,85 @@
 
 using namespace barc;
 
+void auton::solo_awp() {
+  chassis.getOdometry().setPose({-48 + 7.125f + chassis.getOdometry().getPose().y,
+                                 48 - 6.125f - chassis.getOdometry().getPose().x,
+                                 90 + chassis.getOdometry().getPose().theta},
+                                false);
+
+  // move to loader
+  chassis.moveToPoint(chassis.getOdometry().getPose().x, 45.75, {.voltMax = 80, .voltMin = 10, .exitRange = 1})
+      .waitUntilDone();
+  toggle_intake_piston();
+  intake.move(INTAKE);
+  chassis.turnToHeading(270, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+
+  // intake blocks from loader
+  chassis.move(55);
+  pros::delay(850);
+  chassis.move(0);
+  pros::delay(100);
+
+  // move and turn to goal
+  chassis.moveToPoint(-37.5, 48.25, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  toggle_intake_piston();
+  chassis.turnToHeading(180, {.voltMax = 80, .voltMin = 30, .exitRange = 5}).waitUntilDone();
+  chassis.turnToHeading(89, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+
+  // score blocks in goal
+  chassis.move(30);
+  pros::delay(300);
+  intake.move(SCORE_LONG);
+  // chassis.move(10);
+  pros::delay(1800);
+
+  // intake 3 blocks
+  chassis.moveDistance(-7, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  intake.move(INTAKE);
+  chassis.turnToPoint(-31.5, 36, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-31.5, 36, {.voltMin = 40, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-28.5, 27, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+
+  // go to center upper goal
+  chassis.turnToPoint(-15, 15, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  toggle_intake_piston();
+  chassis.moveToPoint(-15, 15, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+
+  // score blocks
+  intake.setTopVoltage(65);
+  intake.move(SCORE_CENTER);
+  chassis.turnToHeading(130, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  // chassis.move(10);
+  pros::delay(1000);
+
+  // intake 3 blocks
+  chassis.moveDistance(-10, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  intake.move(INTAKE);
+  toggle_intake_piston();
+  chassis.turnToPoint(-26, -19, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-26, -19, {.voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+
+  // go to center lower goal
+  chassis.turnToPoint(-14, -14, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-14, -14, {.voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
+
+  // outtake into goal
+  intake.setFrontVoltage(127);
+  intake.move(OUTTAKE);
+  chassis.turnToHeading(42, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+
+  chassis.move(15);
+  pros::delay(200);
+  chassis.move(0);
+
+  while ((overallStopwatch.get() / 1000.0) < 15) {
+    pros::delay(10);
+  }
+
+  chassis.move(0);
+  intake.move(OFF);
+}
+
 void auton::four_plus_three() {
   chassis.getOdometry().setPose({-48 + 7.125f + chassis.getOdometry().getPose().y,
                                  48 - 6.125f - chassis.getOdometry().getPose().x,
