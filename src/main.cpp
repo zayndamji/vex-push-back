@@ -218,6 +218,10 @@ void opcontrol() {
     toggle_intake_piston();
   }
 
+  if (aligner_piston_enabled) {
+    toggle_aligner_piston();
+  }
+
   // leftDistanceOdometry.setEnabled(true);
   // rightDistanceOdometry.setEnabled(true);
   // chassis.getOdometry().setPose({-41, 0, 90}, false);
@@ -251,6 +255,10 @@ void opcontrol() {
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
       toggle_intake_piston();
+    }
+
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
+      toggle_aligner_piston();
     }
 
     int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);

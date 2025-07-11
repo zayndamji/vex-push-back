@@ -153,3 +153,17 @@ void toggle_intake_piston(bool enabled) {
   intakePiston.set_value(enabled);
   logMessage(barc::DEBUG, "Intake piston set to %d.\n", enabled);
 }
+
+#define ALIGNER_PISTON_PORT 'B'
+
+pros::adi::Pneumatics alignerPiston{ALIGNER_PISTON_PORT, false};
+
+bool aligner_piston_enabled = false;
+
+void toggle_aligner_piston() { toggle_aligner_piston(!aligner_piston_enabled); }
+
+void toggle_aligner_piston(bool enabled) {
+  aligner_piston_enabled = enabled;
+  alignerPiston.set_value(enabled);
+  logMessage(barc::DEBUG, "Aligner piston set to %d.\n", enabled);
+}

@@ -38,3 +38,8 @@ extern pros::adi::Pneumatics intakePiston;
 void toggle_intake_piston();
 void toggle_intake_piston(bool enabled);
 extern bool intake_piston_enabled;
+
+extern pros::adi::Pneumatics alignerPiston;
+void toggle_aligner_piston();
+void toggle_aligner_piston(bool enabled);
+extern bool aligner_piston_enabled;
