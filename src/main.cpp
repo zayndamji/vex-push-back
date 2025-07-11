@@ -35,6 +35,8 @@ void initialize() {
   lvgl_screen_init();
 
   currentLevel = barc::DEBUG;
+
+  
 }
 
 /**
@@ -214,7 +216,7 @@ void opcontrol() {
   intake.setColorSortEnabled(true);
   intake.setTaskEnabled(true);
 
-  if (intake_piston_enabled) {
+  if (!intake_piston_enabled) {
     toggle_intake_piston();
   }
 
@@ -255,9 +257,6 @@ void opcontrol() {
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
       toggle_intake_piston();
-    }
-
-    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
       toggle_aligner_piston();
     }
 

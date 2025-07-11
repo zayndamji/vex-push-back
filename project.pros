@@ -1,7 +1,7 @@
 {
   "py/object": "pros.conductor.project.Project",
   "py/state": {
-    "project_name": "MOARobot",
+    "project_name": "test",
     "target": "v5",
     "templates": {
       "kernel": {
@@ -257,7 +257,7 @@
     "upload_options": {
       "description": "Push Back library and competition code for team 11101B Barcbots Getting There",
       "icon": "pros",
-      "slot": 3
+      "slot": 4
     },
     "use_early_access": false
   }
