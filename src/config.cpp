@@ -66,6 +66,7 @@ Odometry twoWheelOdometry{verticalWheel, horizontalWheel, imu, {}};
 // angularPID = turning movement
 // swingPID = swing movement
 
+// PID constants
 PID lateralPID = {9, 0, 50};
 PID curvePID{2.5, 0, 9};
 PID angularPID{1.7, 0, 9};
