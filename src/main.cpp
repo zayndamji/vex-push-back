@@ -36,7 +36,7 @@ void initialize() {
 
   currentLevel = barc::DEBUG;
 
-  
+  toggle_aligner_piston();
 }
 
 /**
@@ -216,7 +216,7 @@ void opcontrol() {
   intake.setColorSortEnabled(true);
   intake.setTaskEnabled(true);
 
-  if (!intake_piston_enabled) {
+  if (intake_piston_enabled) {
     toggle_intake_piston();
   }
 
