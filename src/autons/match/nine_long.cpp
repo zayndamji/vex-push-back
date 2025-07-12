@@ -52,6 +52,7 @@ void auton::nine_long() {
   pros::delay(100);
 
   // score blocks in goal
+  toggle_aligner_piston();
   chassis.move(30);
   pros::delay(300);
   intake.move(SCORE_LONG);
