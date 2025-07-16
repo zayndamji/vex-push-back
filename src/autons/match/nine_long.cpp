@@ -14,10 +14,14 @@ void auton::nine_long() {
                                   false);
   }
 
+  Pose currPose = chassis.getOdometry().getPose();
+  logMessage(DEBUG, "Starting movement to %f, %f, %f\n", currPose.x, currPose.y, currPose.theta);
+
   // intake 3 blocks
   intake.move(INTAKE);
   chassis.moveToPoint(-38, 16, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-25, 24, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-25, 24, {.voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  toggle_aligner_piston();
 
   // move towards 2 center blocks
   chassis.moveToPoint(-13.75, 28, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -28,9 +32,10 @@ void auton::nine_long() {
 
   // go to loader
   chassis.moveToPoint(-20, 24, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.turnToPoint(-48, 46.5, {.voltMax = 60, .voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
+  chassis.turnToPoint(-48, 46, {.voltMax = 60, .voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
   toggle_intake_piston();
-  chassis.moveToPoint(-48, 46.5, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  toggle_aligner_piston();
+  chassis.moveToPoint(-48, 46, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
   chassis.turnToHeading(268, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
@@ -47,12 +52,12 @@ void auton::nine_long() {
     chassis.moveToPoint(-37.5, 47.5, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
   toggle_intake_piston();
+  toggle_aligner_piston();
   chassis.turnToHeading(180, {.voltMax = 60, .voltMin = 40, .exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(89, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(100);
 
   // score blocks in goal
-  toggle_aligner_piston();
   chassis.move(30);
   pros::delay(300);
   intake.move(SCORE_LONG);
