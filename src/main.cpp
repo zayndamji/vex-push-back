@@ -92,7 +92,7 @@ void autonomous() {
   intake.setStorageVoltage(127);
   intake.setTopVoltage(127);
 
-  intake.setColorSortEnabled(true);
+  intake.setColorSortEnabled(false);
   intake.setTaskEnabled(true);
 
   // testing functions (un-comment functions to test various autonomous functions)

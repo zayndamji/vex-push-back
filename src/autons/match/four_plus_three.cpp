@@ -22,14 +22,15 @@ void auton::four_plus_three() {
   chassis.turnToHeading(270, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // intake blocks from loader
-  chassis.move(60);
-  pros::delay(400);
+  chassis.move(70);
+  pros::delay(500);
   chassis.move(0);
   pros::delay(500);
 
   // move and turn to goal
-  chassis.moveToPoint(-37.5, 47.5, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-37.5, 48, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
+  toggle_aligner_piston();
   chassis.turnToHeading(180, {.voltMax = 60, .voltMin = 40, .exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(89, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(100);
@@ -51,6 +52,7 @@ void auton::four_plus_three() {
   if (side == LEFT) {
     // go to center upper goal
     chassis.turnToPoint(-15, 15, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+    toggle_aligner_piston();
     toggle_intake_piston();
     chassis.moveToPoint(-15, 15, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
