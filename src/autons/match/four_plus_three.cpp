@@ -25,14 +25,14 @@ void auton::four_plus_three() {
   chassis.move(70);
   pros::delay(500);
   chassis.move(0);
-  pros::delay(500);
+  pros::delay(450);
 
   // move and turn to goal
-  chassis.moveToPoint(-37.5, 48, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-39, 47.5, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
   toggle_aligner_piston();
-  chassis.turnToHeading(180, {.voltMax = 60, .voltMin = 40, .exitRange = 1}).waitUntilDone();
-  chassis.turnToHeading(89, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(180, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(90, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(100);
 
   // score blocks in goal
@@ -43,21 +43,20 @@ void auton::four_plus_three() {
   pros::delay(2500);
 
   // intake 3 blocks
-  chassis.moveDistance(-7, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(-8, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   intake.move(INTAKE);
-  chassis.turnToPoint(-31.5, 36, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-31.5, 36, {.voltMin = 40, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-28.5, 27, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-24, 24, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-24, 24, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   if (side == LEFT) {
     // go to center upper goal
     chassis.turnToPoint(-15, 15, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
     toggle_aligner_piston();
     toggle_intake_piston();
-    chassis.moveToPoint(-15, 15, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-14.2, 14.2, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
     // score blocks
-    intake.setTopVoltage(55);
+    intake.setTopVoltage(25);
     intake.move(SCORE_CENTER);
     chassis.turnToHeading(135, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     // chassis.move(10);
