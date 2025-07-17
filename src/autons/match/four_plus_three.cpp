@@ -23,7 +23,7 @@ void auton::four_plus_three() {
 
   // intake blocks from loader
   chassis.move(70);
-  pros::delay(500);
+  pros::delay(470);
   chassis.move(0);
   pros::delay(450);
 
@@ -46,7 +46,7 @@ void auton::four_plus_three() {
   chassis.moveDistance(-8, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   intake.move(INTAKE);
   chassis.turnToPoint(-24, 24, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-24, 24, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-24, 24, {.voltMax = 30, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   if (side == LEFT) {
     // go to center upper goal
@@ -70,11 +70,11 @@ void auton::four_plus_three() {
     intake.move(OFF);
   } else {
     // go to center lower goal
-    chassis.turnToPoint(-14, 14, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-14, 14, {.voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
+    chassis.turnToPoint(-15, 13, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-15, 13, {.voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
 
     // outtake into goal
-    intake.setFrontVoltage(127);
+    intake.setFrontVoltage(80);
     intake.move(OUTTAKE);
     chassis.turnToHeading(138, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
 
