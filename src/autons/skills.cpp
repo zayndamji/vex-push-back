@@ -29,6 +29,7 @@ void auton::skills() {
   // move and turn to goal
   chassis.moveToPoint(-40, 47.25, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
+  toggle_aligner_piston();
   chassis.turnToHeading(180, {.voltMax = 80, .voltMin = 30, .exitRange = 5}).waitUntilDone();
   chassis.turnToHeading(90, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
@@ -49,6 +50,7 @@ void auton::skills() {
   chassis.moveToPoint(-50, -43.5, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // setup for intaking from loader
+  toggle_aligner_piston();
   toggle_intake_piston();
   intake.move(barc::INTAKE);
   chassis.turnToHeading(270, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -62,6 +64,7 @@ void auton::skills() {
   // move and turn to goal
   chassis.moveToPoint(-40, -47.75, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
+  toggle_aligner_piston();
   chassis.turnToHeading(180, {.voltMax = 80, .voltMin = 30, .exitRange = 5}).waitUntilDone();
   chassis.turnToHeading(90, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
@@ -84,6 +87,7 @@ void auton::skills() {
 
   // setup for intaking from loader
   toggle_intake_piston();
+  toggle_aligner_piston();
   intake.move(barc::INTAKE);
   chassis.turnToHeading(90, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
@@ -96,6 +100,7 @@ void auton::skills() {
   // move and turn to goal
   chassis.moveToPoint(37.5, -48.5, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
+  toggle_aligner_piston();
   chassis.turnToHeading(180, {.voltMax = 80, .voltMin = 30, .exitRange = 5}).waitUntilDone();
   chassis.turnToHeading(270, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
@@ -117,6 +122,7 @@ void auton::skills() {
 
   // setup for intaking from loader
   toggle_intake_piston();
+  toggle_aligner_piston();
   intake.move(barc::INTAKE);
   chassis.turnToHeading(90, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
@@ -129,6 +135,7 @@ void auton::skills() {
   // move and turn to goal
   chassis.moveToPoint(38, 47.75, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
+  toggle_aligner_piston();
   chassis.turnToHeading(180, {.voltMax = 80, .voltMin = 30, .exitRange = 5}).waitUntilDone();
   chassis.turnToHeading(270, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
