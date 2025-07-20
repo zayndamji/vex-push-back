@@ -11,13 +11,12 @@ void auton::skills() {
                                  90 + chassis.getOdometry().getPose().theta},
                                 false);
 
-  //scoring positions 
-  Pose pos1 = {-21,47.5, 90};
-  Pose pos2 = {-21,-47.5, 90};
-  Pose pos3 = {21,-47.5, 90};
-  Pose pos4 = {21,47.5, 90};
+  // scoring positions
+  Pose pos1 = {-21, 47.5, 90};
+  Pose pos2 = {-21, -47.5, 90};
+  Pose pos3 = {21, -47.5, 90};
+  Pose pos4 = {21, 47.5, 90};
   float a = 11.75;
-
 
   // SECTION 1 - FIRST LOADER + LONG GOAL
 
@@ -48,21 +47,22 @@ void auton::skills() {
   // chassis.move(10);
   pros::delay(3000);
 
-  //pose reset
-  chassis.getOdometry().printPose();
+  // pose reset
+  chassis.getOdometry().printPose(false);
+  chassis.getOdometry().printPose(true);
 
-  float curHeading = chassis.getOdometry().getPose().theta;
-  printf("%lf, %f\n",a*cosf(curHeading-90), cosf(curHeading-90));
-  printf("%lf\n",a*sinf(curHeading-90));
-  chassis.getOdometry().setPose({pos1.x-a*cosf(curHeading-90),
-                                 pos1.y-a*sinf(curHeading-90),
-                                 curHeading},
-                                false);
-  
-  chassis.getOdometry().printPose();
+  float curHeading = chassis.getOdometry().getPose(true).theta;
+  printf("%f, %f, %f\n", curHeading, a * cosf(curHeading - M_PI_2), cosf(curHeading - M_PI_2));
+  printf("%f, %f, %f\n", curHeading, a * sinf(curHeading - M_PI_2), sinf(curHeading - M_PI_2));
+
+  chassis.getOdometry().setPose(
+      {pos1.x - a * cosf(curHeading - M_PI_2), pos1.y - a * sinf(curHeading - M_PI_2), curHeading}, true);
+
+  chassis.getOdometry().printPose(false);
+  chassis.getOdometry().printPose(true);
 
   return;
-  
+
   // SECTION 2 - SECOND LOADER + LONG GOAL
 
   // drive towards second loader
