@@ -25,6 +25,11 @@ Pose Odometry::getPose(bool radians, bool standardPos) {
   return pose;
 }
 
+void Odometry::printPose() {
+  Pose p = getPose();
+  logMessage(INFO, "Odometry Pose: (%.2f, %.2f, %.2f)\n", p.x, p.y, p.theta);
+}
+
 void Odometry::setPose(Pose pose, bool radians) {
   if (radians)
     odomPose = pose;

@@ -13,6 +13,7 @@ public:
   Odometry(TrackingWheel &vertical, TrackingWheel &horizontal, Inertial &imu,
            const std::initializer_list<DistanceOdometry *> distanceSensors);
   Pose getPose(bool radians = false, bool standardPos = false);
+  void printPose();
   void setPose(Pose pose, bool radians);
   void updateUsingDistance();
   void update();
