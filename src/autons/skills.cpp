@@ -22,9 +22,9 @@ void auton::skills() {
 
   // intake blocks from loader
   chassis.move(60);
-  pros::delay(3000);
+  pros::delay(1500);
   chassis.move(0);
-  pros::delay(100);
+  pros::delay(1500);
 
   // move and turn to goal
   chassis.moveToPoint(-40, 47.25, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -46,8 +46,8 @@ void auton::skills() {
   chassis.moveDistance(-9, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   intake.move(barc::OUTTAKE);
   chassis.turnToPoint(-42.5, -24, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-42.5, -24, {.voltMin = 40, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-50, -43.5, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-42.5, -24, {.voltMax = 80, .voltMin = 20, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-50, -46, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // setup for intaking from loader
   toggle_aligner_piston();
@@ -56,13 +56,13 @@ void auton::skills() {
   chassis.turnToHeading(270, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // intake blocks from loader
-  chassis.move(55);
-  pros::delay(3000);
+  chassis.move(60);
+  pros::delay(1500);
   chassis.move(0);
-  pros::delay(100);
+  pros::delay(1500);
 
   // move and turn to goal
-  chassis.moveToPoint(-40, -47.75, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-40, -48, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
   toggle_aligner_piston();
   chassis.turnToHeading(180, {.voltMax = 80, .voltMin = 30, .exitRange = 5}).waitUntilDone();
@@ -80,10 +80,10 @@ void auton::skills() {
   // go to third loader
   chassis.moveDistance(-12, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   intake.move(barc::OUTTAKE);
-  chassis.turnToPoint(-36, -56, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-36, -56, {.voltMax = 90, .voltMin = 40, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(24, -60, {.voltMax = 90, .voltMin = 40, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(46.5, -48, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-36, -55, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-36, -55, {.voltMax = 80, .voltMin = 40, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(24, -59, {.voltMax = 80, .voltMin = 40, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(46.5, -47, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // setup for intaking from loader
   toggle_intake_piston();
@@ -93,12 +93,12 @@ void auton::skills() {
 
   // intake blocks from loader
   chassis.move(60);
-  pros::delay(3000);
+  pros::delay(1500);
   chassis.move(0);
-  pros::delay(100);
+  pros::delay(1500);
 
   // move and turn to goal
-  chassis.moveToPoint(37.5, -48.5, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(37.5, -46, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
   toggle_aligner_piston();
   chassis.turnToHeading(180, {.voltMax = 80, .voltMin = 30, .exitRange = 5}).waitUntilDone();
@@ -117,8 +117,8 @@ void auton::skills() {
   chassis.moveDistance(-8, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   intake.move(barc::OUTTAKE);
   chassis.turnToPoint(40, 24, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(40, 24, {.voltMin = 40, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(48, 46, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(40, 24, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(45, 47, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // setup for intaking from loader
   toggle_intake_piston();
@@ -128,12 +128,12 @@ void auton::skills() {
 
   // intake blocks from loader
   chassis.move(60);
-  pros::delay(3000);
+  pros::delay(1500);
   chassis.move(0);
-  pros::delay(100);
+  pros::delay(1500);
 
   // move and turn to goal
-  chassis.moveToPoint(38, 47.75, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(38, 49.75, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
   toggle_aligner_piston();
   chassis.turnToHeading(180, {.voltMax = 80, .voltMin = 30, .exitRange = 5}).waitUntilDone();
@@ -151,18 +151,18 @@ void auton::skills() {
   // go to other side
   chassis.moveDistance(-12, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   intake.move(barc::OUTTAKE);
-  chassis.turnToPoint(36, 54, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(36, 54, {.voltMax = 90, .voltMin = 40, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-24, 58, {.voltMax = 90, .voltMin = 40, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(36, 58, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(36, 58, {.voltMax = 80, .voltMin = 40, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-30, 58, {.voltMax = 80, .voltMin = 40, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-46.5, 48.5, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // align to park zone
-  chassis.turnToPoint(-64, 24, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-64, 24, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.turnToHeading(0, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-64, 24, {.forwards = true, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-64, 24, {.forwards = true, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(180, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // go into park zone and clear
-  chassis.move(-80);
+  chassis.move(80);
   pros::delay(2000);
   chassis.move(0);
 }
