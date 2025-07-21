@@ -37,8 +37,8 @@ void auton::skills() {
   chassis.moveToPoint(-40, 47.25, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
   toggle_aligner_piston();
-  chassis.turnToHeading(180, {.voltMax = 80, .voltMin = 30, .exitRange = 5}).waitUntilDone();
-  chassis.turnToHeading(90, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(180, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(91, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // score blocks in goal
   chassis.move(30);
@@ -48,33 +48,33 @@ void auton::skills() {
   pros::delay(3000);
 
   // pose reset
-  chassis.getOdometry().printPose(false);
-  chassis.getOdometry().printPose(true);
+  // chassis.getOdometry().printPose(false);
+  // chassis.getOdometry().printPose(true);
 
   float curHeading = chassis.getOdometry().getPose(true).theta;
-  printf("%f, %f, %f\n", curHeading, a * cosf(curHeading - M_PI_2), cosf(curHeading - M_PI_2));
-  printf("%f, %f, %f\n", curHeading, a * sinf(curHeading - M_PI_2), sinf(curHeading - M_PI_2));
 
   chassis.getOdometry().setPose(
       {pos1.x - a * cosf(curHeading - M_PI_2), pos1.y - a * sinf(curHeading - M_PI_2), curHeading}, true);
 
-  chassis.getOdometry().printPose(false);
-  chassis.getOdometry().printPose(true);
+  // chassis.getOdometry().printPose(false);
+  // chassis.getOdometry().printPose(true);
 
   // SECTION 2 - SECOND LOADER + LONG GOAL
 
   // drive towards second loader
   chassis.moveDistance(-9, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   intake.move(barc::OUTTAKE);
-  chassis.turnToPoint(-42.5, -24, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-42.5, -24, {.voltMax = 80, .voltMin = 20, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-50, -46, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-
+  chassis.turnToPoint(-42.5, -24, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-42.5, -24, {.voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-46, -46, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  
   // setup for intaking from loader
   toggle_aligner_piston();
   toggle_intake_piston();
   intake.move(barc::INTAKE);
-  chassis.turnToHeading(270, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(270, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-50, -46, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+
 
   // intake blocks from loader
   chassis.move(60);
@@ -96,21 +96,19 @@ void auton::skills() {
   // chassis.move(10);
   pros::delay(3000);
 
+  printf("resetting after second position\n");
+
   // pose reset
   chassis.getOdometry().printPose(false);
   chassis.getOdometry().printPose(true);
 
   curHeading = chassis.getOdometry().getPose(true).theta;
-  printf("%f, %f, %f\n", curHeading, a * cosf(curHeading - M_PI_2), cosf(curHeading - M_PI_2));
-  printf("%f, %f, %f\n", curHeading, a * sinf(curHeading - M_PI_2), sinf(curHeading - M_PI_2));
 
   chassis.getOdometry().setPose(
       {pos2.x - a * cosf(curHeading - M_PI_2), pos2.y - a * sinf(curHeading - M_PI_2), curHeading}, true);
 
   chassis.getOdometry().printPose(false);
   chassis.getOdometry().printPose(true);
-
-  return;
   
 
   // SECTION 3 - THIRD LOADER + LONG GOAL
@@ -136,10 +134,10 @@ void auton::skills() {
   pros::delay(1500);
 
   // move and turn to goal
-  chassis.moveToPoint(37.5, -46, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(37.5, -46.5, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
   toggle_aligner_piston();
-  chassis.turnToHeading(180, {.voltMax = 80, .voltMin = 30, .exitRange = 5}).waitUntilDone();
+  chassis.turnToHeading(180, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(270, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // score blocks in goal
@@ -148,6 +146,23 @@ void auton::skills() {
   intake.move(SCORE_LONG);
   // chassis.move(10);
   pros::delay(3000);
+
+  printf("resetting after second position\n");
+
+  // pose reset
+  chassis.getOdometry().printPose(false);
+  chassis.getOdometry().printPose(true);
+
+  curHeading = chassis.getOdometry().getPose(true).theta;
+
+  chassis.getOdometry().setPose(
+      {pos3.x + a * cosf(curHeading - M_PI_2), pos3.y - a * sinf(curHeading - M_PI_2), curHeading}, true);
+
+  chassis.getOdometry().printPose(false);
+  chassis.getOdometry().printPose(true);
+
+  return;
+
 
   // SECTION 4 - FOURTH LOADER + LONG GOAL
 
@@ -174,7 +189,7 @@ void auton::skills() {
   chassis.moveToPoint(38, 49.75, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
   toggle_aligner_piston();
-  chassis.turnToHeading(180, {.voltMax = 80, .voltMin = 30, .exitRange = 5}).waitUntilDone();
+  chassis.turnToHeading(180, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(270, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // score blocks in goal
