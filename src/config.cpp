@@ -55,7 +55,7 @@ TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL
 // inertial sensor (IMU_SCALE is how much the imu reports when the robot spins 360 deg)
 
 #define IMU_PORT 15
-#define IMU_SCALE 358.7
+#define IMU_SCALE 360
 
 Inertial imu{IMU_PORT, IMU_SCALE};
 
