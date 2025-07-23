@@ -22,17 +22,17 @@ void auton::skills() {
   // SECTION 1 - FIRST LOADER + LONG GOAL
 
   // move to loader
-  chassis.moveToPoint(chassis.getOdometry().getPose().x, 45.25, {.voltMax = 80, .voltMin = 10, .exitRange = 1})
+  chassis.moveToPoint(chassis.getOdometry().getPose().x, 45.25, {.voltMax = 60, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
   toggle_intake_piston();
   intake.move(INTAKE);
   chassis.turnToHeading(271, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // intake blocks from loader
-  chassis.move(50);
-  pros::delay(1000);
+  chassis.move(60);
+  pros::delay(1200);
   chassis.move(0);
-  pros::delay(2000);
+  pros::delay(1800);
 
   // move back and turn
   chassis.move(-30);
