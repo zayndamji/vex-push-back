@@ -37,7 +37,7 @@ pros::MotorGroup rightMotors{
 // vertical odometry wheel port, diameter, and distance
 
 #define VERTICAL_PORT -6
-#define VERTICAL_WHEEL_DIAMETER 1.99
+#define VERTICAL_WHEEL_DIAMETER 1.995
 #define VERTICAL_DISTANCE 0.25
 
 pros::Rotation vertical{VERTICAL_PORT};
@@ -46,7 +46,7 @@ TrackingWheel verticalWheel{&vertical, VERTICAL_WHEEL_DIAMETER, VERTICAL_DISTANC
 // horizontal odometry wheel port, diameter, and distance
 
 #define HORIZONTAL_PORT -5
-#define HORIZONTAL_WHEEL_DIAMETER 1.99
+#define HORIZONTAL_WHEEL_DIAMETER 1.995
 #define HORIZONTAL_DISTANCE -4.375
 
 pros::Rotation horizontal{HORIZONTAL_PORT};
@@ -55,7 +55,7 @@ TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL
 // inertial sensor (IMU_SCALE is how much the imu reports when the robot spins 360 deg)
 
 #define IMU_PORT 15
-#define IMU_SCALE 360
+#define IMU_SCALE 359
 
 Inertial imu{IMU_PORT, IMU_SCALE};
 

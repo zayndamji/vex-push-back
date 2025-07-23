@@ -34,7 +34,7 @@ void initialize() {
 
   lvgl_screen_init();
 
-  currentLevel = barc::DEBUG;
+  currentLevel = barc::INFO;
 
   toggle_aligner_piston();
 }
