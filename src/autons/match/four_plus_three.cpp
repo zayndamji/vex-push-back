@@ -53,7 +53,7 @@ void auton::four_plus_three() {
     chassis.turnToPoint(-15, 15, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
     toggle_aligner_piston();
     toggle_intake_piston();
-    chassis.moveToPoint(-14.2, 14.2, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-14, 14, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
     // score blocks
     intake.setTopVoltage(25);

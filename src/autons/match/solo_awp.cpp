@@ -43,10 +43,10 @@ void auton::solo_awp() {
   chassis.moveToPoint(-24, 22, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // go to center upper goal
-  chassis.turnToPoint(-15, 13, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-14, 14, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_aligner_piston();
   toggle_intake_piston();
-  chassis.moveToPoint(-15, 13, {.voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-14, 14, {.voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // score blocks
   intake.setTopVoltage(25);
@@ -63,11 +63,11 @@ void auton::solo_awp() {
   chassis.moveToPoint(-25, -25, {.voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // go to center lower goal
-  chassis.turnToPoint(-14.7, -13.7, {.voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-14.7, -13.7, {.voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
+  chassis.turnToPoint(-14, -14, {.voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-14, -14, {.voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
   intake.setFrontVoltage(80);
   intake.move(OUTTAKE);
-  chassis.turnToPoint(0, 3, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(0, 1, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.waitUntilDone();
 
   // outtake into goal
