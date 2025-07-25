@@ -20,46 +20,44 @@ void auton::nine_long() {
   // intake 3 blocks
   intake.move(INTAKE);
   chassis.moveToPoint(-38, 16, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-25, 24, {.voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-25, 24, {.voltMax = 55, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_aligner_piston();
 
   // move towards 2 center blocks
-  chassis.moveToPoint(-13.75, 28, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-13, 28, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.swingToHeading(0, {.voltMin = 20, .exitRange = 1}).waitUntilDone();
   chassis.moveDistance(6.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
   chassis.turnToHeading(15, {.voltMin = 10, .exitRange = 1, .timeout = 500}).waitUntilDone();
-
+  pros::delay(100);
+  toggle_intake_piston();
+  pros::delay(100);
+  
   // go to loader
   chassis.moveToPoint(-20, 24, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.turnToPoint(-48, 46, {.voltMax = 60, .voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
-  toggle_intake_piston();
   toggle_aligner_piston();
   chassis.moveToPoint(-48, 46, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
   chassis.turnToHeading(268, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // intake blocks from loader
-  chassis.move(60);
-  pros::delay(400);
+  chassis.move(65);
+  pros::delay(450);
   chassis.move(0);
-  pros::delay(500);
+  pros::delay(380);
 
   // move and turn to goal
-  if (side == LEFT) {
-    chassis.moveToPoint(-37.5, 48, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  } else {
-    chassis.moveToPoint(-37.5, 47.5, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  }
+  chassis.moveToPoint(-37.5, 47, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
   toggle_aligner_piston();
   chassis.turnToHeading(180, {.voltMax = 60, .voltMin = 40, .exitRange = 1}).waitUntilDone();
-  chassis.turnToHeading(89, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(90, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(100);
 
   // score blocks in goal
   chassis.move(30);
-  pros::delay(300);
+  pros::delay(400);
   intake.move(SCORE_LONG);
   //   for (int i = 0; i < 2; i++) {
   //     chassis.move(50, -50);
@@ -74,9 +72,9 @@ void auton::nine_long() {
   chassis.move(0);
 
   // anti-jam
-  intake.move(ANTI_JAM_LONG);
-  pros::delay(300);
-  intake.move(SCORE_LONG);
+  // intake.move(ANTI_JAM_LONG);
+  // pros::delay(300);
+  // intake.move(SCORE_LONG);
 
   while ((overallStopwatch.get() / 1000.0) < 15) {
     pros::delay(10);

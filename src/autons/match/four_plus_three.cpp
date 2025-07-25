@@ -23,7 +23,7 @@ void auton::four_plus_three() {
 
   // intake blocks from loader
   chassis.move(70);
-  pros::delay(470);
+  pros::delay(450);
   chassis.move(0);
   pros::delay(450);
 
@@ -37,7 +37,7 @@ void auton::four_plus_three() {
 
   // score blocks in goal
   chassis.move(30);
-  pros::delay(300);
+  pros::delay(400);
   intake.move(SCORE_LONG);
   chassis.move(15);
   pros::delay(2500);
