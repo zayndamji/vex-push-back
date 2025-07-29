@@ -49,7 +49,7 @@ void auton::solo_awp() {
   chassis.moveToPoint(-14, 14, {.voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // score blocks
-  intake.setTopVoltage(25);
+  intake.setTopVoltage(100);
   intake.move(SCORE_CENTER);
   chassis.turnToHeading(137, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   // chassis.move(10);

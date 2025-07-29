@@ -50,13 +50,13 @@ void auton::four_plus_three() {
 
   if (side == LEFT) {
     // go to center upper goal
-    chassis.turnToPoint(-15, 15, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-14.3, 15.7, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
     toggle_aligner_piston();
     toggle_intake_piston();
-    chassis.moveToPoint(-14, 14, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-13.3, 14.7, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
     // score blocks
-    intake.setTopVoltage(25);
+    intake.setTopVoltage(100);
     intake.move(SCORE_CENTER);
     chassis.turnToHeading(135, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     // chassis.move(10);
