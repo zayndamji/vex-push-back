@@ -43,8 +43,8 @@ void auton::skills() {
   chassis.turnToHeading(91, {.voltMax = 80, .voltMin = 30, .exitRange = 3}).waitUntilDone();
 
   // move towards goal
-  chassis.moveToPoint(-40, 48, {.forwards = true, .voltMax = 30, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.turnToHeading(91, {.voltMax = 30, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-40, 48, {.forwards = true, .voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(91, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // score blocks in goal
   chassis.move(30);
@@ -64,16 +64,16 @@ void auton::skills() {
   intake.move(barc::OUTTAKE);
   chassis.turnToPoint(-42.5, -24, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-42.5, -24, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-50, -46, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-50, -47, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   
   // setup for intaking from loader
   toggle_aligner_piston();
   toggle_intake_piston();
   intake.move(barc::INTAKE);
-  chassis.turnToHeading(270, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(271, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // intake blocks from loader
-  chassis.move(60);
+  chassis.move(65);
   pros::delay(1500);
   chassis.move(0);
   pros::delay(1500);
@@ -88,7 +88,7 @@ void auton::skills() {
 
   // move towards goal
   chassis.moveToPoint(-40, -48, {.forwards = true, .voltMax = 35, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.turnToHeading(90, {.voltMax = 35, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(90, {.voltMax = 45, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // score blocks in goal
   chassis.move(30);
@@ -113,24 +113,24 @@ void auton::skills() {
   chassis.turnToPoint(-36, -57, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-36, -57, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(24, -61, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(38, -52, {.voltMax = 30, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(41, -49, {.voltMax = 30, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.turnToHeading(90, {.voltMax = 30, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(38, -52, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(41, -49, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(90, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
   toggle_aligner_piston();
-  chassis.moveToPoint(50, -47.5, {.voltMax = 30, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(50, -47, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   printf("pos3 ready to turn to loader: \n");
   chassis.getOdometry().printPose(false);
 
   // setup for intaking from loader
   intake.move(barc::INTAKE);
-  chassis.turnToHeading(90, {.voltMax = 30, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(92, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   printf("pos3 at loader: \n");
   chassis.getOdometry().printPose(false);
 
   // intake blocks from loader
-  chassis.move(60);
+  chassis.move(65);
   pros::delay(1500);
   chassis.move(0);
   pros::delay(1500);
@@ -144,8 +144,8 @@ void auton::skills() {
   chassis.turnToHeading(270, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   
   // move and turn to goal
-  chassis.moveToPoint(37.5, -48.5, {.forwards = true, .voltMax = 35, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.turnToHeading(270, {.voltMax = 35, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(37.5, -47, {.forwards = true, .voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(270, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   printf("pos3 aitming at goal: \n");
   chassis.getOdometry().printPose(false); 
 
@@ -178,7 +178,7 @@ void auton::skills() {
   toggle_intake_piston();
   toggle_aligner_piston();
   intake.move(barc::INTAKE);
-  chassis.turnToHeading(90, {.voltMax = 35, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(90, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // intake blocks from loader
   chassis.move(60);
@@ -195,8 +195,8 @@ void auton::skills() {
   chassis.turnToHeading(270, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // move and turn to goal
-  chassis.moveToPoint(38, 47, {.forwards = true, .voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.turnToHeading(270, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(38, 47, {.forwards = true, .voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(270, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.getOdometry().printPose(false);
 
   // score blocks in goal
@@ -220,9 +220,9 @@ void auton::skills() {
   chassis.moveDistance(-12, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   intake.move(barc::OUTTAKE);
   chassis.turnToPoint(36, 57, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(36, 57, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-38, 57, {.voltMax = 80, .voltMin = 40, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-46.5, 48.5, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(36, 57, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-40, 57, {.voltMax = 80, .voltMin = 40, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-46.5, 48.5, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
 
   // align to park zone
@@ -232,6 +232,6 @@ void auton::skills() {
 
   // go into park zone and clear
   chassis.move(80);
-  pros::delay(2000);
+  pros::delay(1800);
   chassis.move(0);
 }

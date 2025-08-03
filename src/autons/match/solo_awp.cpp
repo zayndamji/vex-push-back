@@ -34,7 +34,7 @@ void auton::solo_awp() {
   // pros::delay(300);
   intake.move(SCORE_LONG);
   // chassis.move(10);
-  pros::delay(1700);
+  pros::delay(1300);
 
   // intake 3 blocks
   chassis.moveDistance(-8, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -64,9 +64,9 @@ void auton::solo_awp() {
 
   // go to center lower goal
   chassis.turnToPoint(-14, -14, {.voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-14, -14, {.voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
   intake.setFrontVoltage(80);
   intake.move(OUTTAKE);
+  chassis.moveToPoint(-14, -14, {.voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
   chassis.turnToPoint(0, 1, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.waitUntilDone();
 

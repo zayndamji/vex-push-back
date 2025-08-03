@@ -41,7 +41,7 @@ void Intake::move() {
   case SCORE_CENTER:
     front.move(frontVoltage);
     storage.move(-storageVoltage);
-    top.move(0.3 * -topVoltage);
+    top.move(0.4 * -topVoltage);
     break;
   case SCORE_LONG:
     front.move(frontVoltage);

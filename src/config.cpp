@@ -12,7 +12,7 @@ AllianceColor color = barc::RED;
 AutonSide side = barc::LEFT;
 
 // auton program to run by default (can be changed on brain)
-AutonType autonType = barc::SKILLS;
+AutonType autonType = barc::FOUR_PLUS_THREE;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
@@ -28,7 +28,7 @@ pros::MotorGroup leftMotors{
 // right side of drivetrain motors
 
 #define RIGHT_MOTOR_PORT_F 16
-#define RIGHT_MOTOR_PORT_M 17
+#define RIGHT_MOTOR_PORT_M 3
 #define RIGHT_MOTOR_PORT_B 20
 
 pros::MotorGroup rightMotors{
