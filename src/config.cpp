@@ -67,7 +67,20 @@ Odometry twoWheelOdometry{verticalWheel, horizontalWheel, imu, {}};
 // swingPID = swing movement
 
 // PID constants
-PID lateralPID = {9, 0, 50};
+PID lateralPID = {7.5, 0, 50};
+/*
+|  P    | I | D   | Slew | Drift After Stopping | Time for 24in |
+|-------|---|-----|------|----------------------|---------------|
+|  9    | 0 | 50  | 10   | 1.5 in               | 660 ms        |
+|  9    | 0 | 50  | 5    | 1.5 in               | 700 ms        |
+|  8    | 0 | 50  | 10   | 1.0 in               | 700 ms        |
+|  8    | 0 | 50  | 7    | 1.0 in               | 720 ms        |
+|  8    | 0 | 50  | 5    | 1.0 in               | 760 ms        |
+|  7.5  | 0 | 50  | 10   | 0.9 in               | 740 ms        |  // option chosen
+|  7.5  | 0 | 50  | 7    | 0.8 in               | 760 ms        |
+|  7.5  | 0 | 50  | 5    | 0.8 in               | 790 ms        |
+*/
+
 PID curvePID{2.5, 0, 9};
 PID angularPID{1.35, 0, 9}; // shorter turns
 // PID angularPID{1.4, 0, 11}; // longer turns
