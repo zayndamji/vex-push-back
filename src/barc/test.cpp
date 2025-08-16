@@ -93,23 +93,23 @@ void barc::test::driveForward(Chassis &chassis, Odometry &odometry, double lengt
 }
 
 void barc::test::turnToHeading(Chassis &chassis, Odometry &odometry) {
-  chassis.turnToHeading(90, {.exitRange = 0.5}).waitUntilDone();
+  chassis.turnToHeading(90, {.exitRange = 1}).waitUntilDone();
   pros::delay(1000);
-  Pose pose = odometry.getPose();
-  printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+  chassis.getOdometry().printPose();
+  printf("\n\n");
 
-  chassis.turnToHeading(225, {.exitRange = 0.5}).waitUntilDone();
+  chassis.turnToHeading(225, {.exitRange = 1}).waitUntilDone();
   pros::delay(1000);
-  pose = odometry.getPose();
-  printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+  chassis.getOdometry().printPose();
+  printf("\n\n");
 
-  chassis.turnToHeading(315, {.exitRange = 0.5}).waitUntilDone();
+  chassis.turnToHeading(315, {.exitRange = 1}).waitUntilDone();
   pros::delay(1000);
-  pose = odometry.getPose();
-  printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+  chassis.getOdometry().printPose();
+  printf("\n\n");
 
-  chassis.turnToHeading(0, {.exitRange = 0.5}).waitUntilDone();
+  chassis.turnToHeading(0, {.exitRange = 1}).waitUntilDone();
   pros::delay(1000);
-  pose = odometry.getPose();
-  printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+  chassis.getOdometry().printPose();
+  printf("\n\n");
 }

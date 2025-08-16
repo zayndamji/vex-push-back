@@ -34,7 +34,7 @@ void initialize() {
 
   lvgl_screen_init();
 
-  currentLevel = barc::INFO;
+  currentLevel = barc::DEBUG;
 
   toggle_aligner_piston();
 }
@@ -98,24 +98,8 @@ void autonomous() {
   // testing functions (un-comment functions to test various autonomous functions)
   // test::driveSquare(chassis, chassis.getOdometry(), 96);
   // test::driveForward(chassis, chassis.getOdometry(), 24, 3, false);
-  // test::turnToHeading(chassis, chassis.getOdometry());
-
-  // testing basic turns
-  // chassis.turnToPoint(24, 24).waitUntilDone();
-  // chassis.move(0);
-  // pros::delay(1000);
-  // Pose pose = chassis.getOdometry().getPose();
-  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  // chassis.turnToPoint(-24, 24).waitUntilDone();
-  // chassis.move(0);
-  // pros::delay(1000);
-  // pose = chassis.getOdometry().getPose();
-  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  // chassis.turnToHeading(45).waitUntilDone();
-  // chassis.move(0);
-  // pros::delay(1000);
-  // Pose pose = chassis.getOdometry().getPose();
-  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+  test::turnToHeading(chassis, chassis.getOdometry());
+  return;
 
   // testing long movement
   // chassis.moveToPoint(-24, 72).waitUntilDone();
