@@ -24,23 +24,27 @@ enum MovementType { MOVE_TO_POINT = 0, TURN_TO_POINT, TURN_TO_HEADING, MOVE_TO_P
 struct Movement {
   MovementType type;
 
+  // target position
   float x = 0;
   float y = 0;
   float theta = 0;
   float distance = 0;
 
+  // physical movement config
   bool forwards = true;
-
   float voltMax = 127;
   float voltMin = 0;
   float exitRange = 0;
   float lead = 0.6;
 
+  // direction config
   DriveSide lockedSide = DriveSide::LEFT;
   AngularDirection direction = AngularDirection::AUTO;
 
+  // specifically used for lateral movements
   bool angularCorrection = true;
 
+  // timeout
   int timeout = 3000;
 };
 
