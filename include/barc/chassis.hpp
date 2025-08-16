@@ -41,9 +41,6 @@ struct Movement {
 
   bool angularCorrection = true;
 
-  bool driveClamping = true;
-  bool turnClamping = true;
-
   int timeout = 3000;
 };
 
