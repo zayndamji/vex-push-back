@@ -12,16 +12,18 @@
 #include "timer.hpp"
 #include <algorithm>
 #include <cmath>
+#include <initializer_list>
 
 using namespace barc;
 
 Chassis::Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors, float trackWidth, float wheelDiameter,
-                 float rpm, Odometry &odometry, PID &lateralPID, PID &angularPID, PID &curvePID, PID &swingPID,
+                 float rpm, Odometry &odometry, const std::initializer_list<DynamicPID> lateralPIDList,
+                 const std::initializer_list<DynamicPID> angularPIDList, PID &curvePID, PID &swingPID,
                  ExitCondition &lateralLargeExit, ExitCondition &lateralSmallExit, ExitCondition &angularLargeExit,
                  ExitCondition &angularSmallExit, ExitCondition &swingLargeExit, ExitCondition &swingSmallExit,
                  float slew)
     : leftMotors(leftMotors), rightMotors(rightMotors), trackWidth(trackWidth), wheelDiameter(wheelDiameter),
-      rpm(rpm), odometry{odometry}, lateralPID(lateralPID), curvePID(curvePID), angularPID(angularPID),
+      rpm(rpm), odometry{odometry}, lateralPIDList(lateralPIDList), angularPIDList(angularPIDList), curvePID(curvePID),
       swingPID(swingPID), lateralLargeExit(lateralLargeExit), lateralSmallExit(lateralSmallExit),
       angularLargeExit(angularLargeExit), angularSmallExit(angularSmallExit), swingLargeExit(swingLargeExit),
       swingSmallExit(swingSmallExit), slew(slew){};
@@ -168,6 +170,8 @@ void Chassis::runMovement(Movement movement) {
     }
   }
 
+  choosePID(movement);
+
   switch (movement.type) {
   case MOVE_TO_POINT:
     moveToPointInternal(movement);
@@ -219,10 +223,10 @@ void Chassis::run() {
 
 void Chassis::moveToPoseInternal(Movement movement) {
   // reset PIDs and exit conditions
-  lateralPID.reset();
+  movement.lateralPID.reset();
   lateralLargeExit.reset();
   lateralSmallExit.reset();
-  curvePID.reset();
+  movement.curvePID.reset();
   angularLargeExit.reset();
   angularSmallExit.reset();
 
@@ -301,8 +305,8 @@ void Chassis::moveToPoseInternal(Movement movement) {
     angularLargeExit.update(radToDeg(angularError));
 
     // get output from PIDs
-    float lateralOut = lateralPID.update(lateralError);
-    float curveOut = curvePID.update(radToDeg(angularError));
+    float lateralOut = movement.lateralPID.update(lateralError);
+    float curveOut = movement.curvePID.update(radToDeg(angularError));
 
     // apply restrictions on angular speed
     curveOut = std::clamp(curveOut, -movement.voltMax, movement.voltMax);
@@ -364,10 +368,10 @@ void Chassis::moveToPoseInternal(Movement movement) {
 
 void Chassis::moveToPointInternal(Movement movement) {
   // reset PIDs and exit conditions
-  lateralPID.reset();
+  movement.lateralPID.reset();
   lateralLargeExit.reset();
   lateralSmallExit.reset();
-  curvePID.reset();
+  movement.curvePID.reset();
 
   // initialize vars used between iterations
   Pose lastPose = odometry.getPose();
@@ -424,8 +428,8 @@ void Chassis::moveToPointInternal(Movement movement) {
     lateralLargeExit.update(lateralError);
 
     // get output from PIDs
-    float lateralOut = lateralPID.update(lateralError);
-    float angularOut = curvePID.update(radToDeg(angularError));
+    float lateralOut = movement.lateralPID.update(lateralError);
+    float angularOut = movement.curvePID.update(radToDeg(angularError));
     logMessage(TRACE, "out-%f, %f", lateralOut, angularOut);
 
     if (distTarget < 6) {
@@ -506,7 +510,7 @@ void Chassis::turnToPointInternal(Movement movement) {
   Timer timer(movement.timeout);
   angularLargeExit.reset();
   angularSmallExit.reset();
-  angularPID.reset();
+  movement.angularPID.reset();
 
   // main loop
   while (!timer.isDone() && !angularLargeExit.getExit() && !angularSmallExit.getExit() && movementsEnabled) {
@@ -544,7 +548,7 @@ void Chassis::turnToPointInternal(Movement movement) {
       break;
 
     // calculate the speed
-    motorPower = angularPID.update(deltaTheta);
+    motorPower = movement.angularPID.update(deltaTheta);
     angularLargeExit.update(deltaTheta);
     angularSmallExit.update(deltaTheta);
 
@@ -593,7 +597,7 @@ void Chassis::turnToHeadingInternal(Movement movement) {
   // reset PID & exit
   angularSmallExit.reset();
   angularLargeExit.reset();
-  angularPID.reset();
+  movement.angularPID.reset();
 
   uint32_t last = pros::c::millis();
   while (!timer.isDone() && !angularLargeExit.getExit() && !angularSmallExit.getExit() && movementsEnabled) {
@@ -623,7 +627,7 @@ void Chassis::turnToHeadingInternal(Movement movement) {
       break;
 
     // calculate the speed
-    motorPower = angularPID.update(deltaTheta);
+    motorPower = movement.angularPID.update(deltaTheta);
     angularSmallExit.update(deltaTheta);
     angularLargeExit.update(deltaTheta);
 
@@ -672,7 +676,7 @@ void Chassis::swingToHeadingInternal(Movement movement) {
 
   swingLargeExit.reset();
   swingSmallExit.reset();
-  swingPID.reset();
+  movement.swingPID.reset();
 
   // get original braking mode of that side of the drivetrain so we can set it back to it after this motion ends
   pros::MotorBrake brakeMode = (movement.lockedSide == DriveSide::LEFT) ? leftMotors.get_brake_mode_all().at(0)
@@ -718,7 +722,7 @@ void Chassis::swingToHeadingInternal(Movement movement) {
       break;
 
     // calculate the speed
-    motorPower = swingPID.update(deltaTheta);
+    motorPower = movement.swingPID.update(deltaTheta);
     swingLargeExit.update(deltaTheta);
     swingSmallExit.update(deltaTheta);
 
@@ -761,3 +765,56 @@ void Chassis::swingToHeadingInternal(Movement movement) {
 }
 
 void Chassis::arcade(int throttle, int turn) { move(throttle + turn, throttle - turn); }
+
+void Chassis::choosePID(Movement &movement) {
+  chooseLateralPID(movement);
+  chooseAngularPID(movement);
+  movement.curvePID = curvePID;
+  movement.swingPID = swingPID;
+}
+
+void Chassis::chooseLateralPID(Movement &movement) {
+  if (movement.lateralPID == placeholderPID) {
+    movement.lateralPID = lateralPIDList[0].pid; // default to the first lateral PID
+
+    // calculate target pose in standard form
+    Pose target(movement.x, movement.y, M_PI_2 - degToRad(movement.theta));
+    if (!movement.forwards)
+      target.theta = fmod(target.theta + M_PI, 2 * M_PI); // backwards movement
+
+    Pose pose = odometry.getPose(true, true);
+
+    float distToTarget = pose.distance(target);
+
+    for (DynamicPID &dynamicPID : lateralPIDList) {
+      if (dynamicPID.minThreshold <= distToTarget && dynamicPID.maxThreshold >= distToTarget) {
+        movement.lateralPID = dynamicPID.pid;
+        break;
+      }
+    }
+  }
+}
+
+void Chassis::chooseAngularPID(Movement &movement) {
+  if (movement.angularPID == placeholderPID) {
+    movement.angularPID = angularPIDList[0].pid; // default to the first angular PID
+
+    Pose pose = odometry.getPose(true, true);
+
+    float target = movement.theta;
+    if (movement.type == MovementType::TURN_TO_POINT) {
+      float deltaX = movement.x - pose.x;
+      float deltaY = movement.y - pose.y;
+      target = fmod(radToDeg(M_PI_2 - atan2(deltaY, deltaX)), 360);
+    }
+
+    float deltaTheta = angleError(movement.theta, pose.theta, false, movement.direction);
+
+    for (DynamicPID &dynamicPID : angularPIDList) {
+      if (dynamicPID.minThreshold <= deltaTheta && dynamicPID.maxThreshold >= deltaTheta) {
+        movement.angularPID = dynamicPID.pid;
+        break;
+      }
+    }
+  }
+}

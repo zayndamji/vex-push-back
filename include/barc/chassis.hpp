@@ -5,6 +5,7 @@
 #include "barc/pid.hpp"
 #include "pros/motor_group.hpp"
 #include <queue>
+#include <vector>
 
 namespace barc {
 
@@ -46,12 +47,19 @@ struct Movement {
 
   // timeout
   int timeout = 3000;
+
+  // pids
+  PID &lateralPID = placeholderPID;
+  PID &angularPID = placeholderPID;
+  PID &curvePID = placeholderPID;
+  PID &swingPID = placeholderPID;
 };
 
 class Chassis {
 public:
   Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors, float trackWidth, float wheelDiameter, float rpm,
-          Odometry &odometry, PID &lateralPID, PID &angularPID, PID &curvePID, PID &swingPID,
+          Odometry &odometry, const std::initializer_list<DynamicPID> lateralPIDList,
+          const std::initializer_list<DynamicPID> angularPIDList, PID &curvePID, PID &swingPID,
           ExitCondition &lateralLargeExit, ExitCondition &lateralSmallExit, ExitCondition &angularLargeExit,
           ExitCondition &angularSmallExit, ExitCondition &swingLargeExit, ExitCondition &swingSmallExit, float slew);
 
@@ -96,8 +104,8 @@ private:
 
   Odometry &odometry;
 
-  PID &lateralPID;
-  PID &angularPID;
+  std::vector<DynamicPID> lateralPIDList;
+  std::vector<DynamicPID> angularPIDList;
   PID &curvePID;
   PID &swingPID;
 
@@ -122,6 +130,10 @@ private:
   void turnToPointInternal(Movement movement);
   void turnToHeadingInternal(Movement movement);
   void swingToHeadingInternal(Movement movement);
+
+  void choosePID(Movement &movement);
+  void chooseLateralPID(Movement &movement);
+  void chooseAngularPID(Movement &movement);
 
   float distanceTraveled = 0;
 };

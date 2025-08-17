@@ -20,3 +20,7 @@ void PID::reset() {
   integral = 0;
   prevError = 0;
 }
+
+bool PID::operator==(const PID &other) const { return kP == other.kP && kI == other.kI && kD == other.kD; }
+
+PID placeholderPID{0, 0, 0};

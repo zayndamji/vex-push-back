@@ -1,5 +1,6 @@
 #include "barc/allianceColor.hpp"
 #include "barc/log.hpp"
+#include "barc/pid.hpp"
 #include "barc/trackingWheel.hpp"
 #include "main.h"
 #include "pros/optical.hpp"
@@ -67,7 +68,7 @@ Odometry twoWheelOdometry{verticalWheel, horizontalWheel, imu, {}};
 // swingPID = swing movement
 
 // PID constants
-PID lateralPID = {7.5, 0, 50};
+DynamicPID lateralPID{{7.5, 0, 50}};
 /*
 |  P    | I | D   | Slew | Drift After Stopping | Time for 24in |
 |-------|---|-----|------|----------------------|---------------|
@@ -81,9 +82,10 @@ PID lateralPID = {7.5, 0, 50};
 |  7.5  | 0 | 50  | 5    | 0.8 in               | 790 ms        |
 */
 
+DynamicPID angularPIDShort{{1.35, 0, 9}, 0, 135};  // shorter turns
+DynamicPID angularPIDLong{{1.4, 0, 11}, 136, 360}; // longer turns
+
 PID curvePID{2.5, 0, 9};
-PID angularPID{1.35, 0, 9}; // shorter turns
-// PID angularPID{1.4, 0, 11}; // longer turns
 PID swingPID{2, 0, 9};
 
 // when to exit in turning movements
@@ -126,8 +128,8 @@ Chassis chassis{leftMotors,
                 wheelDiameter,
                 rpm,
                 twoWheelOdometry,
-                lateralPID,
-                angularPID,
+                {lateralPID},
+                {angularPIDShort, angularPIDLong},
                 curvePID,
                 swingPID,
                 lateralLargeExit,

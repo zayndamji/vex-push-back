@@ -24,8 +24,6 @@ extern barc::Chassis chassis;
 
 extern barc::Odometry twoWheelOdometry;
 
-extern barc::PID lateralPID;
-
 extern pros::Rotation horizontal;
 extern pros::Rotation vertical;
 
