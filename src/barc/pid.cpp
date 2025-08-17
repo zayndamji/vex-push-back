@@ -1,4 +1,5 @@
 #include "barc/pid.hpp"
+#include "log.hpp"
 
 using namespace barc;
 
@@ -19,6 +20,10 @@ float PID::update(const float error) {
 void PID::reset() {
   integral = 0;
   prevError = 0;
+}
+
+std::string PID::toString() const {
+  return "{" + std::to_string(kP) + ", " + std::to_string(kI) + ", " + std::to_string(kD) + "}";
 }
 
 bool PID::operator==(const PID &other) const { return kP == other.kP && kI == other.kI && kD == other.kD; }

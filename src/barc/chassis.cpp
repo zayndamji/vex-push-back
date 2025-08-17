@@ -771,6 +771,9 @@ void Chassis::choosePID(Movement &movement) {
   chooseAngularPID(movement);
   movement.curvePID = curvePID;
   movement.swingPID = swingPID;
+
+  logMessage(DEBUG, "PID Lateral: %s, Angular: %s\n", movement.lateralPID.toString().c_str(),
+             movement.angularPID.toString().c_str());
 }
 
 void Chassis::chooseLateralPID(Movement &movement) {
