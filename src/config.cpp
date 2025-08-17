@@ -82,8 +82,8 @@ DynamicPID lateralPID{{7.5, 0, 50}};
 |  7.5  | 0 | 50  | 5    | 0.8 in               | 790 ms        |
 */
 
-DynamicPID angularPIDShort{{1.35, 0, 9}, 0, 135};  // shorter turns
-DynamicPID angularPIDLong{{1.4, 0, 11}, 136, 360}; // longer turns
+DynamicPID angularPIDShort{{1.35, 0, 9}, 0, 120};  // shorter turns
+DynamicPID angularPIDLong{{1.4, 0, 11}, 121, 360}; // longer turns
 
 PID curvePID{2.5, 0, 9};
 PID swingPID{2, 0, 9};

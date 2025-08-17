@@ -223,10 +223,10 @@ void Chassis::run() {
 
 void Chassis::moveToPoseInternal(Movement movement) {
   // reset PIDs and exit conditions
-  movement.lateralPID.reset();
+  movement.lateralPID->reset();
   lateralLargeExit.reset();
   lateralSmallExit.reset();
-  movement.curvePID.reset();
+  movement.curvePID->reset();
   angularLargeExit.reset();
   angularSmallExit.reset();
 
@@ -305,8 +305,8 @@ void Chassis::moveToPoseInternal(Movement movement) {
     angularLargeExit.update(radToDeg(angularError));
 
     // get output from PIDs
-    float lateralOut = movement.lateralPID.update(lateralError);
-    float curveOut = movement.curvePID.update(radToDeg(angularError));
+    float lateralOut = movement.lateralPID->update(lateralError);
+    float curveOut = movement.curvePID->update(radToDeg(angularError));
 
     // apply restrictions on angular speed
     curveOut = std::clamp(curveOut, -movement.voltMax, movement.voltMax);
@@ -368,10 +368,10 @@ void Chassis::moveToPoseInternal(Movement movement) {
 
 void Chassis::moveToPointInternal(Movement movement) {
   // reset PIDs and exit conditions
-  movement.lateralPID.reset();
+  movement.lateralPID->reset();
   lateralLargeExit.reset();
   lateralSmallExit.reset();
-  movement.curvePID.reset();
+  movement.curvePID->reset();
 
   // initialize vars used between iterations
   Pose lastPose = odometry.getPose();
@@ -428,8 +428,8 @@ void Chassis::moveToPointInternal(Movement movement) {
     lateralLargeExit.update(lateralError);
 
     // get output from PIDs
-    float lateralOut = movement.lateralPID.update(lateralError);
-    float angularOut = movement.curvePID.update(radToDeg(angularError));
+    float lateralOut = movement.lateralPID->update(lateralError);
+    float angularOut = movement.curvePID->update(radToDeg(angularError));
     logMessage(TRACE, "out-%f, %f", lateralOut, angularOut);
 
     if (distTarget < 6) {
@@ -510,7 +510,7 @@ void Chassis::turnToPointInternal(Movement movement) {
   Timer timer(movement.timeout);
   angularLargeExit.reset();
   angularSmallExit.reset();
-  movement.angularPID.reset();
+  movement.angularPID->reset();
 
   // main loop
   while (!timer.isDone() && !angularLargeExit.getExit() && !angularSmallExit.getExit() && movementsEnabled) {
@@ -548,7 +548,7 @@ void Chassis::turnToPointInternal(Movement movement) {
       break;
 
     // calculate the speed
-    motorPower = movement.angularPID.update(deltaTheta);
+    motorPower = movement.angularPID->update(deltaTheta);
     angularLargeExit.update(deltaTheta);
     angularSmallExit.update(deltaTheta);
 
@@ -597,7 +597,7 @@ void Chassis::turnToHeadingInternal(Movement movement) {
   // reset PID & exit
   angularSmallExit.reset();
   angularLargeExit.reset();
-  movement.angularPID.reset();
+  movement.angularPID->reset();
 
   uint32_t last = pros::c::millis();
   while (!timer.isDone() && !angularLargeExit.getExit() && !angularSmallExit.getExit() && movementsEnabled) {
@@ -627,7 +627,7 @@ void Chassis::turnToHeadingInternal(Movement movement) {
       break;
 
     // calculate the speed
-    motorPower = movement.angularPID.update(deltaTheta);
+    motorPower = movement.angularPID->update(deltaTheta);
     angularSmallExit.update(deltaTheta);
     angularLargeExit.update(deltaTheta);
 
@@ -676,7 +676,7 @@ void Chassis::swingToHeadingInternal(Movement movement) {
 
   swingLargeExit.reset();
   swingSmallExit.reset();
-  movement.swingPID.reset();
+  movement.swingPID->reset();
 
   // get original braking mode of that side of the drivetrain so we can set it back to it after this motion ends
   pros::MotorBrake brakeMode = (movement.lockedSide == DriveSide::LEFT) ? leftMotors.get_brake_mode_all().at(0)
@@ -722,7 +722,7 @@ void Chassis::swingToHeadingInternal(Movement movement) {
       break;
 
     // calculate the speed
-    motorPower = movement.swingPID.update(deltaTheta);
+    motorPower = movement.swingPID->update(deltaTheta);
     swingLargeExit.update(deltaTheta);
     swingSmallExit.update(deltaTheta);
 
@@ -769,16 +769,16 @@ void Chassis::arcade(int throttle, int turn) { move(throttle + turn, throttle - 
 void Chassis::choosePID(Movement &movement) {
   chooseLateralPID(movement);
   chooseAngularPID(movement);
-  movement.curvePID = curvePID;
-  movement.swingPID = swingPID;
+  movement.curvePID = &curvePID;
+  movement.swingPID = &swingPID;
 
-  logMessage(DEBUG, "PID Lateral: %s, Angular: %s\n", movement.lateralPID.toString().c_str(),
-             movement.angularPID.toString().c_str());
+  logMessage(DEBUG, "PID Lateral: %s, Angular: %s\n", movement.lateralPID->toString().c_str(),
+             movement.angularPID->toString().c_str());
 }
 
 void Chassis::chooseLateralPID(Movement &movement) {
-  if (movement.lateralPID == placeholderPID) {
-    movement.lateralPID = lateralPIDList[0].pid; // default to the first lateral PID
+  if (movement.lateralPID == &placeholderPID) {
+    movement.lateralPID = &lateralPIDList[0].pid; // default to the first lateral PID
 
     // calculate target pose in standard form
     Pose target(movement.x, movement.y, M_PI_2 - degToRad(movement.theta));
@@ -791,7 +791,7 @@ void Chassis::chooseLateralPID(Movement &movement) {
 
     for (DynamicPID &dynamicPID : lateralPIDList) {
       if (dynamicPID.minThreshold <= distToTarget && dynamicPID.maxThreshold >= distToTarget) {
-        movement.lateralPID = dynamicPID.pid;
+        movement.lateralPID = &dynamicPID.pid;
         break;
       }
     }
@@ -799,23 +799,23 @@ void Chassis::chooseLateralPID(Movement &movement) {
 }
 
 void Chassis::chooseAngularPID(Movement &movement) {
-  if (movement.angularPID == placeholderPID) {
-    movement.angularPID = angularPIDList[0].pid; // default to the first angular PID
+  if (movement.angularPID == &placeholderPID) {
+    movement.angularPID = &angularPIDList[0].pid; // default to the first angular PID
 
     Pose pose = odometry.getPose(true, true);
 
-    float target = movement.theta;
+    float target = movement.theta * (M_PI / 180);
     if (movement.type == MovementType::TURN_TO_POINT) {
       float deltaX = movement.x - pose.x;
       float deltaY = movement.y - pose.y;
       target = fmod(radToDeg(M_PI_2 - atan2(deltaY, deltaX)), 360);
     }
 
-    float deltaTheta = angleError(movement.theta, pose.theta, false, movement.direction);
+    float deltaTheta = angleError(target, pose.theta, false, movement.direction);
 
     for (DynamicPID &dynamicPID : angularPIDList) {
       if (dynamicPID.minThreshold <= deltaTheta && dynamicPID.maxThreshold >= deltaTheta) {
-        movement.angularPID = dynamicPID.pid;
+        movement.angularPID = &dynamicPID.pid;
         break;
       }
     }

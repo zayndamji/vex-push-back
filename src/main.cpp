@@ -37,6 +37,12 @@ void initialize() {
   currentLevel = barc::DEBUG;
 
   toggle_aligner_piston();
+
+  logMessage(INFO, "Lateral PID: %s\n", lateralPID.pid.toString().c_str());
+  logMessage(INFO, "Angular PID Short: %s\n", angularPIDShort.pid.toString().c_str());
+  logMessage(INFO, "Angular PID Long: %s\n", angularPIDLong.pid.toString().c_str());
+  logMessage(INFO, "Curve PID: %s\n", curvePID.toString().c_str());
+  logMessage(INFO, "Swing PID: %s\n", swingPID.toString().c_str());
 }
 
 /**
@@ -98,7 +104,7 @@ void autonomous() {
   // testing functions (un-comment functions to test various autonomous functions)
   // test::driveSquare(chassis, chassis.getOdometry(), 96);
   // test::driveForward(chassis, chassis.getOdometry(), 24, 3, false);
-  // test::turnToHeading(chassis, chassis.getOdometry());
+  test::turnToHeading(chassis, chassis.getOdometry());
   return;
 
   // testing long movement

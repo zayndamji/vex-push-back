@@ -49,10 +49,10 @@ struct Movement {
   int timeout = 3000;
 
   // pids
-  PID &lateralPID = placeholderPID;
-  PID &angularPID = placeholderPID;
-  PID &curvePID = placeholderPID;
-  PID &swingPID = placeholderPID;
+  PID *lateralPID = &placeholderPID;
+  PID *angularPID = &placeholderPID;
+  PID *curvePID = &placeholderPID;
+  PID *swingPID = &placeholderPID;
 };
 
 class Chassis {
