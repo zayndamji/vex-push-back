@@ -110,7 +110,7 @@ void autonomous() {
   // chassis.moveToPoint(0, 24, {.voltMin = 40, .exitRange = 16}).waitUntilDone();
   // chassis.moveToPoint(0, 24, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
-  return;
+  // return;
 
   // testing long movement
   // chassis.moveToPoint(-24, 72).waitUntilDone();
