@@ -38,11 +38,11 @@ void initialize() {
 
   toggle_aligner_piston();
 
-  logMessage(INFO, "Lateral PID: %s\n", lateralPID.pid.toString().c_str());
-  logMessage(INFO, "Angular PID Short: %s\n", angularPIDShort.pid.toString().c_str());
-  logMessage(INFO, "Angular PID Long: %s\n", angularPIDLong.pid.toString().c_str());
-  logMessage(INFO, "Curve PID: %s\n", curvePID.toString().c_str());
-  logMessage(INFO, "Swing PID: %s\n", swingPID.toString().c_str());
+  logMessage(DEBUG, "Lateral PID: %s\n", lateralPID.pid.toString().c_str());
+  logMessage(DEBUG, "Angular PID Short: %s\n", angularPIDShort.pid.toString().c_str());
+  logMessage(DEBUG, "Angular PID Long: %s\n", angularPIDLong.pid.toString().c_str());
+  logMessage(DEBUG, "Curve PID: %s\n", curvePID.toString().c_str());
+  logMessage(DEBUG, "Swing PID: %s\n", swingPID.toString().c_str());
 }
 
 /**
