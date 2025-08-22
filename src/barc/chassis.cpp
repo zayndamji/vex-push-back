@@ -802,19 +802,24 @@ void Chassis::chooseAngularPID(Movement &movement) {
   if (movement.angularPID == &placeholderPID) {
     movement.angularPID = &angularPIDList[0].pid; // default to the first angular PID
 
-    Pose pose = odometry.getPose(true, true);
+    Pose pose = odometry.getPose(false, false);
 
-    float target = movement.theta * (M_PI / 180);
+    float target = movement.theta;
     if (movement.type == MovementType::TURN_TO_POINT) {
-      float deltaX = movement.x - pose.x;
-      float deltaY = movement.y - pose.y;
+      float deltaX = movement.y - pose.y;
+      float deltaY = movement.x - pose.x;
       target = fmod(radToDeg(M_PI_2 - atan2(deltaY, deltaX)), 360);
     }
+
+    // printf("Target: %f, Pose Theta: %f\n", target, pose.theta);
 
     float deltaTheta = angleError(target, pose.theta, false, movement.direction);
 
     for (DynamicPID &dynamicPID : angularPIDList) {
-      if (dynamicPID.minThreshold <= deltaTheta && dynamicPID.maxThreshold >= deltaTheta) {
+      // printf("Checking dynamicPID: %f to %f against deltaTheta: %f\n", dynamicPID.minThreshold,
+      // dynamicPID.maxThreshold, std::abs(deltaTheta));
+      if (dynamicPID.minThreshold <= std::abs(deltaTheta) && dynamicPID.maxThreshold >= std::abs(deltaTheta)) {
+        // printf("Matched!\n");
         movement.angularPID = &dynamicPID.pid;
         break;
       }
