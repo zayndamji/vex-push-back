@@ -104,7 +104,12 @@ void autonomous() {
   // testing functions (un-comment functions to test various autonomous functions)
   // test::driveSquare(chassis, chassis.getOdometry(), 96);
   // test::driveForward(chassis, chassis.getOdometry(), 24, 3, false);
-  test::turnToHeading(chassis, chassis.getOdometry());
+  // test::turnToHeading(chassis, chassis.getOdometry());
+
+  // testing exit
+  // chassis.moveToPoint(0, 24, {.voltMin = 40, .exitRange = 16}).waitUntilDone();
+  // chassis.moveToPoint(0, 24, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+
   return;
 
   // testing long movement
