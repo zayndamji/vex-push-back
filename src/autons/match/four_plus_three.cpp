@@ -28,7 +28,7 @@ void auton::four_plus_three() {
   pros::delay(430);
 
   // move and turn to goal
-  chassis.moveToPoint(-39, 47.5, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-39, 49, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
   toggle_aligner_piston();
   chassis.turnToHeading(180, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -36,7 +36,7 @@ void auton::four_plus_three() {
   pros::delay(100);
 
   // score blocks in goal
-  chassis.move(30);
+  chassis.move(50);
   pros::delay(400);
   intake.move(SCORE_LONG);
   chassis.move(15);
