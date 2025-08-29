@@ -24,20 +24,20 @@ void auton::nine_long() {
   toggle_aligner_piston();
 
   // move towards 2 center blocks
-  chassis.moveToPoint(-13, 28, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.swingToHeading(0, {.voltMin = 20, .exitRange = 1}).waitUntilDone();
-  chassis.moveDistance(6.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-16.5, 28, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.swingToHeading(0, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(8.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
-  chassis.turnToHeading(15, {.voltMin = 10, .exitRange = 1, .timeout = 500}).waitUntilDone();
+  chassis.turnToHeading(20, {.voltMin = 10, .exitRange = 1, .timeout = 500}).waitUntilDone();
   pros::delay(100);
   toggle_intake_piston();
   pros::delay(100);
-  
+
   // go to loader
   chassis.moveToPoint(-20, 24, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.turnToPoint(-48, 46, {.voltMax = 60, .voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
+  chassis.turnToPoint(-48, 45.5, {.voltMax = 60, .voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
   toggle_aligner_piston();
-  chassis.moveToPoint(-48, 47, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-48, 46.5, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
   chassis.turnToHeading(268, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
@@ -48,15 +48,14 @@ void auton::nine_long() {
   pros::delay(400);
 
   // move and turn to goal
-  chassis.moveToPoint(-37.5, 47.5, {.forwards = false, .voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-37.5, 49, {.forwards = false, .voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_intake_piston();
   toggle_aligner_piston();
-  chassis.turnToHeading(180, {.voltMax = 60, .voltMin = 40, .exitRange = 1}).waitUntilDone();
-  chassis.turnToHeading(90, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(90, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(100);
 
   // score blocks in goal
-  chassis.move(30);
+  chassis.move(50);
   pros::delay(400);
   intake.move(SCORE_LONG);
   //   for (int i = 0; i < 2; i++) {

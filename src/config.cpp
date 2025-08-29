@@ -13,7 +13,7 @@ AllianceColor color = barc::RED;
 AutonSide side = barc::LEFT;
 
 // auton program to run by default (can be changed on brain)
-AutonType autonType = barc::FOUR_PLUS_THREE;
+AutonType autonType = barc::NINE_LONG;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
@@ -85,8 +85,8 @@ DynamicPID lateralPID{{7.5, 0, 50}};
 DynamicPID angularPIDShort{.pid = PID{1.35, 0, 9}, .minThreshold = 0, .maxThreshold = 120};  // shorter turns
 DynamicPID angularPIDLong{.pid = PID{1.4, 0, 11}, .minThreshold = 121, .maxThreshold = 360}; // longer turns
 
-PID curvePID{2.5, 0, 9};
-PID swingPID{2, 0, 9};
+PID curvePID{2.5, 0, 10};
+PID swingPID{1.9, 0, 10};
 
 // when to exit in turning movements
 

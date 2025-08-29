@@ -16,7 +16,9 @@ Stopwatch overallStopwatch{"general"};
  * to keep execution time for this mode under a few seconds.
  */
 void initialize() {
-  logMessage(barc::INFO, "Initialize\n");
+  currentLevel = barc::DEBUG;
+
+  logMessage(INFO, "Initialize\n");
 
   logMessage(INFO, "Program start.\n");
 
@@ -33,8 +35,6 @@ void initialize() {
   intake.run();
 
   lvgl_screen_init();
-
-  currentLevel = barc::DEBUG;
 
   toggle_aligner_piston();
 
