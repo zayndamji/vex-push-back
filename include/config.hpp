@@ -39,12 +39,12 @@ extern barc::TrackingWheel verticalWheel;
 
 extern barc::Intake intake;
 
-extern pros::adi::Pneumatics intakePiston;
-void toggle_intake_piston();
-void toggle_intake_piston(bool enabled);
-extern bool intake_piston_enabled;
+extern pros::adi::Pneumatics scoringPiston;
+void toggle_scoring_piston();
+void toggle_scoring_piston(bool enabled);
+extern bool scoring_piston_enabled;
 
-extern pros::adi::Pneumatics alignerPiston;
-void toggle_aligner_piston();
-void toggle_aligner_piston(bool enabled);
-extern bool aligner_piston_enabled;
+extern pros::adi::Pneumatics loaderPiston;
+void toggle_loader_piston();
+void toggle_loader_piston(bool enabled);
+extern bool loader_piston_enabled;
