@@ -68,18 +68,15 @@ Odometry twoWheelOdometry{verticalWheel, horizontalWheel, imu, {}};
 // swingPID = swing movement
 
 // PID constants
-DynamicPID lateralPID{{7.5, 0, 50}};
+DynamicPID lateralPID{{8.0, 0, 50}};
 /*
 |  P    | I | D   | Slew | Drift After Stopping | Time for 24in |
 |-------|---|-----|------|----------------------|---------------|
-|  9    | 0 | 50  | 10   | 1.5 in               | 660 ms        |
-|  9    | 0 | 50  | 5    | 1.5 in               | 700 ms        |
-|  8    | 0 | 50  | 10   | 1.0 in               | 700 ms        |
-|  8    | 0 | 50  | 7    | 1.0 in               | 720 ms        |
-|  8    | 0 | 50  | 5    | 1.0 in               | 760 ms        |
-|  7.5  | 0 | 50  | 10   | 0.9 in               | 740 ms        |  // option chosen
-|  7.5  | 0 | 50  | 7    | 0.8 in               | 760 ms        |
-|  7.5  | 0 | 50  | 5    | 0.8 in               | 790 ms        |
+|  8.5  | 0 | 50  | 7    | 0.8 in               | 700 ms        |
+|  8.0  | 0 | 50  | 10   | 0.7 in               | 720 ms        |
+|  8.0  | 0 | 50  | 7    | 0.7 in               | 730 ms        | // option chosen
+|  7.5  | 0 | 50  | 10   | 0.6 in               | 770 ms        |
+|  7.5  | 0 | 50  | 7    | 0.6 in               | 790 ms        |
 */
 
 DynamicPID angularPIDShort{.pid = PID{1.35, 0, 9}, .minThreshold = 0, .maxThreshold = 120};  // shorter turns
@@ -114,7 +111,7 @@ ExitCondition swingLargeExit{5, 300};
 const float trackWidth = 11;
 const float wheelDiameter = 3.25;
 const float rpm = 450;
-const float slew = 10;
+const float slew = 7;
 
 TrackingWheel leftMotorsTracking{&leftMotors, wheelDiameter, trackWidth / 2, rpm};
 TrackingWheel fakeHorizontalTracker{};
