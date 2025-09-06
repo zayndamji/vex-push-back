@@ -48,7 +48,7 @@ TrackingWheel verticalWheel{&vertical, VERTICAL_WHEEL_DIAMETER, VERTICAL_DISTANC
 
 #define HORIZONTAL_PORT -6
 #define HORIZONTAL_WHEEL_DIAMETER 1.995
-#define HORIZONTAL_DISTANCE -2.75
+#define HORIZONTAL_DISTANCE -2.875
 
 pros::Rotation horizontal{HORIZONTAL_PORT};
 TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL_DISTANCE};
