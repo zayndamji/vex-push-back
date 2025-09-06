@@ -3,4 +3,4 @@
 
 using namespace barc;
 
-void auton::nine_long() {}
+void auton::elims() {}

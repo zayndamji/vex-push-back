@@ -26,10 +26,10 @@ void refresh_all_buttons() {
     lv_style_set_text_color(button_map.at(3).style, lv_color_hex(0x39FF14));
   }
 
-  if (autonType == NINE_LONG) {
+  if (autonType == ELIMS) {
     lv_style_set_border_color(button_map.at(4).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(4).style, lv_color_hex(0x39FF14));
-  } else if (autonType == FOUR_PLUS_THREE) {
+  } else if (autonType == SIX_THREE) {
     lv_style_set_border_color(button_map.at(5).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(5).style, lv_color_hex(0x39FF14));
   } else if (autonType == SOLO_AWP) {
@@ -57,35 +57,27 @@ static void event_handler(lv_event_t *e) {
 
     switch (index) {
     case 0:
-      // printf("Red\n");
       color = RED;
       break;
     case 1:
-      // printf("Blue\n");
       color = BLUE;
       break;
     case 2:
-      // printf("Left\n");
       side = LEFT;
       break;
     case 3:
-      // printf("Right\n");
       side = RIGHT;
       break;
     case 4:
-      // printf("Nine Long\n");
-      autonType = NINE_LONG;
+      autonType = ELIMS;
       break;
     case 5:
-      // printf("Four plus Three\n");
-      autonType = FOUR_PLUS_THREE;
+      autonType = SIX_THREE;
       break;
     case 6:
-      // printf("Solo AWP\n");
       autonType = SOLO_AWP;
       break;
     case 7:
-      // printf("Skills\n");
       autonType = SKILLS;
       break;
     }
@@ -145,8 +137,8 @@ void lvgl_screen_init() {
   create_button("Left", 120, 40, 5, 50);
   create_button("Right", 120, 40, 135, 50);
 
-  create_button("9 Long", 75, 40, 5, 95);
-  create_button("4 + 3", 75, 40, 90, 95);
+  create_button("Elims", 75, 40, 5, 95);
+  create_button("6 + 3", 75, 40, 90, 95);
   create_button("SAWP", 75, 40, 175, 95);
 
   create_button("Skills", 250, 40, 5, 140);

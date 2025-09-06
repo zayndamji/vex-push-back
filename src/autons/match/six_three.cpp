@@ -3,4 +3,4 @@
 
 using namespace barc;
 
-void auton::four_plus_three() {}
+void auton::six_three() {}
