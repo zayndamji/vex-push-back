@@ -19,18 +19,18 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
 // left side of drivetrain motors (negative means reversed)
 
-#define LEFT_MOTOR_PORT_F -13
-#define LEFT_MOTOR_PORT_M -12
-#define LEFT_MOTOR_PORT_B -11
+#define LEFT_MOTOR_PORT_F -10
+#define LEFT_MOTOR_PORT_M -9
+#define LEFT_MOTOR_PORT_B -8
 
 pros::MotorGroup leftMotors{
     {LEFT_MOTOR_PORT_F, LEFT_MOTOR_PORT_M, LEFT_MOTOR_PORT_B}, pros::MotorGears::blue, pros::MotorUnits::degrees};
 
 // right side of drivetrain motors
 
-#define RIGHT_MOTOR_PORT_F 16
-#define RIGHT_MOTOR_PORT_M 3
-#define RIGHT_MOTOR_PORT_B 20
+#define RIGHT_MOTOR_PORT_F 1
+#define RIGHT_MOTOR_PORT_M 2
+#define RIGHT_MOTOR_PORT_B 3
 
 pros::MotorGroup rightMotors{
     {RIGHT_MOTOR_PORT_F, RIGHT_MOTOR_PORT_M, RIGHT_MOTOR_PORT_B}, pros::MotorGears::blue, pros::MotorUnits::degrees};
@@ -55,7 +55,7 @@ TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL
 
 // inertial sensor (IMU_SCALE is how much the imu reports when the robot spins 360 deg)
 
-#define IMU_PORT 15
+#define IMU_PORT 4
 #define IMU_SCALE 359
 
 Inertial imu{IMU_PORT, IMU_SCALE};
@@ -142,44 +142,42 @@ Chassis chassis{leftMotors,
 
 // three motor intake
 
-#define INTAKE_MOTOR_FRONT 9
-#define INTAKE_MOTOR_STORAGE -10
-#define INTAKE_MOTOR_TOP 2
+#define INTAKE_MOTOR_FRONT 12
+#define INTAKE_MOTOR_TOP 11
 
 pros::Motor intakeMotorFront{INTAKE_MOTOR_FRONT, pros::MotorGears::blue, pros::MotorUnits::degrees};
-pros::Motor intakeMotorStorage{INTAKE_MOTOR_STORAGE, pros::MotorGears::green, pros::MotorUnits::degrees};
 pros::Motor intakeMotorTop{INTAKE_MOTOR_TOP, pros::MotorGears::green, pros::MotorUnits::degrees};
 
-#define INTAKE_OPTICAL 1
+#define INTAKE_OPTICAL 7
 
 pros::Optical intakeOptical{INTAKE_OPTICAL};
 
-Intake intake{intakeMotorFront, intakeMotorStorage, intakeMotorTop, intakeOptical};
+Intake intake{intakeMotorFront, intakeMotorTop, intakeOptical};
 
-#define INTAKE_PISTON_PORT 'A'
+#define SCORING_PISTON_PORT 'A'
 
-pros::adi::Pneumatics intakePiston{INTAKE_PISTON_PORT, false};
+pros::adi::Pneumatics scoringPiston{SCORING_PISTON_PORT, false};
 
-bool intake_piston_enabled = false;
+bool scoring_piston_enabled = false;
 
-void toggle_intake_piston() { toggle_intake_piston(!intake_piston_enabled); }
+void toggle_scoring_piston() { toggle_scoring_piston(!scoring_piston_enabled); }
 
-void toggle_intake_piston(bool enabled) {
-  intake_piston_enabled = enabled;
-  intakePiston.set_value(enabled);
-  logMessage(barc::DEBUG, "Intake piston set to %d.\n", enabled);
+void toggle_scoring_piston(bool enabled) {
+  scoring_piston_enabled = enabled;
+  scoringPiston.set_value(enabled);
+  logMessage(barc::DEBUG, "Scoring piston set to %d.\n", enabled);
 }
 
-#define ALIGNER_PISTON_PORT 'B'
+#define LOADER_PISTON_PORT 'B'
 
-pros::adi::Pneumatics alignerPiston{ALIGNER_PISTON_PORT, false};
+pros::adi::Pneumatics loaderPiston{LOADER_PISTON_PORT, false};
 
-bool aligner_piston_enabled = false;
+bool loader_piston_enabled = false;
 
-void toggle_aligner_piston() { toggle_aligner_piston(!aligner_piston_enabled); }
+void toggle_loader_piston() { toggle_loader_piston(!loader_piston_enabled); }
 
-void toggle_aligner_piston(bool enabled) {
-  aligner_piston_enabled = enabled;
-  alignerPiston.set_value(enabled);
-  logMessage(barc::DEBUG, "Aligner piston set to %d.\n", enabled);
+void toggle_loader_piston(bool enabled) {
+  loader_piston_enabled = enabled;
+  loaderPiston.set_value(enabled);
+  logMessage(barc::DEBUG, "Loader piston set to %d.\n", enabled);
 }

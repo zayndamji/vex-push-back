@@ -36,8 +36,6 @@ void initialize() {
 
   lvgl_screen_init();
 
-  toggle_aligner_piston();
-
   logMessage(DEBUG, "Lateral PID: %s\n", lateralPID.pid.toString().c_str());
   logMessage(DEBUG, "Angular PID Short: %s\n", angularPIDShort.pid.toString().c_str());
   logMessage(DEBUG, "Angular PID Long: %s\n", angularPIDLong.pid.toString().c_str());
@@ -95,7 +93,6 @@ void autonomous() {
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
   intake.setFrontVoltage(127);
-  intake.setStorageVoltage(127);
   intake.setTopVoltage(127);
 
   intake.setColorSortEnabled(false);
@@ -206,18 +203,9 @@ void opcontrol() {
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
   intake.setFrontVoltage(127);
-  intake.setStorageVoltage(127);
   intake.setTopVoltage(127);
-  intake.setColorSortEnabled(true);
+  intake.setColorSortEnabled(false);
   intake.setTaskEnabled(true);
-
-  if (intake_piston_enabled) {
-    toggle_intake_piston();
-  }
-
-  if (aligner_piston_enabled) {
-    toggle_aligner_piston();
-  }
 
   // leftDistanceOdometry.setEnabled(true);
   // rightDistanceOdometry.setEnabled(true);
@@ -239,9 +227,15 @@ void opcontrol() {
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
       intake.setDirection(OUTTAKE);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-      intake.setDirection(SCORE_LONG);
+      intake.setDirection(SCORE);
+      if (scoring_piston_enabled) {
+        toggle_scoring_piston();
+      }
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
-      intake.setDirection(SCORE_CENTER);
+      intake.setDirection(SCORE);
+      if (!scoring_piston_enabled) {
+        toggle_scoring_piston();
+      }
     } else {
       intake.setDirection(OFF);
     }
@@ -250,13 +244,8 @@ void opcontrol() {
       intake.move();
     }
 
-    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
-      toggle_intake_piston();
-      toggle_aligner_piston();
-    }
-
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
-      toggle_aligner_piston();
+      toggle_loader_piston();
     }
 
     int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);

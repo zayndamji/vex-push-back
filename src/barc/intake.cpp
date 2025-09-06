@@ -6,10 +6,9 @@
 
 using namespace barc;
 
-Intake::Intake(pros::Motor &front, pros::Motor &storage, pros::Motor &top, pros::Optical &optical)
-    : front(front), storage(storage), top(top), optical(optical) {
+Intake::Intake(pros::Motor &front, pros::Motor &top, pros::Optical &optical)
+    : front(front), top(top), optical(optical) {
   front.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
-  storage.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
   top.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
 
   optical.set_led_pwm(100);
@@ -18,11 +17,6 @@ Intake::Intake(pros::Motor &front, pros::Motor &storage, pros::Motor &top, pros:
 
 void Intake::setTopVoltage(int voltage) {
   this->topVoltage = voltage;
-  move();
-}
-
-void Intake::setStorageVoltage(int voltage) {
-  this->storageVoltage = voltage;
   move();
 }
 
@@ -35,32 +29,18 @@ void Intake::move() {
   switch (direction) {
   case INTAKE:
     front.move(frontVoltage);
-    storage.move(storageVoltage);
     top.move(0);
     break;
-  case SCORE_CENTER:
+  case SCORE:
     front.move(frontVoltage);
-    storage.move(-storageVoltage);
-    top.move(0.4 * -topVoltage);
-    break;
-  case SCORE_LONG:
-    front.move(frontVoltage);
-    storage.move(-storageVoltage);
     top.move(topVoltage);
     break;
   case OUTTAKE:
     front.move(-frontVoltage);
-    storage.move(-storageVoltage);
-    top.move(0);
-    break;
-  case ANTI_JAM_LONG:
-    front.move(frontVoltage);
-    storage.move(storageVoltage);
-    top.move(topVoltage);
+    top.move(-topVoltage);
     break;
   case OFF:
     front.move(0);
-    storage.move(0);
     top.move(0);
     break;
   }
@@ -142,7 +122,6 @@ void Intake::colorSort() {
       while (direction == INTAKE && std::abs(front.get_position() - deg) < 400 && current_color != color &&
              colorSortEnabled) {
         front.move(127);
-        storage.move(-127);
         top.move(127);
         current_color = get_current_color();
         pros::delay(10);
@@ -152,14 +131,10 @@ void Intake::colorSort() {
       while (direction == INTAKE && std::abs(front.get_position() - deg) < 2400 && current_color != color &&
              colorSortEnabled) {
         front.move(127);
-        storage.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-        storage.move(0);
         top.move(127);
         current_color = get_current_color();
         pros::delay(10);
       }
-
-      storage.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
 
       current_color = get_current_color();
     }
