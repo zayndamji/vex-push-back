@@ -224,8 +224,14 @@ void opcontrol() {
 
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
       intake.setDirection(INTAKE);
+      if (scoring_piston_enabled) {
+        toggle_scoring_piston();
+      }
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
       intake.setDirection(OUTTAKE);
+      if (scoring_piston_enabled) {
+        toggle_scoring_piston();
+      }
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
       intake.setDirection(SCORE);
       if (scoring_piston_enabled) {
