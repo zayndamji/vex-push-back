@@ -37,10 +37,16 @@ async function run() {
         chunk.startsWith('Battery Level:') ||
         chunk.startsWith('Autonomous Type:')) {
       step = 2;
+      if (chunk.includes('\n')) {
+        chunk = chunk.substring(0, chunk.indexOf('\n'));
+      }
       log += chunk + '\n';
     }
 
     if (chunk.startsWith('Autonomous Duration:')) {
+      if (chunk.includes('\n')) {
+        chunk = chunk.substring(0, chunk.indexOf('\n'));
+      }
       log += chunk + '\n';
       step = 3;
       proc.kill('SIGINT');
