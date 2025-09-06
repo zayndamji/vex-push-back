@@ -1,3 +1,4 @@
+#include "barc/log.hpp"
 #include "main.h"
 
 std::vector<lvgl_button> button_map;
@@ -121,11 +122,14 @@ int refresh_screen_loop() {
   while (true) {
     barc::Pose odomPos = chassis.getOdometry().getPose();
 
-    sprintf(text, "(%.2lf, %.2lf, %.2lf)     ", odomPos.x, odomPos.y, odomPos.theta);
     if (print_to_controller) {
       controller.print(2, 0, "%.1lf,%.1lf,%.1lf  ", odomPos.x, odomPos.y, odomPos.theta);
     }
-    lv_label_set_text(stats_label, text);
+
+    if (print_to_controller || currentLevel > INFO) {
+      sprintf(text, "(%.2lf, %.2lf, %.2lf)     ", odomPos.x, odomPos.y, odomPos.theta);
+      lv_label_set_text(stats_label, text);
+    }
 
     pros::delay(300);
   }
