@@ -238,7 +238,7 @@ void opcontrol() {
         toggle_scoring_piston();
       }
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
-      intake.setDirection(SCORE);
+      intake.setDirection(INTAKE);
       if (!scoring_piston_enabled) {
         toggle_scoring_piston();
       }
