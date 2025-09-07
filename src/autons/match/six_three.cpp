@@ -1,6 +1,93 @@
 #include "autons.h"
 #include "config.hpp"
+#include "pros/rtos.hpp"
+#include <sys/_intsup.h>
 
 using namespace barc;
 
-void auton::six_three() {}
+void auton::six_three() {
+  if (side == LEFT) {
+    chassis.getOdometry().setPose({-48 + 7.125f + twoWheelOdometry.getPose().y,
+                                   48 - 6.125f - twoWheelOdometry.getPose().x, 90 + twoWheelOdometry.getPose().theta},
+                                  false);
+  } else {
+    chassis.getOdometry().setPose({-48 + 7.125f + twoWheelOdometry.getPose().y,
+                                   -48 + 6.125f - twoWheelOdometry.getPose().x, 90 + twoWheelOdometry.getPose().theta},
+                                  false);
+  }
+
+  // intake 3-block cluster
+  intake.setDirection(INTAKE);
+  chassis.moveToPoint(-24, 24, {.voltMax = 80, .voltMin = 10, .exitRange = 16}).waitUntilDone();
+  chassis.moveToPoint(-24, 24, {.voltMax = 20, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+
+  // intake 2 center blocks
+  chassis.moveToPoint(-10, 43, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  toggle_loader_piston();
+  chassis.moveDistance(3, {.voltMin = 10, .exitRange = 1, .timeout = 500}).waitUntilDone();
+  pros::delay(200);
+
+  // align to goal
+  chassis.moveToPoint(-24, 36, {.forwards = false, .voltMin = 60, .exitRange = 1}).waitUntilDone();
+  toggle_loader_piston();
+  chassis.moveToPoint(-38, 48, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(269, {.voltMin = 10, .exitRange = 2}).waitUntilDone();
+
+  // score 6 blocks in the goal
+  chassis.move(-80);
+  pros::delay(400);
+  chassis.move(-40);
+  pros::delay(200);
+  chassis.move(-20);
+  intake.setDirection(SCORE);
+  pros::delay(1500);
+
+  // drive to loader
+  chassis.moveToPoint(-44, 48, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  toggle_loader_piston();
+  chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+
+  // intake 3 blocks from loader
+  intake.setDirection(INTAKE);
+  chassis.move(50);
+  pros::delay(600);
+  chassis.move(0);
+  pros::delay(1400);
+
+  if (side == RIGHT) {
+    // drive to lower center goal
+    intake.setDirection(OFF);
+    chassis.moveToPoint(-24, 24, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
+    pros::delay(500);
+    toggle_loader_piston();
+    chassis.waitUntilDone();
+
+    // remove blue blocks from intake
+    intake.setDirection(OUTTAKE);
+    pros::delay(325);
+    // intake.setFrontVoltage(60);
+    intake.setDirection(INTAKE);
+
+    // move to goal
+    chassis.turnToPoint(-13.5, 15, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-13.5, 15, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+    pros::delay(100);
+    chassis.turnToHeading(135, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+
+    // wiggle and score
+    // intake.setFrontVoltage(127);
+    intake.setDirection(OUTTAKE);
+    pros::delay(700);
+    // for (int i = 0; i < 4; i++) {
+    //   chassis.move(15, -15);
+    //   pros::delay(150);
+    //   chassis.move(-15, 15);
+    //   pros::delay(150);
+    // }
+
+    intake.setDirection(OFF);
+    chassis.move(0);
+  }
+
+  chassis.move(0);
+}
