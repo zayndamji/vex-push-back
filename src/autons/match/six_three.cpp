@@ -31,7 +31,8 @@ void auton::six_three() {
   chassis.moveToPoint(-24, 36, {.forwards = false, .voltMin = 60, .exitRange = 1}).waitUntilDone();
   toggle_loader_piston();
   chassis.moveToPoint(-38, 48, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.turnToHeading(269, {.voltMin = 10, .exitRange = 2}).waitUntilDone();
+  pros::delay(100);
+  chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // score 6 blocks in the goal
   chassis.move(-80);
@@ -87,6 +88,32 @@ void auton::six_three() {
 
     intake.setDirection(OFF);
     chassis.move(0);
+  } else {
+    // drive to upper center goal
+    intake.setDirection(OFF);
+    chassis.moveToPoint(-24, 24, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
+    pros::delay(500);
+    toggle_loader_piston();
+    chassis.waitUntilDone();
+
+    // remove blue blocks from intake
+    intake.setDirection(OUTTAKE);
+    pros::delay(325);
+    intake.setDirection(INTAKE);
+
+    // move to goal
+    chassis.turnToPoint(-10, 12, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-10, 12, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToHeading(315, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    toggle_scoring_piston();
+
+    // score
+    intake.setDirection(INTAKE);
+    pros::delay(700);
+
+    intake.setDirection(OFF);
+    chassis.move(0);
+    toggle_scoring_piston();
   }
 
   chassis.move(0);
