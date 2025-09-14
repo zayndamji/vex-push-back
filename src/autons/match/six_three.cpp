@@ -39,7 +39,7 @@ void auton::six_three() {
   pros::delay(400);
   chassis.move(-40);
   pros::delay(200);
-  chassis.move(-20);
+  chassis.move(-25);
   intake.setDirection(SCORE);
   pros::delay(1500);
 
@@ -70,15 +70,15 @@ void auton::six_three() {
     intake.setDirection(INTAKE);
 
     // move to goal
-    chassis.turnToPoint(-13.5, 15, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-13.5, 15, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-15, 16.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-15, 16.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
     pros::delay(100);
     chassis.turnToHeading(135, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
     // wiggle and score
     // intake.setFrontVoltage(127);
     intake.setDirection(OUTTAKE);
-    pros::delay(700);
+    pros::delay(1000);
     // for (int i = 0; i < 4; i++) {
     //   chassis.move(15, -15);
     //   pros::delay(150);
