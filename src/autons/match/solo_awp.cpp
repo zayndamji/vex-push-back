@@ -5,6 +5,10 @@
 using namespace barc;
 
 void auton::solo_awp() {
+  // scoring positions
+  Pose longGoal1 = {-21, 48, 90};
+  float distanceFromAlignerToCenter = 8;
+
   if (side == LEFT) {
     chassis.getOdometry().setPose({-48 + 7.125f + twoWheelOdometry.getPose().y,
                                    48 - 6.125f - twoWheelOdometry.getPose().x, 90 + twoWheelOdometry.getPose().theta},
@@ -40,6 +44,16 @@ void auton::solo_awp() {
   chassis.move(-20);
   pros::delay(1000);
 
+  // reset position
+  chassis.move(0);
+  pros::delay(100);
+  float curHeading = chassis.getOdometry().getPose(true).theta;
+  curHeading = barc::sanitizeAngle(chassis.getOdometry().getPose(true).theta, true);
+  chassis.getOdometry().setPose({longGoal1.x + distanceFromAlignerToCenter * cosf(curHeading - M_PI_2),
+                                 longGoal1.y - distanceFromAlignerToCenter * sinf(curHeading - M_PI_2), curHeading},
+                                true);
+  chassis.getOdometry().printPose(false);
+
   // intake 3-block cluster
   intake.setDirection(INTAKE);
   chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -49,15 +63,15 @@ void auton::solo_awp() {
   pros::delay(200);
 
   // turn and move to goal
-  chassis.turnToPoint(-12.5, 14, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-12.5, 14, {.forwards = false, .voltMin = 60, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-14, 13, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-14, 13, {.forwards = false, .voltMin = 60, .exitRange = 1}).waitUntilDone();
   chassis.move(-10);
-  pros::delay(200);
+  pros::delay(300);
   toggle_scoring_piston();
 
   // score in goal
   chassis.move(0);
-  pros::delay(400);
+  pros::delay(700);
 
   // drive to and intake 3-block cluster
   toggle_scoring_piston();
@@ -66,10 +80,10 @@ void auton::solo_awp() {
   chassis.moveToPoint(-24, -24, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // drive to loader
-  chassis.turnToPoint(-50, -39, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-50, -39, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-50, -43, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-50, -43, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_loader_piston();
-  chassis.turnToHeading(271, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // intake 3 blocks from loader
   intake.setDirection(INTAKE);
@@ -79,7 +93,7 @@ void auton::solo_awp() {
   pros::delay(250);
 
   // drive back to goal
-  chassis.moveToPoint(-36, -45, {.forwards = false, .voltMax = 80, .voltMin = 60, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-36, -46, {.forwards = false, .voltMax = 80, .voltMin = 60, .exitRange = 1}).waitUntilDone();
   chassis.move(-50);
   pros::delay(300);
 
