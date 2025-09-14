@@ -44,7 +44,11 @@ void auton::six_three() {
   pros::delay(1500);
 
   // drive to loader
-  chassis.moveToPoint(-44, 48, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  if (side == LEFT) {
+    chassis.moveToPoint(-44, 48, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  } else {
+    chassis.moveToPoint(-44, 49, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  }
   toggle_loader_piston();
   chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
 
