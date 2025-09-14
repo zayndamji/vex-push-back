@@ -170,8 +170,8 @@ void autonomous() {
   } else if (autonType == SOLO_AWP) {
     auton::solo_awp();
   } else if (autonType == SKILLS) {
-    intake.setColorSortEnabled(false);
     side = AutonSide::LEFT;
+    color = RED;
     auton::skills();
   }
 
