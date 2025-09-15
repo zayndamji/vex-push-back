@@ -21,16 +21,16 @@ void auton::elims() {
   chassis.moveToPoint(-24, 24, {.voltMax = 20, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // intake 2 center blocks
-  chassis.moveToPoint(-10, 43, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  toggle_loader_piston();
+  chassis.moveToPoint(-8, 43, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  // toggle_loader_piston();
   chassis.moveDistance(4, {.voltMin = 10, .exitRange = 1, .timeout = 500}).waitUntilDone();
   pros::delay(300);
 
   // align to goal
   chassis.moveToPoint(-24, 36, {.forwards = false, .voltMin = 60, .exitRange = 1}).waitUntilDone();
-  toggle_loader_piston();
-  chassis.moveToPoint(-38, 47.5, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.turnToHeading(269, {.voltMin = 10, .exitRange = 2}).waitUntilDone();
+  // toggle_loader_piston();
+  chassis.moveToPoint(-38, 47, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 2}).waitUntilDone();
 
   // score 6 blocks in the goal
   chassis.move(-80);
@@ -42,7 +42,7 @@ void auton::elims() {
   pros::delay(1500);
 
   // drive to loader
-  chassis.moveToPoint(-44, 48, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-44, 47, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_loader_piston();
   chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
 
@@ -51,10 +51,10 @@ void auton::elims() {
   chassis.move(50);
   pros::delay(600);
   chassis.move(0);
-  pros::delay(350);
+  pros::delay(250);
 
   // drive back to goal
-  chassis.moveToPoint(-36, 48, {.forwards = false, .voltMax = 80, .voltMin = 40, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-36, 47.5, {.forwards = false, .voltMax = 80, .voltMin = 40, .exitRange = 1}).waitUntilDone();
   chassis.move(-60);
   pros::delay(300);
 

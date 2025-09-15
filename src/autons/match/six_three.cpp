@@ -23,13 +23,13 @@ void auton::six_three() {
 
   // intake 2 center blocks
   chassis.moveToPoint(-10, 43, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  toggle_loader_piston();
+  // toggle_loader_piston();
   chassis.moveDistance(3, {.voltMin = 10, .exitRange = 1, .timeout = 500}).waitUntilDone();
   pros::delay(200);
 
   // align to goal
   chassis.moveToPoint(-24, 36, {.forwards = false, .voltMin = 60, .exitRange = 1}).waitUntilDone();
-  toggle_loader_piston();
+  // toggle_loader_piston();
   chassis.moveToPoint(-38, 48, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(100);
   chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
