@@ -178,3 +178,17 @@ void toggle_loader_piston(bool enabled) {
   loaderPiston.set_value(enabled);
   logMessage(barc::DEBUG, "Loader piston set to %d.\n", enabled);
 }
+
+#define WING_PISTON_PORT 'C'
+
+pros::adi::Pneumatics wingPiston{WING_PISTON_PORT, false};
+
+bool wing_piston_enabled = false;
+
+void toggle_wing_piston() { toggle_wing_piston(!wing_piston_enabled); }
+
+void toggle_wing_piston(bool enabled) {
+  wing_piston_enabled = enabled;
+  wingPiston.set_value(enabled);
+  logMessage(barc::DEBUG, "Wing piston set to %d.\n", enabled);
+}
