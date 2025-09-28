@@ -192,3 +192,17 @@ void toggle_wing_piston(bool enabled) {
   wingPiston.set_value(enabled);
   logMessage(barc::DEBUG, "Wing piston set to %d.\n", enabled);
 }
+
+#define PARK_PISTON_PORT 'D'
+
+pros::adi::Pneumatics parkPiston{PARK_PISTON_PORT, false};
+
+bool park_piston_enabled = false;
+
+void toggle_park_piston() { toggle_park_piston(!park_piston_enabled); }
+
+void toggle_park_piston(bool enabled) {
+  park_piston_enabled = enabled;
+  parkPiston.set_value(enabled);
+  logMessage(barc::DEBUG, "Park piston set to %d.\n", enabled);
+}

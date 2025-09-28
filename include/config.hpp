@@ -53,3 +53,8 @@ extern pros::adi::Pneumatics wingPiston;
 void toggle_wing_piston();
 void toggle_wing_piston(bool enabled);
 extern bool wing_piston_enabled;
+
+extern pros::adi::Pneumatics parkPiston;
+void toggle_park_piston();
+void toggle_park_piston(bool enabled);
+extern bool park_piston_enabled;
