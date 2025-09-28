@@ -38,7 +38,7 @@ pros::MotorGroup rightMotors{
 // vertical odometry wheel port, diameter, and distance
 
 #define VERTICAL_PORT -5
-#define VERTICAL_WHEEL_DIAMETER 1.995
+#define VERTICAL_WHEEL_DIAMETER 2
 #define VERTICAL_DISTANCE -0.25
 
 pros::Rotation vertical{VERTICAL_PORT};
@@ -47,8 +47,8 @@ TrackingWheel verticalWheel{&vertical, VERTICAL_WHEEL_DIAMETER, VERTICAL_DISTANC
 // horizontal odometry wheel port, diameter, and distance
 
 #define HORIZONTAL_PORT -6
-#define HORIZONTAL_WHEEL_DIAMETER 1.995
-#define HORIZONTAL_DISTANCE -2.875
+#define HORIZONTAL_WHEEL_DIAMETER 2
+#define HORIZONTAL_DISTANCE 1.75
 
 pros::Rotation horizontal{HORIZONTAL_PORT};
 TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL_DISTANCE};
@@ -124,7 +124,7 @@ Chassis chassis{leftMotors,
                 trackWidth,
                 wheelDiameter,
                 rpm,
-                twoWheelOdometry,
+                leftDrivePlusHorizOdometry,
                 {lateralPID},
                 {angularPIDShort, angularPIDLong},
                 curvePID,

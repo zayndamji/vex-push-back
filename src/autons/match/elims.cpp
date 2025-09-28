@@ -5,15 +5,21 @@
 using namespace barc;
 
 void auton::elims() {
+  chassis.getOdometry().printPose();
+
   if (side == LEFT) {
-    chassis.getOdometry().setPose({-48 + 7.125f + twoWheelOdometry.getPose().y,
-                                   48 - 6.125f - twoWheelOdometry.getPose().x, 90 + twoWheelOdometry.getPose().theta},
+    chassis.getOdometry().setPose({-48 + 7.125f + chassis.getOdometry().getPose().y,
+                                   48 - 6.125f - chassis.getOdometry().getPose().x,
+                                   90 + chassis.getOdometry().getPose().theta},
                                   false);
   } else {
-    chassis.getOdometry().setPose({-48 + 7.125f + twoWheelOdometry.getPose().y,
-                                   -48 + 6.125f - twoWheelOdometry.getPose().x, 90 + twoWheelOdometry.getPose().theta},
+    chassis.getOdometry().setPose({-48 + 7.125f + chassis.getOdometry().getPose().y,
+                                   -48 + 6.125f - chassis.getOdometry().getPose().x,
+                                   90 + chassis.getOdometry().getPose().theta},
                                   false);
   }
+
+  chassis.getOdometry().printPose();
 
   // intake 3-block cluster
   intake.setDirection(INTAKE);
