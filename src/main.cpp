@@ -99,7 +99,7 @@ void autonomous() {
   intake.setTaskEnabled(true);
 
   // testing functions (un-comment functions to test various autonomous functions)
-  // test::driveSquare(chassis, chassis.getOdometry(), 96);
+  test::driveSquare(chassis, chassis.getOdometry(), 72);
   // test::driveForward(chassis, chassis.getOdometry(), 24, 3, false);
   // test::turnToHeading(chassis, chassis.getOdometry());
 
@@ -211,7 +211,7 @@ void opcontrol() {
   // rightDistanceOdometry.setEnabled(true);
   // chassis.getOdometry().setPose({-41, 0, 90}, false);
 
-  test::trackDistanceDriverControl(chassis, chassis.getOdometry(), controller);
+  // test::trackDistanceDriverControl(chassis, chassis.getOdometry(), controller);
 
   uint32_t last = pros::c::millis();
   while (true) {

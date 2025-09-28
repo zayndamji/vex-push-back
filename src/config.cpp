@@ -48,7 +48,7 @@ TrackingWheel verticalWheel{&vertical, VERTICAL_WHEEL_DIAMETER, VERTICAL_DISTANC
 
 #define HORIZONTAL_PORT -6
 #define HORIZONTAL_WHEEL_DIAMETER 2
-#define HORIZONTAL_DISTANCE 1.75
+#define HORIZONTAL_DISTANCE 1.25
 
 pros::Rotation horizontal{HORIZONTAL_PORT};
 TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL_DISTANCE};
@@ -113,18 +113,20 @@ const float wheelDiameter = 3.25;
 const float rpm = 450;
 const float slew = 7;
 
-TrackingWheel leftMotorsTracking{&leftMotors, wheelDiameter, trackWidth / 2, rpm};
-TrackingWheel fakeHorizontalTracker{};
-Odometry leftDrivetrainOdometry{leftMotorsTracking, fakeHorizontalTracker, imu, {}};
+// pros::MotorGroup allDrivetrainMotors{
+//     {LEFT_MOTOR_PORT_M, RIGHT_MOTOR_PORT_M}, pros::MotorGears::blue, pros::MotorUnits::degrees};
+// TrackingWheel leftMotorsTracking{&allDrivetrainMotors, wheelDiameter, trackWidth / 2, rpm};
+// TrackingWheel fakeHorizontalTracker{};
+// Odometry leftDrivetrainOdometry{leftMotorsTracking, fakeHorizontalTracker, imu, {}};
 
-Odometry leftDrivePlusHorizOdometry{leftMotorsTracking, horizontalWheel, imu, {}};
+// Odometry leftDrivePlusHorizOdometry{leftMotorsTracking, horizontalWheel, imu, {}};
 
 Chassis chassis{leftMotors,
                 rightMotors,
                 trackWidth,
                 wheelDiameter,
                 rpm,
-                leftDrivePlusHorizOdometry,
+                twoWheelOdometry,
                 {lateralPID},
                 {angularPIDShort, angularPIDLong},
                 curvePID,
