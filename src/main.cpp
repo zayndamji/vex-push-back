@@ -99,7 +99,7 @@ void autonomous() {
   intake.setTaskEnabled(true);
 
   // testing functions (un-comment functions to test various autonomous functions)
-  test::driveSquare(chassis, chassis.getOdometry(), 72);
+  // test::driveSquare(chassis, chassis.getOdometry(), 72);
   // test::driveForward(chassis, chassis.getOdometry(), 24, 3, false);
   // test::turnToHeading(chassis, chassis.getOdometry());
 
