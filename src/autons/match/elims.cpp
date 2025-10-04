@@ -29,7 +29,11 @@ void auton::elims() {
   // align to goal
   chassis.moveToPoint(-24, 34, {.forwards = false, .voltMin = 60, .exitRange = 1}).waitUntilDone();
   // toggle_loader_piston();
-  chassis.moveToPoint(-38, 46, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  if (side == LEFT) {
+    chassis.moveToPoint(-38, 46, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  } else {
+    chassis.moveToPoint(-38, 45, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  }
   pros::delay(100);
   chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
 
@@ -46,7 +50,7 @@ void auton::elims() {
   if (side == LEFT) {
     chassis.moveToPoint(-46, 47, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
-    chassis.moveToPoint(-46, 49, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-46, 47, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
   toggle_loader_piston();
   chassis.turnToHeading(270, {.voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -57,7 +61,7 @@ void auton::elims() {
   chassis.move(55);
   pros::delay(700);
   chassis.move(15);
-  pros::delay(400);
+  pros::delay(350);
 
   // drive back to goal
   chassis.moveToPoint(-36, 47.5, {.forwards = false, .voltMax = 80, .voltMin = 40, .exitRange = 1}).waitUntilDone();
