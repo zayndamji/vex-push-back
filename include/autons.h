@@ -14,6 +14,7 @@ namespace auton {
 void elims();
 void six_three();
 void solo_awp();
+void sig_awp();
 // void elims_test_1();
 // void elims_test_2();
 
