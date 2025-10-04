@@ -113,13 +113,11 @@ const float wheelDiameter = 3.25;
 const float rpm = 450;
 const float slew = 7;
 
-// pros::MotorGroup allDrivetrainMotors{
-//     {LEFT_MOTOR_PORT_M, RIGHT_MOTOR_PORT_M}, pros::MotorGears::blue, pros::MotorUnits::degrees};
-// TrackingWheel leftMotorsTracking{&allDrivetrainMotors, wheelDiameter, trackWidth / 2, rpm};
-// TrackingWheel fakeHorizontalTracker{};
-// Odometry leftDrivetrainOdometry{leftMotorsTracking, fakeHorizontalTracker, imu, {}};
+TrackingWheel leftMotorsTracking{&leftMotors, wheelDiameter, trackWidth / 2, rpm};
+TrackingWheel fakeHorizontalTracker{};
+Odometry leftDrivetrainOdometry{leftMotorsTracking, fakeHorizontalTracker, imu, {}};
 
-// Odometry leftDrivePlusHorizOdometry{leftMotorsTracking, horizontalWheel, imu, {}};
+Odometry leftDrivePlusHorizOdometry{leftMotorsTracking, horizontalWheel, imu, {}};
 
 Chassis chassis{leftMotors,
                 rightMotors,
