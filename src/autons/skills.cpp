@@ -22,6 +22,8 @@ void auton::skills() {
                                   false);
   }
 
+  // PART A: FIRST GOAL
+
   // move to loader
   chassis.moveToPoint(chassis.getOdometry().getPose().x, 43.25, {.voltMax = 70, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
@@ -44,7 +46,7 @@ void auton::skills() {
   chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(28, chassis.getOdometry().getPose().y + 1, {.forwards = false, .voltMin = 20, .exitRange = 6})
       .waitUntilDone();
-  chassis.moveToPoint(39, 50, {.forwards = false, .voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(39, 48.5, {.forwards = false, .voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // turn towards goal and score
   pros::delay(300);
@@ -53,7 +55,7 @@ void auton::skills() {
   pros::delay(700);
   intake.setDirection(SCORE);
   chassis.move(-20);
-  pros::delay(1600);
+  pros::delay(2000);
 
   // reset position
   chassis.move(0);
@@ -101,6 +103,8 @@ void auton::skills() {
                                 true);
   chassis.getOdometry().printPose(false);
 
+  // PART B: SECOND GOAL
+
   // push blocks slightly
   chassis.move(50);
   pros::delay(200);
@@ -134,7 +138,7 @@ void auton::skills() {
   chassis.turnToHeading(90, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-28, chassis.getOdometry().getPose().y + 1, {.forwards = false, .voltMin = 20, .exitRange = 6})
       .waitUntilDone();
-  chassis.moveToPoint(-39, -49, {.forwards = false, .voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-39, -49.5, {.forwards = false, .voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // turn towards goal and score
   pros::delay(200);
@@ -143,7 +147,7 @@ void auton::skills() {
   pros::delay(700);
   intake.setDirection(SCORE);
   chassis.move(-15);
-  pros::delay(1600);
+  pros::delay(2000);
 
   // reset position
   chassis.move(0);
@@ -165,10 +169,10 @@ void auton::skills() {
   chassis.move(55);
   pros::delay(700);
   chassis.move(15);
-  pros::delay(1100);
+  pros::delay(1400);
 
   // drive back to long goal
-  chassis.moveToPoint(-39, -48, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
+  chassis.moveToPoint(-39, -49, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
   pros::delay(400);
   toggle_loader_piston();
   chassis.waitUntilDone();
@@ -179,7 +183,7 @@ void auton::skills() {
   pros::delay(700);
   intake.setDirection(SCORE);
   chassis.move(-25);
-  pros::delay(2000);
+  pros::delay(2200);
 
   // reset position
   chassis.move(0);
@@ -199,16 +203,51 @@ void auton::skills() {
   chassis.move(-25);
   pros::delay(350);
 
+  // PART C: MIDDLE GOAL
+
+  // move and intake first middle cluster
+  chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  intake.setDirection(INTAKE);
+  chassis.turnToPoint(-22, -22, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-22, -22, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+
+  // second middle cluster
+  chassis.turnToPoint(-24, 24, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-24, 24, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+
+  // move to center goal
+  chassis.turnToPoint(-10, 9, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-10, 9, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  pros::delay(100);
+
+  // turn and score
+  chassis.turnToHeading(315, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  toggle_scoring_piston();
+  intake.setDirection(OUTTAKE);
+  pros::delay(300);
+  intake.setDirection(INTAKE);
+  pros::delay(2000);
+  intake.setDirection(OUTTAKE);
+  pros::delay(100);
+  intake.setDirection(INTAKE);
+  pros::delay(2000);
+
   // go to park zone
-  chassis.moveToPoint(-61, -20, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.turnToHeading(-5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-59, 20, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(195, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // park
   intake.setDirection(OUTTAKE);
   chassis.move(80);
   pros::delay(1000);
-  chassis.move(0);
 
+  // move back slightly
+  chassis.move(0);
+  pros::delay(100);
+  chassis.move(-25);
+  pros::delay(500);
+
+  // off
   chassis.move(0);
   intake.setDirection(OFF);
 }
