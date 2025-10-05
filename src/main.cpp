@@ -16,7 +16,7 @@ Stopwatch overallStopwatch{"general"};
  * to keep execution time for this mode under a few seconds.
  */
 void initialize() {
-  currentLevel = barc::DEBUG;
+  currentLevel = barc::INFO;
 
   logMessage(INFO, "Initialize\n");
 
