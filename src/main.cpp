@@ -255,7 +255,11 @@ void opcontrol() {
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
-      toggle_wing_piston();
+      toggle_wing_piston1();
+    }
+
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
+      toggle_wing_piston2();
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {

@@ -179,18 +179,32 @@ void toggle_loader_piston(bool enabled) {
   logMessage(barc::DEBUG, "Loader piston set to %d.\n", enabled);
 }
 
-#define WING_PISTON_PORT 'C'
+#define WING_PISTON_PORT_1 'C'
 
-pros::adi::Pneumatics wingPiston{WING_PISTON_PORT, false};
+pros::adi::Pneumatics wingPiston1{WING_PISTON_PORT_1, false};
 
-bool wing_piston_enabled = false;
+bool wing_piston1_enabled = false;
 
-void toggle_wing_piston() { toggle_wing_piston(!wing_piston_enabled); }
+void toggle_wing_piston1() { toggle_wing_piston1(!wing_piston1_enabled); }
 
-void toggle_wing_piston(bool enabled) {
-  wing_piston_enabled = enabled;
-  wingPiston.set_value(enabled);
-  logMessage(barc::DEBUG, "Wing piston set to %d.\n", enabled);
+void toggle_wing_piston1(bool enabled) {
+  wing_piston1_enabled = enabled;
+  wingPiston1.set_value(enabled);
+  logMessage(barc::DEBUG, "Wing piston 1 set to %d.\n", enabled);
+}
+
+#define WING_PISTON_PORT_2 'E'
+
+pros::adi::Pneumatics wingPiston2{WING_PISTON_PORT_2, false};
+
+bool wing_piston2_enabled = false;
+
+void toggle_wing_piston2() { toggle_wing_piston2(!wing_piston2_enabled); }
+
+void toggle_wing_piston2(bool enabled) {
+  wing_piston2_enabled = enabled;
+  wingPiston2.set_value(enabled);
+  logMessage(barc::DEBUG, "Wing piston 2 set to %d.\n", enabled);
 }
 
 #define PARK_PISTON_PORT 'D'
