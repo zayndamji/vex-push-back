@@ -224,7 +224,7 @@ void auton::skills() {
   chassis.turnToHeading(315, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_scoring_piston();
   intake.setDirection(OUTTAKE);
-  pros::delay(300);
+  pros::delay(200);
   intake.setDirection(INTAKE);
   pros::delay(2000);
   intake.setDirection(OUTTAKE);
@@ -239,7 +239,7 @@ void auton::skills() {
   // park
   intake.setDirection(OUTTAKE);
   chassis.move(80);
-  pros::delay(1000);
+  pros::delay(1050);
 
   // move back slightly
   chassis.move(0);
