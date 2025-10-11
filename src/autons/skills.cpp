@@ -239,13 +239,13 @@ void auton::skills() {
   // park
   intake.setDirection(OUTTAKE);
   chassis.move(80);
-  pros::delay(1050);
+  pros::delay(1300);
 
   // move back slightly
   chassis.move(0);
   pros::delay(100);
   chassis.move(-25);
-  pros::delay(500);
+  pros::delay(600);
 
   // off
   chassis.move(0);
