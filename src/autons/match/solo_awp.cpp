@@ -49,8 +49,8 @@ void auton::solo_awp() {
   pros::delay(200);
 
   // turn and move to goal
-  chassis.turnToPoint(-9.5, 8.75, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-9.5, 8.75, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-8.5, 9.75, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-8.5, 9.75, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_scoring_piston();
 
   // score in goal
