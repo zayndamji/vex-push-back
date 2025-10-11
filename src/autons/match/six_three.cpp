@@ -30,7 +30,7 @@ void auton::six_three() {
   // align to goal
   chassis.moveToPoint(-24, 34, {.forwards = false, .voltMin = 60, .exitRange = 1}).waitUntilDone();
   // toggle_loader_piston();
-  chassis.moveToPoint(-38, 46, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-38, 47, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(100);
   chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
 
@@ -45,11 +45,12 @@ void auton::six_three() {
 
   // drive to loader
   if (side == LEFT) {
-    chassis.moveToPoint(-46, 47, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-46, 48, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
     chassis.moveToPoint(-46, 49, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
   toggle_loader_piston();
+  pros::delay(100);
   chassis.turnToHeading(270, {.voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(100);
 
@@ -98,7 +99,7 @@ void auton::six_three() {
     chassis.move(-30);
     pros::delay(200);
     intake.setDirection(OFF);
-    chassis.moveToPoint(-24, 22, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
+    chassis.moveToPoint(-23.5, 23, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
     pros::delay(500);
     toggle_loader_piston();
     chassis.waitUntilDone();
@@ -109,8 +110,8 @@ void auton::six_three() {
     intake.setDirection(INTAKE);
 
     // move to goal
-    chassis.turnToPoint(-10, 9, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-10, 9, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-9.5, 10, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-9.5, 10, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     pros::delay(100);
     chassis.turnToHeading(315, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     toggle_scoring_piston();
@@ -126,7 +127,7 @@ void auton::six_three() {
     chassis.move(-30);
     pros::delay(300);
     chassis.move(30);
-    pros::delay(100);
+    pros::delay(200);
 
     intake.move(OFF);
     chassis.move(0);
