@@ -30,7 +30,7 @@ void auton::elims() {
   chassis.moveToPoint(-24, 34, {.forwards = false, .voltMin = 60, .exitRange = 1}).waitUntilDone();
   // toggle_loader_piston();
   if (side == LEFT) {
-    chassis.moveToPoint(-38, 46, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-38, 48, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
     chassis.moveToPoint(-38, 45, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
@@ -48,7 +48,7 @@ void auton::elims() {
 
   // drive to loader
   if (side == LEFT) {
-    chassis.moveToPoint(-46, 47, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-46, 48, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
     chassis.moveToPoint(-46, 47, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
@@ -61,10 +61,10 @@ void auton::elims() {
   chassis.move(55);
   pros::delay(700);
   chassis.move(15);
-  pros::delay(350);
+  pros::delay(50);
 
   // drive back to goal
-  chassis.moveToPoint(-36, 47.5, {.forwards = false, .voltMax = 80, .voltMin = 40, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-36, 48, {.forwards = false, .voltMax = 80, .voltMin = 40, .exitRange = 1}).waitUntilDone();
   chassis.move(-60);
   pros::delay(300);
 

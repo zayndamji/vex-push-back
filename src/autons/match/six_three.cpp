@@ -110,8 +110,8 @@ void auton::six_three() {
     intake.setDirection(INTAKE);
 
     // move to goal
-    chassis.turnToPoint(-9.5, 10, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-9.5, 10, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-8.5, 9.75, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-8.5, 9.75, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     pros::delay(100);
     chassis.turnToHeading(315, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     toggle_scoring_piston();
