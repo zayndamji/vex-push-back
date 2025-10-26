@@ -35,6 +35,10 @@ void Intake::move() {
     front.move(frontVoltage);
     top.move(topVoltage);
     break;
+  case SCORE_MIDDLE:
+    front.move(frontVoltage);
+    top.move(-topVoltage);
+    break;
   case OUTTAKE:
     front.move(-frontVoltage);
     top.move(-topVoltage);

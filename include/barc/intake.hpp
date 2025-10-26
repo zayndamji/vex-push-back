@@ -7,7 +7,7 @@
 
 namespace barc {
 
-enum IntakeDirection { INTAKE = 0, SCORE, OUTTAKE, OFF };
+enum IntakeDirection { INTAKE = 0, SCORE, SCORE_MIDDLE, OUTTAKE, OFF };
 
 class Intake {
 public:
