@@ -30,18 +30,18 @@ void auton::six_three() {
   // align to goal
   chassis.moveToPoint(-24, 34, {.forwards = false, .voltMin = 60, .exitRange = 1}).waitUntilDone();
   // toggle_loader_piston();
-  chassis.moveToPoint(-38, 48, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-38, 48, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(100);
   chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // score 6 blocks in the goal
-  chassis.move(-80);
+  chassis.move(-60);
   pros::delay(400);
   chassis.move(-40);
   pros::delay(200);
   chassis.move(-25);
   intake.setDirection(SCORE);
-  pros::delay(1700);
+  pros::delay(1900);
 
   // drive to loader
   if (side == LEFT) {
@@ -56,7 +56,7 @@ void auton::six_three() {
 
   // intake 3 blocks from loader
   intake.setDirection(INTAKE);
-  chassis.move(90);
+  chassis.move(70);
   pros::delay(700);
   chassis.move(15);
   pros::delay(1300);
@@ -99,7 +99,7 @@ void auton::six_three() {
     chassis.move(-30);
     pros::delay(300);
     intake.setDirection(OFF);
-    chassis.moveToPoint(-12, 14, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
+    chassis.moveToPoint(-15, 14, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
     pros::delay(500);
     toggle_loader_piston();
     chassis.waitUntilDone();
@@ -122,10 +122,10 @@ void auton::six_three() {
       pros::delay(10);
     }
 
-    chassis.move(-30);
-    pros::delay(300);
     chassis.move(30);
     pros::delay(200);
+    chassis.move(-30);
+    pros::delay(300);
 
     intake.move(OFF);
     chassis.move(0);
