@@ -46,17 +46,17 @@ TrackingWheel verticalWheel{&vertical, VERTICAL_WHEEL_DIAMETER, VERTICAL_DISTANC
 
 // horizontal odometry wheel port, diameter, and distance
 
-#define HORIZONTAL_PORT -5
+#define HORIZONTAL_PORT 7
 #define HORIZONTAL_WHEEL_DIAMETER 2
-#define HORIZONTAL_DISTANCE -2
+#define HORIZONTAL_DISTANCE -2.5
 
 pros::Rotation horizontal{HORIZONTAL_PORT};
 TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL_DISTANCE};
 
 // inertial sensor (IMU_SCALE is how much the imu reports when the robot spins 360 deg)
 
-#define IMU_PORT 4
-#define IMU_SCALE 360.27074483039
+#define IMU_PORT 5
+#define IMU_SCALE 359.4282
 
 Inertial imu{IMU_PORT, IMU_SCALE};
 
