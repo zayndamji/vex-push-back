@@ -13,12 +13,12 @@ void auton::skills() {
   float distanceFromAlignerToCenter = 8;
 
   if (side == LEFT) {
-    chassis.getOdometry().setPose({-48 + 7.125f + twoWheelOdometry.getPose().y, 0 - twoWheelOdometry.getPose().x,
-                                   90 + twoWheelOdometry.getPose().theta},
+    chassis.getOdometry().setPose({-48 + 7.25f + twoWheelOdometry.getPose().y,
+                                   48 - 6.25f - twoWheelOdometry.getPose().x, 90 + twoWheelOdometry.getPose().theta},
                                   false);
   } else {
-    chassis.getOdometry().setPose({-48 + 7.125f + twoWheelOdometry.getPose().y, 0 - twoWheelOdometry.getPose().x,
-                                   90 + twoWheelOdometry.getPose().theta},
+    chassis.getOdometry().setPose({-48 + 7.25f + twoWheelOdometry.getPose().y,
+                                   -48 + 6.25f - twoWheelOdometry.getPose().x, 90 + twoWheelOdometry.getPose().theta},
                                   false);
   }
 
@@ -236,15 +236,10 @@ void auton::skills() {
 
   // turn and score
   chassis.turnToHeading(315, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.move(-20);
   toggle_scoring_piston();
-  intake.setDirection(OUTTAKE);
-  pros::delay(200);
-  intake.setDirection(INTAKE);
-  pros::delay(2000);
-  intake.setDirection(OUTTAKE);
-  pros::delay(100);
-  intake.setDirection(INTAKE);
-  pros::delay(2000);
+  intake.setDirection(barc::SCORE_MIDDLE);
+  pros::delay(4000);
 
   //
   // PART F: PARK
