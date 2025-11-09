@@ -49,7 +49,7 @@ void auton::skills() {
   chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(28, chassis.getOdometry().getPose().y, {.forwards = false, .voltMin = 20, .exitRange = 6})
       .waitUntilDone();
-  chassis.moveToPoint(39, 47, {.forwards = false, .voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(39, 48, {.forwards = false, .voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // turn towards goal and score
   pros::delay(300);
@@ -79,7 +79,7 @@ void auton::skills() {
   // move to loader
   intake.move(INTAKE);
   toggle_loader_piston();
-  chassis.moveToPoint(46, 46.5, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(46, 48, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(90, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // intake blocks from loader
@@ -143,15 +143,15 @@ void auton::skills() {
   pros::delay(1100);
 
   // drive back to other side of long goal
-  chassis.moveToPoint(24, -33.5, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
+  chassis.moveToPoint(24, -35, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
   pros::delay(400);
   toggle_loader_piston();
   chassis.waitUntilDone();
 
   chassis.turnToHeading(90, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-30, chassis.getOdometry().getPose().y, {.forwards = false, .voltMin = 10, .exitRange = 1})
+  chassis.moveToPoint(-30, chassis.getOdometry().getPose().y - 0.5, {.forwards = false, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
-  chassis.moveToPoint(-39, -46.5, {.forwards = false, .voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-39, -47.5, {.forwards = false, .voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // turn towards goal and score
   pros::delay(200);
@@ -181,7 +181,7 @@ void auton::skills() {
   // move to loader
   intake.move(INTAKE);
   toggle_loader_piston();
-  chassis.moveToPoint(-46, -46, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-46, -48, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // intake blocks from loader
@@ -235,18 +235,17 @@ void auton::skills() {
   chassis.moveToPoint(-22, -22, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // second middle cluster
-  chassis.turnToPoint(-20, 24, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-20, 24, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-22, 24, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-22, 24, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // move to center goal
-  chassis.turnToPoint(-9, 8, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-9, 8, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-10, 9, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-10, 9, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(100);
 
   // turn and score
   chassis.turnToHeading(315, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.move(-20);
-  pros::delay(300);
+  chassis.move(-10);
   toggle_scoring_piston();
   intake.setDirection(barc::SCORE_MIDDLE);
   pros::delay(4000);
@@ -256,8 +255,8 @@ void auton::skills() {
   //
 
   // go to park zone
-  chassis.moveToPoint(-55, 20, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.turnToHeading(200, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-57, 20, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(195, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // park
   intake.setDirection(OUTTAKE);
