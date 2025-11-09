@@ -22,7 +22,9 @@ void auton::skills() {
                                   false);
   }
 
-  // PART A: FIRST GOAL
+  //
+  // PART A: LOADER 1
+  //
 
   // move to loader
   chassis.moveToPoint(chassis.getOdometry().getPose().x, 43.25, {.voltMax = 70, .voltMin = 10, .exitRange = 1})
@@ -67,6 +69,10 @@ void auton::skills() {
                                 true);
   chassis.getOdometry().printPose(false);
 
+  //
+  // PART B: LOADER 2
+  //
+
   // move to loader
   intake.move(INTAKE);
   toggle_loader_piston();
@@ -103,8 +109,6 @@ void auton::skills() {
                                 true);
   chassis.getOdometry().printPose(false);
 
-  // PART B: SECOND GOAL
-
   // push blocks slightly
   chassis.move(50);
   pros::delay(200);
@@ -112,6 +116,10 @@ void auton::skills() {
   pros::delay(100);
   chassis.move(-25);
   pros::delay(350);
+
+  //
+  // PART C: LOADER 3
+  //
 
   // drive to third loader
   chassis.moveDistance(12, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -159,6 +167,10 @@ void auton::skills() {
                                 true);
   chassis.getOdometry().printPose(false);
 
+  //
+  // PART D: LOADER 4
+  //
+
   // move to loader
   intake.move(INTAKE);
   toggle_loader_piston();
@@ -203,7 +215,9 @@ void auton::skills() {
   chassis.move(-25);
   pros::delay(350);
 
-  // PART C: MIDDLE GOAL
+  //
+  // PART E: MIDDLE GOAL
+  //
 
   // move and intake first middle cluster
   chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -231,6 +245,10 @@ void auton::skills() {
   pros::delay(100);
   intake.setDirection(INTAKE);
   pros::delay(2000);
+
+  //
+  // PART F: PARK
+  //
 
   // go to park zone
   chassis.moveToPoint(-59, 20, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
