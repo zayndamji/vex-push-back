@@ -22,10 +22,6 @@ extern barc::Inertial imu;
 
 extern barc::Chassis chassis;
 
-extern barc::DynamicPID lateralPID;
-extern barc::DynamicPID angularPIDShort;
-extern barc::DynamicPID angularPIDLong;
-
 extern barc::PID curvePID;
 extern barc::PID swingPID;
 

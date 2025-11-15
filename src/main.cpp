@@ -16,7 +16,7 @@ Stopwatch overallStopwatch{"general"};
  * to keep execution time for this mode under a few seconds.
  */
 void initialize() {
-  currentLevel = barc::INFO;
+  currentLevel = barc::DEBUG;
 
   logMessage(INFO, "Initialize\n");
 
@@ -36,11 +36,12 @@ void initialize() {
 
   lvgl_screen_init();
 
-  logMessage(DEBUG, "Lateral PID: %s\n", lateralPID.pid.toString().c_str());
-  logMessage(DEBUG, "Angular PID Short: %s\n", angularPIDShort.pid.toString().c_str());
-  logMessage(DEBUG, "Angular PID Long: %s\n", angularPIDLong.pid.toString().c_str());
-  logMessage(DEBUG, "Curve PID: %s\n", curvePID.toString().c_str());
-  logMessage(DEBUG, "Swing PID: %s\n", swingPID.toString().c_str());
+  // print PIDs for debugging
+  // logMessage(DEBUG, "Lateral PID: %s\n", lateralPID.pid.toString().c_str());
+  // logMessage(DEBUG, "Angular PID Short: %s\n", angularPIDShort.pid.toString().c_str());
+  // logMessage(DEBUG, "Angular PID Long: %s\n", angularPIDLong.pid.toString().c_str());
+  // logMessage(DEBUG, "Curve PID: %s\n", curvePID.toString().c_str());
+  // logMessage(DEBUG, "Swing PID: %s\n", swingPID.toString().c_str());
 }
 
 /**
@@ -101,7 +102,8 @@ void autonomous() {
   // testing functions (un-comment functions to test various autonomous functions)
   // test::driveSquare(chassis, chassis.getOdometry(), 96);
   // test::driveForward(chassis, chassis.getOdometry(), 24, 3, false);
-  // test::turnToHeading(chassis, chassis.getOdometry());
+  test::turnToHeading(chassis, chassis.getOdometry());
+  return;
 
   // testing exit
   // chassis.moveToPoint(0, 24, {.voltMin = 40, .exitRange = 16}).waitUntilDone();

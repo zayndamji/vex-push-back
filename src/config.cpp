@@ -79,8 +79,11 @@ DynamicPID lateralPID{{8.0, 0, 50}};
 |  7.5  | 0 | 50  | 7    | 0.6 in               | 790 ms        |
 */
 
-DynamicPID angularPIDShort{.pid = PID{1.35, 0, 5.75}, .minThreshold = 0, .maxThreshold = 120}; // shorter turns
-DynamicPID angularPIDLong{.pid = PID{1.4, 0, 8}, .minThreshold = 121, .maxThreshold = 360};    // longer turns
+DynamicPID angularPID_30{.pid = PID{1.55, 0, 1.0}, .minThreshold = 0, .maxThreshold = 35};
+DynamicPID angularPID_45{.pid = PID{1.35, 0, 2.0}, .minThreshold = 36, .maxThreshold = 55};
+DynamicPID angularPID_60{.pid = PID{1.35, 0, 4.2}, .minThreshold = 56, .maxThreshold = 75};
+DynamicPID angularPID_90{.pid = PID{1.35, 0, 5.75}, .minThreshold = 76, .maxThreshold = 110};
+DynamicPID angularPID_120{.pid = PID{1.4, 0, 8}, .minThreshold = 111, .maxThreshold = 360};
 
 PID curvePID{2.5, 0, 10};
 PID swingPID{1.9, 0, 10};
@@ -126,7 +129,7 @@ Chassis chassis{leftMotors,
                 rpm,
                 twoWheelOdometry,
                 {lateralPID},
-                {angularPIDShort, angularPIDLong},
+                {angularPID_30, angularPID_45, angularPID_60, angularPID_90, angularPID_120},
                 curvePID,
                 swingPID,
                 lateralLargeExit,

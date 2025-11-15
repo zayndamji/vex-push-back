@@ -93,23 +93,19 @@ void barc::test::driveForward(Chassis &chassis, Odometry &odometry, double lengt
 }
 
 void barc::test::turnToHeading(Chassis &chassis, Odometry &odometry) {
-  chassis.turnToHeading(90, {.exitRange = 1}).waitUntilDone();
-  pros::delay(1000);
-  chassis.getOdometry().printPose();
-  printf("\n\n");
+  std::vector<int> headings_90deg = {0, 90, 180, 270, 0, 90, 180, 270};
+  std::vector<int> headings_45deg = {0, 45, 90, 135, 180, 225, 270, 315};
+  std::vector<int> headings_60deg = {0, 60, 120, 180, 240, 300, 0, 60};
+  std::vector<int> headings_120deg = {0, 120, 240, 0, 120, 240, 0, 120};
+  std::vector<int> headings_15deg = {0, 15, 30, 45, 60, 75, 90, 105};
+  std::vector<int> headings_30deg = {0, 30, 60, 90, 120, 150, 180, 210};
 
-  chassis.turnToHeading(225, {.exitRange = 1}).waitUntilDone();
-  pros::delay(1000);
-  chassis.getOdometry().printPose();
-  printf("\n\n");
+  auto headings = headings_30deg; // set this to test a specific set of headings
 
-  chassis.turnToHeading(315, {.exitRange = 1}).waitUntilDone();
-  pros::delay(1000);
-  chassis.getOdometry().printPose();
-  printf("\n\n");
-
-  chassis.turnToHeading(0, {.exitRange = 1}).waitUntilDone();
-  pros::delay(1000);
-  chassis.getOdometry().printPose();
-  printf("\n\n");
+  for (int heading : headings) {
+    chassis.turnToHeading(heading, {.exitRange = 1}).waitUntilDone();
+    pros::delay(1000);
+    chassis.getOdometry().printPose();
+    printf("\n\n");
+  }
 }
