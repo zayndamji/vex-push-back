@@ -26,18 +26,21 @@ void refresh_all_buttons() {
     lv_style_set_text_color(button_map.at(3).style, lv_color_hex(0x39FF14));
   }
 
-  if (autonType == ELIMS) {
+  if (autonType == NINE_LONG) {
     lv_style_set_border_color(button_map.at(4).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(4).style, lv_color_hex(0x39FF14));
-  } else if (autonType == SIX_THREE) {
+  } else if (autonType == SEVEN_WING) {
     lv_style_set_border_color(button_map.at(5).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(5).style, lv_color_hex(0x39FF14));
-  } else if (autonType == SOLO_AWP) {
+  } else if (autonType == barc::SIX_THREE) {
     lv_style_set_border_color(button_map.at(6).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(6).style, lv_color_hex(0x39FF14));
-  } else if (autonType == SKILLS) {
+  } else if (autonType == barc::SOLO_AWP) {
     lv_style_set_border_color(button_map.at(7).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(7).style, lv_color_hex(0x39FF14));
+  } else if (autonType == barc::SKILLS) {
+    lv_style_set_border_color(button_map.at(8).style, lv_color_hex(0x39FF14));
+    lv_style_set_text_color(button_map.at(8).style, lv_color_hex(0x39FF14));
   }
 
   for (int i = 0; i < button_map.size(); i++) {
@@ -69,15 +72,18 @@ static void event_handler(lv_event_t *e) {
       side = RIGHT;
       break;
     case 4:
-      autonType = ELIMS;
+      autonType = NINE_LONG;
       break;
     case 5:
-      autonType = SIX_THREE;
+      autonType = SEVEN_WING;
       break;
     case 6:
-      autonType = SOLO_AWP;
+      autonType = SIX_THREE;
       break;
     case 7:
+      autonType = SOLO_AWP;
+      break;
+    case 8:
       autonType = SKILLS;
       break;
     }
@@ -137,9 +143,10 @@ void lvgl_screen_init() {
   create_button("Left", 120, 40, 5, 50);
   create_button("Right", 120, 40, 135, 50);
 
-  create_button("Elims", 75, 40, 5, 95);
-  create_button("6 + 3", 75, 40, 90, 95);
-  create_button("SAWP", 75, 40, 175, 95);
+  create_button("9", 57, 40, 5, 95);
+  create_button("7W", 57, 40, 67, 95);
+  create_button("6+3", 57, 40, 129, 95);
+  create_button("SAWP", 57, 40, 191, 95);
 
   create_button("Skills", 250, 40, 5, 140);
 

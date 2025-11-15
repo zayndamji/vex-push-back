@@ -84,10 +84,14 @@ void autonomous() {
   if (autonType == SKILLS) {
     logMessage(INFO, "Autonomous Type: Skills\n");
   } else {
-    logMessage(INFO, "Autonomous Type: %s %s\n", ((side == LEFT) ? "Left" : "Right"),
-               ((autonType == barc::ELIMS)
-                    ? "Elims"
-                    : ((autonType == SIX_THREE) ? "6+3" : ((autonType == SOLO_AWP) ? "Solo AWP" : "Unknown"))));
+    logMessage(
+        INFO, "Autonomous Type: %s %s\n", ((side == LEFT) ? "Left" : "Right"),
+        ((autonType == barc::NINE_LONG)
+             ? "9 Long"
+             : ((autonType == barc::SEVEN_WING)
+                    ? "7 Wing"
+                    : ((autonType == barc::SIX_THREE) ? "6+3"
+                                                      : ((autonType == barc::SOLO_AWP) ? "Solo AWP" : "Unknown")))));
   }
 
   chassis.setMovementsEnabled(true);
@@ -165,8 +169,10 @@ void autonomous() {
   // chassis.turnToHeading(180, {.voltMin = 10, .exitRange = 1, .direction = barc::AngularDirection::CW_CLOCKWISE})
   //     .waitUntilDone();
 
-  if (autonType == barc::ELIMS) {
-    auton::elims();
+  if (autonType == NINE_LONG) {
+    auton::nine_long();
+  } else if (autonType == SEVEN_WING) {
+    auton::seven_wing();
   } else if (autonType == SIX_THREE) {
     auton::six_three();
   } else if (autonType == SOLO_AWP) {

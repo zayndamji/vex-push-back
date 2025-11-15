@@ -4,7 +4,7 @@
 
 using namespace barc;
 
-void auton::elims() {
+void auton::nine_long() {
   if (side == LEFT) {
     chassis.getOdometry().setPose({-48 + 7.25f + twoWheelOdometry.getPose().y,
                                    48 - 6.25f - twoWheelOdometry.getPose().x, 90 + twoWheelOdometry.getPose().theta},
