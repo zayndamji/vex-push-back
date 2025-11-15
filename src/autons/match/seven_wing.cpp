@@ -55,11 +55,11 @@ void auton::seven_wing() {
   // get ready to wing
   chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis
-      .turnToPoint(side == LEFT ? chassis.getOdometry().getPose().x : -chassis.getOdometry().getPose().x, 58.5,
+      .turnToPoint(chassis.getOdometry().getPose().x, side == LEFT ? 58.5 : 37.25,
                    {.forwards = false, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
   chassis
-      .moveToPoint(side == LEFT ? chassis.getOdometry().getPose().x : -chassis.getOdometry().getPose().x, 58.5,
+      .moveToPoint(chassis.getOdometry().getPose().x, side == LEFT ? 58.5 : 37.25,
                    {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
   pros::delay(100);
