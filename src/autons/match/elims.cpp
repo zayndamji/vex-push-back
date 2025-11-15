@@ -30,7 +30,7 @@ void auton::elims() {
   chassis.moveToPoint(-24, 34, {.forwards = false, .voltMin = 60, .exitRange = 1}).waitUntilDone();
   // toggle_loader_piston();
   if (side == LEFT) {
-    chassis.moveToPoint(-38, 47, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-38, 48, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
     chassis.moveToPoint(-38, 49, {.forwards = false, .voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
@@ -48,7 +48,7 @@ void auton::elims() {
 
   // drive to loader
   if (side == LEFT) {
-    chassis.moveToPoint(-46, 45.5, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-46, 47, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
     chassis.moveToPoint(-46, 48, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
