@@ -180,6 +180,7 @@ void autonomous() {
   } else if (autonType == FOUR_FIVE) {
     auton::four_five();
   } else if (autonType == SOLO_AWP) {
+    side = AutonSide::LEFT;
     auton::solo_awp();
   } else if (autonType == SKILLS) {
     side = AutonSide::LEFT;
