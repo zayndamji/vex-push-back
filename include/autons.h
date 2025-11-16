@@ -16,7 +16,7 @@ void seven_wing();
 void six_three();
 void four_five();
 void solo_awp();
-void sig_awp();
+void old_solo_awp();
 
 void skills();
 
