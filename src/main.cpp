@@ -91,9 +91,11 @@ void autonomous() {
                            ? "4+5"
                            : ((autonType == barc::SEVEN_WING)
                                   ? "7 Wing"
-                                  : ((autonType == barc::SIX_THREE)
-                                         ? "6+3"
-                                         : ((autonType == barc::SOLO_AWP) ? "Solo AWP" : "Unknown"))))));
+                                  : ((autonType == barc::FOUR_WING)
+                                         ? "4 Wing"
+                                         : ((autonType == barc::SIX_THREE)
+                                                ? "6+3"
+                                                : ((autonType == barc::SOLO_AWP) ? "Solo AWP" : "Unknown")))))));
   }
 
   chassis.setMovementsEnabled(true);
@@ -175,6 +177,8 @@ void autonomous() {
     auton::nine_long();
   } else if (autonType == SEVEN_WING) {
     auton::seven_wing();
+  } else if (autonType == FOUR_WING) {
+    auton::four_wing();
   } else if (autonType == SIX_THREE) {
     auton::six_three();
   } else if (autonType == FOUR_FIVE) {

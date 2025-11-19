@@ -46,6 +46,9 @@ void refresh_all_buttons() {
   } else if (autonType == barc::FOUR_FIVE) {
     lv_style_set_border_color(button_map.at(9).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(9).style, lv_color_hex(0x39FF14));
+  } else if (autonType == barc::FOUR_WING) {
+    lv_style_set_border_color(button_map.at(10).style, lv_color_hex(0x39FF14));
+    lv_style_set_text_color(button_map.at(10).style, lv_color_hex(0x39FF14));
   }
 
   for (int i = 0; i < button_map.size(); i++) {
@@ -93,6 +96,9 @@ static void event_handler(lv_event_t *e) {
       break;
     case 9:
       autonType = FOUR_FIVE;
+      break;
+    case 10:
+      autonType = FOUR_WING;
       break;
     }
 
@@ -156,8 +162,9 @@ void lvgl_screen_init() {
   create_button("6+3", 57, 40, 129, 95);
   create_button("SAWP", 57, 40, 191, 95);
 
-  create_button("Skills", 120, 40, 5, 140);
-  create_button("4+5", 120, 40, 130, 140);
+  create_button("Skills", 57, 40, 5, 140);
+  create_button("4+5", 57, 40, 67, 140);
+  create_button("4W", 57, 40, 129, 140);
 
   stats_label = lv_label_create(lv_scr_act());
   lv_label_set_text(stats_label, "Position is loading...");
