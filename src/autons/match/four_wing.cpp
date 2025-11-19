@@ -40,11 +40,11 @@ void auton::four_wing() {
   // get ready to wing
   chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis
-      .turnToPoint(chassis.getOdometry().getPose().x, side == LEFT ? 59.25 : 37.75,
+      .turnToPoint(chassis.getOdometry().getPose().x, side == LEFT ? 59.25 : 37.25,
                    {.forwards = false, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
   chassis
-      .moveToPoint(chassis.getOdometry().getPose().x, side == LEFT ? 59.25 : 37.75,
+      .moveToPoint(chassis.getOdometry().getPose().x, side == LEFT ? 59.25 : 37.25,
                    {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
   pros::delay(100);
