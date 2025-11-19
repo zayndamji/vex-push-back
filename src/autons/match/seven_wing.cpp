@@ -24,7 +24,7 @@ void auton::seven_wing() {
   chassis.turnToPoint(-46, 47.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-46, 47.5, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(100);
-  chassis.turnToHeading(270, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(272, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_loader_piston();
   pros::delay(100);
 
@@ -55,11 +55,11 @@ void auton::seven_wing() {
   // get ready to wing
   chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis
-      .turnToPoint(chassis.getOdometry().getPose().x, side == LEFT ? 58.5 : 37.25,
+      .turnToPoint(chassis.getOdometry().getPose().x, side == LEFT ? 59.25 : 37.75,
                    {.forwards = false, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
   chassis
-      .moveToPoint(chassis.getOdometry().getPose().x, side == LEFT ? 58.5 : 37.25,
+      .moveToPoint(chassis.getOdometry().getPose().x, side == LEFT ? 59.25 : 37.75,
                    {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
   pros::delay(100);
@@ -71,7 +71,8 @@ void auton::seven_wing() {
   while (fabs(chassis.getOdometry().getPose().x) > 16) {
     pros::delay(10);
   }
-  chassis.move(-10);
+  logMessage(DEBUG, "Within 16 inches, moving slower now.\n");
+  chassis.move(-20, 0);
 
   // wait until almost end of auton
   while ((overallStopwatch.get() / 1000.0) < 14.9) {
