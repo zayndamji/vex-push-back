@@ -17,13 +17,16 @@ void auton::six_three() {
                                   false);
   }
 
+  toggle_wing_piston1();
+  toggle_wing_piston2();
+
   // intake 3-block cluster
   intake.setDirection(INTAKE);
   chassis.moveToPoint(-24, 23, {.voltMax = 80, .voltMin = 10, .exitRange = 16}).waitUntilDone();
   chassis.moveToPoint(-24, 23, {.voltMax = 20, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // intake 2 center blocks
-  chassis.moveToPoint(-9, 41, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-10, 41.25, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   // toggle_loader_piston();
   chassis.moveDistance(3, {.voltMin = 10, .exitRange = 1, .timeout = 500}).waitUntilDone();
   pros::delay(200);
@@ -61,10 +64,10 @@ void auton::six_three() {
 
   // intake from loader
   intake.setDirection(INTAKE);
-  chassis.move(55);
+  chassis.move(70);
   pros::delay(500);
   chassis.move(0);
-  pros::delay(450);
+  pros::delay(400);
 
   if (side == RIGHT) {
     // move to middle

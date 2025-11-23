@@ -10,10 +10,10 @@
 AllianceColor color = barc::RED;
 
 // side of field to run auton (can be changed on brain)
-AutonSide side = barc::RIGHT;
+AutonSide side = barc::LEFT;
 
 // auton program to run by default (can be changed on brain)
-AutonType autonType = barc::SIX_THREE;
+AutonType autonType = barc::SEVEN_WING;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
@@ -56,7 +56,9 @@ TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL
 // inertial sensor (IMU_SCALE is how much the imu reports when the robot spins 360 deg)
 
 #define IMU_PORT 13
-#define IMU_SCALE 359.4282
+// #define IMU_SCALE 359.4282 // original
+#define IMU_SCALE 359.802
+// #define IMU_SCALE 359.61
 
 Inertial imu{IMU_PORT, IMU_SCALE};
 

@@ -38,19 +38,20 @@ void auton::skills() {
   pros::delay(700);
 
   // drive back to other side of long goal
-  chassis.moveToPoint(-24, 34, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
+  chassis.moveToPoint(-24, 33.5, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
   pros::delay(400);
   toggle_loader_piston();
   chassis.waitUntilDone();
 
   chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(28, chassis.getOdometry().getPose().y + 1, {.forwards = false, .voltMin = 20, .exitRange = 6})
+  chassis.moveToPoint(28, chassis.getOdometry().getPose().y, {.forwards = false, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
-  chassis.moveToPoint(39, 51, {.forwards = false, .voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(39, 46.5, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(39, 46.5, {.forwards = false, .voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // turn towards goal and score
   pros::delay(300);
-  chassis.turnToHeading(90.5, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(90, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.move(-50);
   pros::delay(700);
   intake.setDirection(SCORE);
@@ -144,15 +145,16 @@ void auton::skills() {
   pros::delay(700);
 
   // drive back to other side of long goal
-  chassis.moveToPoint(24, -34, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
+  chassis.moveToPoint(24, -32, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
   pros::delay(400);
   toggle_loader_piston();
   chassis.waitUntilDone();
 
   chassis.turnToHeading(90, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-28, chassis.getOdometry().getPose().y + 1, {.forwards = false, .voltMin = 20, .exitRange = 6})
+  chassis.moveToPoint(-28, chassis.getOdometry().getPose().y, {.forwards = false, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
-  chassis.moveToPoint(-39, -48.5, {.forwards = false, .voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-40, -46, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-40, -46, {.forwards = false, .voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // turn towards goal and score
   pros::delay(200);

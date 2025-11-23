@@ -40,11 +40,11 @@ void auton::four_wing() {
   // get ready to wing
   chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis
-      .turnToPoint(chassis.getOdometry().getPose().x, side == LEFT ? 59.25 : 37.25,
+      .turnToPoint(chassis.getOdometry().getPose().x, side == LEFT ? 58 : 37.25,
                    {.forwards = false, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
   chassis
-      .moveToPoint(chassis.getOdometry().getPose().x, side == LEFT ? 59.25 : 37.25,
+      .moveToPoint(chassis.getOdometry().getPose().x, side == LEFT ? 58 : 37.25,
                    {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
   pros::delay(100);
@@ -53,10 +53,12 @@ void auton::four_wing() {
 
   // wing blocks
   chassis.move(-60);
+  int i = 0;
   while (fabs(chassis.getOdometry().getPose().x) > 16) {
     pros::delay(10);
+    i++;
   }
-  logMessage(DEBUG, "Within 16 inches, moving slower now.\n");
+  logMessage(DEBUG, "Within 16 inches after %d ms.\n", (i * 10 + 100));
   chassis.move(-20, 0);
 
   // wait until almost end of auton

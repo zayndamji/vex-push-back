@@ -1,5 +1,6 @@
 #include "autons.h"
 #include "barc/intake.hpp"
+#include "barc/stopwatch.h"
 #include "config.hpp"
 
 using namespace barc;
@@ -24,7 +25,7 @@ void auton::seven_wing() {
   chassis.turnToPoint(-46, 47.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-46, 47.5, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(100);
-  chassis.turnToHeading(272, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(270, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_loader_piston();
   pros::delay(100);
 
@@ -33,7 +34,7 @@ void auton::seven_wing() {
   chassis.move(55);
   pros::delay(700);
   chassis.move(15);
-  pros::delay(350);
+  pros::delay(300);
 
   // drive back to goal
   if (side == LEFT) {
@@ -50,16 +51,16 @@ void auton::seven_wing() {
   toggle_loader_piston();
   chassis.move(-20);
   intake.setDirection(SCORE);
-  pros::delay(1600);
+  pros::delay(2000);
 
   // get ready to wing
   chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis
-      .turnToPoint(chassis.getOdometry().getPose().x, side == LEFT ? 59.25 : 37.25,
+      .turnToPoint(chassis.getOdometry().getPose().x, side == LEFT ? 59 : 37.25,
                    {.forwards = false, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
   chassis
-      .moveToPoint(chassis.getOdometry().getPose().x, side == LEFT ? 59.25 : 37.25,
+      .moveToPoint(chassis.getOdometry().getPose().x, side == LEFT ? 59 : 37.25,
                    {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
   pros::delay(100);
@@ -68,10 +69,12 @@ void auton::seven_wing() {
 
   // wing blocks
   chassis.move(-60);
+  int i = 0;
   while (fabs(chassis.getOdometry().getPose().x) > 16) {
     pros::delay(10);
+    i++;
   }
-  logMessage(DEBUG, "Within 16 inches, moving slower now.\n");
+  logMessage(DEBUG, "Within 16 inches after %d ms.\n", (i * 10 + 100));
   chassis.move(-20, 0);
 
   // wait until almost end of auton
