@@ -26,9 +26,13 @@ void TrackingWheel::reset() {
 float TrackingWheel::getOffset() { return distance; }
 
 float TrackingWheel::getDistanceTraveled() {
+  // external odometry
   if (this->rotation != nullptr) {
     return (float(this->rotation->get_position()) * this->diameter * M_PI / 36000) / this->gearRatio;
-  } else if (this->motors != nullptr) {
+  }
+
+  // drivetrain encoders
+  else if (this->motors != nullptr) {
     std::vector<pros::MotorGears> gearsets = this->motors->get_gearing_all();
     std::vector<double> positions = this->motors->get_position_all();
     std::vector<float> distances;
@@ -50,19 +54,15 @@ float TrackingWheel::getDistanceTraveled() {
         break;
       }
       distances.push_back((positions[i] / 360) * (diameter * M_PI) * (rpm / in));
-      // if (positions[i] != 0)
-      //   printf("%d, %lf, %f, ", i, positions[i], distances[i]);
     }
-
-    // if (positions[0] != 0)
-    //   printf("\n");
 
     float sum = 0;
     for (float distance : distances) {
       sum += distance;
     }
+
     return sum / distances.size();
-  } else {
-    return 0;
   }
+
+  return 0;
 }

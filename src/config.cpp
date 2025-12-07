@@ -1,5 +1,6 @@
 #include "barc/allianceColor.hpp"
 #include "barc/log.hpp"
+#include "barc/odom.hpp"
 #include "barc/pid.hpp"
 #include "barc/trackingWheel.hpp"
 #include "main.h"
@@ -62,7 +63,7 @@ TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL
 
 Inertial imu{IMU_PORT, IMU_SCALE};
 
-Odometry twoWheelOdometry{verticalWheel, horizontalWheel, imu, {}};
+Odometry twoWheelOdometry{&verticalWheel, &horizontalWheel, imu, {}, barc::OdometryType::VERTICAL_HORIZONTAL};
 
 // lateralPID = forward/backward movement
 // curvePID = curve movement in move to point & move to pose
@@ -120,17 +121,15 @@ const float rpm = 450;
 const float slew = 7;
 
 TrackingWheel leftMotorsTracking{&leftMotors, wheelDiameter, trackWidth / 2, rpm};
-TrackingWheel fakeHorizontalTracker{};
-Odometry leftDrivetrainOdometry{leftMotorsTracking, fakeHorizontalTracker, imu, {}};
-
-Odometry leftDrivePlusHorizOdometry{leftMotorsTracking, horizontalWheel, imu, {}};
+TrackingWheel rightMotorsTracking{&rightMotors, wheelDiameter, trackWidth / 2, rpm};
+Odometry drivetrainOdometry{&leftMotorsTracking, &rightMotorsTracking, imu, {}, barc::OdometryType::DRIVETRAIN};
 
 Chassis chassis{leftMotors,
                 rightMotors,
                 trackWidth,
                 wheelDiameter,
                 rpm,
-                twoWheelOdometry,
+                drivetrainOdometry,
                 {lateralPID},
                 {angularPID_15, angularPID_30, angularPID_45, angularPID_60, angularPID_90, angularPID_120},
                 curvePID,
