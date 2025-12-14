@@ -1,0 +1,62 @@
+#include "barc/distanceReset.hpp"
+#include "barc/log.hpp"
+#include "barc/pose.hpp"
+#include "util.hpp"
+#include <cmath>
+
+using namespace barc;
+
+bool barc::distanceResetFront(Odometry &odom, pros::Distance &distance) {
+  Pose pose = odom.getPose();
+
+  float x = pose.x;
+  float y = pose.y;
+  float theta = sanitizeAngle(pose.theta, false);
+
+  const float MM_TO_INCH = 25.4;
+  float distanceValue = distance.get() / MM_TO_INCH;
+
+  float angle, angleRad, distanceToWall, newOdomPos;
+
+  const float wallDistanceFromCenter = 66.4;
+
+  if (x < 0 && y < 0) { // third quadrant (-x, -y)
+    if (theta > 175 && theta < 185) {
+      angle = theta - 180;
+      angleRad = angle * M_PI / 180;
+
+      distanceToWall = distanceValue * cos(angleRad);
+      logMessage(TRACE, "%f\n", distanceToWall);
+
+      newOdomPos = wallDistanceFromCenter - distanceToWall;
+
+      odom.setPose(Pose(x, -newOdomPos, theta), false);
+      logMessage(DEBUG, "new y pos reset: %.2f\n", -newOdomPos);
+    }
+
+    else {
+      return false;
+    }
+  }
+
+  if (x < 0 && y > 0) { // second quadrant (-x, +y)
+    if (theta < 15 || theta > 345) {
+      angle = reduce_negative_180_to_180(theta);
+      angleRad = angle * M_PI / 180;
+
+      distanceToWall = distanceValue * cos(angleRad);
+      logMessage(TRACE, "%f\n", distanceToWall);
+
+      newOdomPos = wallDistanceFromCenter - distanceToWall;
+
+      odom.setPose(Pose(x, newOdomPos, theta), false);
+      logMessage(DEBUG, "new y pos reset: %.2f\n", newOdomPos);
+    }
+
+    else {
+      return false;
+    }
+  }
+
+  return true;
+}

@@ -2,7 +2,7 @@
 
 #include "barc/api.hpp"
 #include "barc/chassis.hpp"
-#include "barc/distance.hpp"
+#include "barc/distanceOdometry.hpp"
 #include "barc/imu.hpp"
 #include "barc/intake.hpp"
 #include "barc/pid.hpp"
@@ -59,3 +59,5 @@ extern pros::adi::Pneumatics parkPiston;
 void toggle_park_piston();
 void toggle_park_piston(bool enabled);
 extern bool park_piston_enabled;
+
+extern pros::Distance frontDistance;

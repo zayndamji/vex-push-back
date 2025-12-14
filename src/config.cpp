@@ -4,6 +4,7 @@
 #include "barc/pid.hpp"
 #include "barc/trackingWheel.hpp"
 #include "main.h"
+#include "pros/distance.hpp"
 #include "pros/optical.hpp"
 #include <cmath>
 
@@ -14,7 +15,7 @@ AllianceColor color = barc::RED;
 AutonSide side = barc::LEFT;
 
 // auton program to run by default (can be changed on brain)
-AutonType autonType = barc::SEVEN_WING;
+AutonType autonType = barc::SIX_THREE;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
@@ -129,7 +130,7 @@ Chassis chassis{leftMotors,
                 trackWidth,
                 wheelDiameter,
                 rpm,
-                drivetrainOdometry,
+                twoWheelOdometry,
                 {lateralPID},
                 {angularPID_15, angularPID_30, angularPID_45, angularPID_60, angularPID_90, angularPID_120},
                 curvePID,
@@ -225,3 +226,5 @@ void toggle_park_piston(bool enabled) {
   parkPiston.set_value(enabled);
   logMessage(barc::DEBUG, "Park piston set to %d.\n", enabled);
 }
+
+pros::Distance frontDistance{17};

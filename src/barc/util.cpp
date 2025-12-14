@@ -1,6 +1,7 @@
 #include "barc/util.hpp"
 
 float barc::sanitizeAngle(float angle, bool radians) {
+  // bound angles from 0 to 2pi or 0 to 360
   if (radians)
     return std::fmod(std::fmod(angle, 2 * M_PI) + 2 * M_PI, 2 * M_PI);
   else

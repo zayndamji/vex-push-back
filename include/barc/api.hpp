@@ -2,7 +2,8 @@
 
 #include "allianceColor.hpp"
 #include "chassis.hpp"
-#include "distance.hpp"
+#include "distanceOdometry.hpp"
+#include "distanceReset.hpp"
 #include "exitCondition.hpp"
 #include "imu.hpp"
 #include "intake.hpp"

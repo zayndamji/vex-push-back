@@ -1,6 +1,6 @@
 #pragma once
 
-#include "barc/distance.hpp"
+#include "barc/distanceOdometry.hpp"
 #include "barc/imu.hpp"
 #include "barc/pose.hpp"
 #include "barc/trackingWheel.hpp"

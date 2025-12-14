@@ -1,5 +1,5 @@
 #include "barc/odom.hpp"
-#include "barc/distance.hpp"
+#include "barc/distanceOdometry.hpp"
 #include "barc/imu.hpp"
 #include "barc/util.hpp"
 #include "log.hpp"

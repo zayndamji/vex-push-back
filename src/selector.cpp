@@ -1,4 +1,6 @@
+#include "barc/distanceReset.hpp"
 #include "barc/log.hpp"
+#include "config.hpp"
 #include "main.h"
 
 std::vector<lvgl_button> button_map;
@@ -100,6 +102,9 @@ static void event_handler(lv_event_t *e) {
     case 10:
       autonType = FOUR_WING;
       break;
+    case 11:
+      distanceResetFront(chassis.getOdometry(), frontDistance);
+      break;
     }
 
     refresh_all_buttons();
@@ -165,6 +170,8 @@ void lvgl_screen_init() {
   create_button("Skills", 57, 40, 5, 140);
   create_button("4+5", 57, 40, 67, 140);
   create_button("4W", 57, 40, 129, 140);
+
+  create_button("Front", 57, 40, 300, 140);
 
   stats_label = lv_label_create(lv_scr_act());
   lv_label_set_text(stats_label, "Position is loading...");

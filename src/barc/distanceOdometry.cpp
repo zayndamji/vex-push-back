@@ -1,4 +1,4 @@
-#include "barc/distance.hpp"
+#include "barc/distanceOdometry.hpp"
 #include "barc/log.hpp"
 #include "barc/pose.hpp"
 #include "barc/util.hpp"

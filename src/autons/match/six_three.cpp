@@ -1,4 +1,5 @@
 #include "autons.h"
+#include "barc/distanceReset.hpp"
 #include "config.hpp"
 #include "pros/motors.h"
 #include "pros/rtos.hpp"
