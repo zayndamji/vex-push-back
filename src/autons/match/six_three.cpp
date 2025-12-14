@@ -51,10 +51,11 @@ void auton::six_three() {
   chassis.move(-25);
   intake.setDirection(SCORE);
   pros::delay(1900);
+  distanceResetRight(chassis.getOdometry(), rightFrontDistance);
 
   // drive to loader
   if (side == LEFT) {
-    chassis.moveToPoint(-46, 46, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-46, 47.25, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
     chassis.moveToPoint(-46, 47.25, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }

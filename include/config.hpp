@@ -61,3 +61,5 @@ void toggle_park_piston(bool enabled);
 extern bool park_piston_enabled;
 
 extern pros::Distance frontDistance;
+extern pros::Distance rightFrontDistance;
+extern pros::Distance rightBackDistance;

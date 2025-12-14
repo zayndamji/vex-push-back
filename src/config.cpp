@@ -228,3 +228,5 @@ void toggle_park_piston(bool enabled) {
 }
 
 pros::Distance frontDistance{17};
+pros::Distance rightFrontDistance{15};
+pros::Distance rightBackDistance{16};
