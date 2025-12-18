@@ -111,10 +111,32 @@ bool barc::angleResetRight(Odometry &odom, pros::Distance &distanceFront, pros::
   float distanceBackValue = distanceBack.get() / MM_TO_INCH;
   distanceBackValue += buildError;
 
-  float opposite = distanceFrontValue - distanceBackValue;
-  const float adjacent = 10.5;
+  float opposite = distanceFrontValue - distanceBackValue; // distance between readings
+  const float adjacent = 10.5;                             // distance between distance sensors
   float angleRad = atan(opposite / adjacent);
-  float angle = angleRad * 180 / M_PI;
+  float angleDeg = angleRad * 180 / M_PI;
+
+  if (theta < 10 || theta > 350) {
+    float newTheta = sanitizeAngle(0 + angleDeg, false);
+    odom.setPose(Pose(x, y, newTheta), false);
+    logMessage(DEBUG, "new theta reset: %.2f (old was %.2f)\n", newTheta, theta);
+    return true;
+  } else if (theta > 80 && theta < 100) {
+    float newTheta = sanitizeAngle(90 + angleDeg, false);
+    odom.setPose(Pose(x, y, newTheta), false);
+    logMessage(DEBUG, "new theta reset: %.2f (old was %.2f)\n", newTheta, theta);
+    return true;
+  } else if (theta > 170 && theta < 190) {
+    float newTheta = sanitizeAngle(180 + angleDeg, false);
+    odom.setPose(Pose(x, y, newTheta), false);
+    logMessage(DEBUG, "new theta reset: %.2f (old was %.2f)\n", newTheta, theta);
+    return true;
+  } else if (theta > 260 && theta < 280) {
+    float newTheta = sanitizeAngle(270 + angleDeg, false);
+    odom.setPose(Pose(x, y, newTheta), false);
+    logMessage(DEBUG, "new theta reset: %.2f (old was %.2f)\n", newTheta, theta);
+    return true;
+  }
 
   return false;
 }
