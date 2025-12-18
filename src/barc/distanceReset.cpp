@@ -140,3 +140,10 @@ bool barc::angleResetRight(Odometry &odom, pros::Distance &distanceFront, pros::
 
   return false;
 }
+
+bool barc::resetRight(Odometry &odom, pros::Distance &distanceFront, pros::Distance &distanceBack) {
+  bool angleReset = angleResetRight(odom, distanceFront, distanceBack);
+  bool distanceReset = distanceResetRight(odom, distanceFront);
+
+  return angleReset && distanceReset;
+}
