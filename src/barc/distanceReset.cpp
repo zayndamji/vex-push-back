@@ -86,7 +86,7 @@ bool barc::distanceResetRight(Odometry &odom, pros::Distance &distance) {
       newOdomPos = wallDistanceFromCenter - distanceToWall;
 
       odom.setPose(Pose(x, newOdomPos, theta), false);
-      logMessage(DEBUG, "\n{%.1f, %.1f, %.1f}, new y pos reset: %.2f, {%.1f, %.1f, %.1f}\n", x, y, theta, newOdomPos, x,
+      logMessage(DEBUG, "{%.1f, %.1f, %.1f}, new y pos reset: %.2f, {%.1f, %.1f, %.1f}\n", x, y, theta, newOdomPos, x,
                  newOdomPos, theta);
     }
 
