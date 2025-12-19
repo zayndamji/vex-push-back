@@ -108,6 +108,9 @@ static void event_handler(lv_event_t *e) {
     case 12:
       distanceResetRight(chassis.getOdometry(), rightFrontDistance);
       break;
+    case 13:
+      angleResetRight(chassis.getOdometry(), rightFrontDistance, rightBackDistance);
+      break;
     }
 
     refresh_all_buttons();
@@ -174,8 +177,9 @@ void lvgl_screen_init() {
   create_button("4+5", 57, 40, 67, 140);
   create_button("4W", 57, 40, 129, 140);
 
-  create_button("Front", 57, 40, 300, 95);
-  create_button("Right", 57, 40, 300, 140);
+  create_button("Front", 57, 40, 300, 60);
+  create_button("RightD", 57, 40, 300, 105);
+  create_button("RightA", 57, 40, 300, 150);
 
   stats_label = lv_label_create(lv_scr_act());
   lv_label_set_text(stats_label, "Position is loading...");
