@@ -34,8 +34,7 @@ void auton::four_five() {
     pros::delay(1400);
 
     // intake 2 middle blocks
-    toggle_wing_piston1();
-    toggle_wing_piston2();
+    toggle_wing_piston();
     chassis.moveToPoint(-11, 42, {.voltMax = 80, .voltMin = 40, .exitRange = 16}).waitUntilDone();
     toggle_scoring_piston();
     chassis.moveToPoint(-7.5, 42, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -59,8 +58,7 @@ void auton::four_five() {
 
     // intake 2 middle blocks
     chassis.moveDistance(-4, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-    toggle_wing_piston1();
-    toggle_wing_piston2();
+    toggle_wing_piston();
     chassis.turnToPoint(-10, 42, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
     // intake.setFrontVoltage(127);
     intake.setDirection(INTAKE);

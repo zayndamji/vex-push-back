@@ -229,14 +229,8 @@ void opcontrol() {
   while (true) {
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
       intake.setDirection(INTAKE);
-      if (scoring_piston_enabled) {
-        toggle_scoring_piston();
-      }
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
       intake.setDirection(OUTTAKE);
-      if (scoring_piston_enabled) {
-        toggle_scoring_piston();
-      }
     } else {
       intake.setDirection(OFF);
     }
@@ -247,19 +241,6 @@ void opcontrol() {
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
       toggle_loader_piston();
-    }
-
-    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
-      toggle_wing_piston1();
-      toggle_wing_piston2();
-    }
-
-    // if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
-    //   toggle_wing_piston2();
-    // }
-
-    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
-      toggle_park_piston();
     }
 
     int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);

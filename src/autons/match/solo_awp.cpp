@@ -13,8 +13,7 @@ void auton::solo_awp() {
                                 false);
 
   // wing up
-  toggle_wing_piston1();
-  toggle_wing_piston2();
+  toggle_wing_piston();
 
   // move to loader
   chassis.moveToPoint(chassis.getOdometry().getPose().x, -43.5, {.voltMax = 70, .voltMin = 10, .exitRange = 1})

@@ -35,7 +35,8 @@ extern barc::TrackingWheel verticalWheel;
 
 extern barc::Intake intake;
 
-extern pros::adi::Pneumatics scoringPiston;
+extern pros::adi::Pneumatics scoringPiston1;
+extern pros::adi::Pneumatics scoringPiston2;
 void toggle_scoring_piston();
 void toggle_scoring_piston(bool enabled);
 extern bool scoring_piston_enabled;
@@ -45,20 +46,10 @@ void toggle_loader_piston();
 void toggle_loader_piston(bool enabled);
 extern bool loader_piston_enabled;
 
-extern pros::adi::Pneumatics wingPiston1;
-void toggle_wing_piston1();
-void toggle_wing_piston1(bool enabled);
-extern bool wing_piston1_enabled;
-
-extern pros::adi::Pneumatics wingPiston2;
-void toggle_wing_piston2();
-void toggle_wing_piston2(bool enabled);
-extern bool wing_piston2_enabled;
-
-extern pros::adi::Pneumatics parkPiston;
-void toggle_park_piston();
-void toggle_park_piston(bool enabled);
-extern bool park_piston_enabled;
+extern pros::adi::Pneumatics wingPiston;
+void toggle_wing_piston();
+void toggle_wing_piston(bool enabled);
+extern bool wing_piston_enabled;
 
 extern pros::Distance frontDistance;
 extern pros::Distance rightFrontDistance;

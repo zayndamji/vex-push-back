@@ -151,9 +151,11 @@ pros::Motor intakeMotorRight{INTAKE_MOTOR_RIGHT, pros::MotorGears::green, pros::
 
 Intake intake{intakeMotorLeft, intakeMotorRight};
 
-#define SCORING_PISTON_PORT 'A'
+#define SCORING_PISTON_PORT_1 'A'
+#define SCORING_PISTON_PORT_2 'D'
 
-pros::adi::Pneumatics scoringPiston{SCORING_PISTON_PORT, false};
+pros::adi::Pneumatics scoringPiston1{SCORING_PISTON_PORT_1, false};
+pros::adi::Pneumatics scoringPiston2{SCORING_PISTON_PORT_2, false};
 
 bool scoring_piston_enabled = false;
 
@@ -161,7 +163,8 @@ void toggle_scoring_piston() { toggle_scoring_piston(!scoring_piston_enabled); }
 
 void toggle_scoring_piston(bool enabled) {
   scoring_piston_enabled = enabled;
-  scoringPiston.set_value(enabled);
+  scoringPiston1.set_value(enabled);
+  scoringPiston2.set_value(enabled);
   logMessage(barc::DEBUG, "Scoring piston set to %d.\n", enabled);
 }
 
@@ -179,46 +182,17 @@ void toggle_loader_piston(bool enabled) {
   logMessage(barc::DEBUG, "Loader piston set to %d.\n", enabled);
 }
 
-#define WING_PISTON_PORT_1 'C'
+#define WING_PISTON_PORT 'C'
 
-pros::adi::Pneumatics wingPiston1{WING_PISTON_PORT_1, false};
+pros::adi::Pneumatics wingPiston{WING_PISTON_PORT, false};
 
-bool wing_piston1_enabled = false;
+bool wing_piston_enabled = false;
+void toggle_wing_piston() { toggle_wing_piston(!wing_piston_enabled); }
 
-void toggle_wing_piston1() { toggle_wing_piston1(!wing_piston1_enabled); }
-
-void toggle_wing_piston1(bool enabled) {
-  wing_piston1_enabled = enabled;
-  wingPiston1.set_value(enabled);
-  logMessage(barc::DEBUG, "Wing piston 1 set to %d.\n", enabled);
-}
-
-#define WING_PISTON_PORT_2 'E'
-
-pros::adi::Pneumatics wingPiston2{WING_PISTON_PORT_2, false};
-
-bool wing_piston2_enabled = false;
-
-void toggle_wing_piston2() { toggle_wing_piston2(!wing_piston2_enabled); }
-
-void toggle_wing_piston2(bool enabled) {
-  wing_piston2_enabled = enabled;
-  wingPiston2.set_value(enabled);
-  logMessage(barc::DEBUG, "Wing piston 2 set to %d.\n", enabled);
-}
-
-#define PARK_PISTON_PORT 'D'
-
-pros::adi::Pneumatics parkPiston{PARK_PISTON_PORT, false};
-
-bool park_piston_enabled = false;
-
-void toggle_park_piston() { toggle_park_piston(!park_piston_enabled); }
-
-void toggle_park_piston(bool enabled) {
-  park_piston_enabled = enabled;
-  parkPiston.set_value(enabled);
-  logMessage(barc::DEBUG, "Park piston set to %d.\n", enabled);
+void toggle_wing_piston(bool enabled) {
+  wing_piston_enabled = enabled;
+  wingPiston.set_value(enabled);
+  logMessage(barc::DEBUG, "Wing piston set to %d.\n", enabled);
 }
 
 pros::Distance frontDistance{17};

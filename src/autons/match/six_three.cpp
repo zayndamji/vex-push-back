@@ -18,8 +18,7 @@ void auton::six_three() {
                                   false);
   }
 
-  toggle_wing_piston1();
-  toggle_wing_piston2();
+  toggle_wing_piston();
 
   // intake 3-block cluster
   intake.setDirection(INTAKE);
