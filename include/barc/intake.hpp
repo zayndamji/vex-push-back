@@ -7,21 +7,15 @@
 
 namespace barc {
 
-enum IntakeDirection { INTAKE = 0, SCORE, SCORE_MIDDLE, OUTTAKE, OFF };
+enum IntakeDirection { INTAKE = 0, OUTTAKE, OFF };
 
 class Intake {
 public:
-  Intake(pros::Motor &front, pros::Motor &top, pros::Optical &optical);
+  Intake(pros::Motor &left, pros::Motor &right);
 
-  void setFrontVoltage(int voltage);
-  void setTopVoltage(int voltage);
+  void setVoltage(int voltage);
 
   void setDirection(IntakeDirection direction);
-
-  bool getColorSortEnabled();
-  void setColorSortEnabled(bool colorSortEnabled);
-  void colorSort();
-  AllianceColor get_current_color();
 
   void move();
   void move(IntakeDirection direction);
@@ -30,17 +24,11 @@ public:
   bool getTaskEnabled();
   void run();
 
-  AllianceColor last_detected_color = NONE;
-
 private:
-  pros::Motor &front;
-  pros::Motor &top;
+  pros::Motor &left;
+  pros::Motor &right;
 
-  int frontVoltage = 127;
-  int topVoltage = 127;
-
-  pros::Optical &optical;
-  volatile bool colorSortEnabled = false;
+  int voltage = 127;
 
   IntakeDirection direction = OFF;
 

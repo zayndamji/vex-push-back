@@ -43,7 +43,7 @@ void auton::nine_long() {
   chassis.move(-40);
   pros::delay(200);
   chassis.move(-25);
-  intake.setDirection(SCORE);
+  // intake.setDirection(SCORE);
   pros::delay(1900);
 
   // drive to loader
@@ -82,7 +82,7 @@ void auton::nine_long() {
   // score 3 blocks in the goal
   toggle_loader_piston();
   chassis.move(-20);
-  intake.setDirection(SCORE);
+  // intake.setDirection(SCORE);
   pros::delay(1500);
 
   // hit blocks into goal

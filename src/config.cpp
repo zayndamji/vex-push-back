@@ -143,19 +143,13 @@ Chassis chassis{leftMotors,
                 swingSmallExit,
                 slew};
 
-// three motor intake
+#define INTAKE_MOTOR_LEFT 12
+#define INTAKE_MOTOR_RIGHT 11
 
-#define INTAKE_MOTOR_FRONT 12
-#define INTAKE_MOTOR_TOP 11
+pros::Motor intakeMotorLeft{INTAKE_MOTOR_LEFT, pros::MotorGears::green, pros::MotorUnits::degrees};
+pros::Motor intakeMotorRight{INTAKE_MOTOR_RIGHT, pros::MotorGears::green, pros::MotorUnits::degrees};
 
-pros::Motor intakeMotorFront{INTAKE_MOTOR_FRONT, pros::MotorGears::blue, pros::MotorUnits::degrees};
-pros::Motor intakeMotorTop{INTAKE_MOTOR_TOP, pros::MotorGears::green, pros::MotorUnits::degrees};
-
-#define INTAKE_OPTICAL 7
-
-pros::Optical intakeOptical{INTAKE_OPTICAL};
-
-Intake intake{intakeMotorFront, intakeMotorTop, intakeOptical};
+Intake intake{intakeMotorLeft, intakeMotorRight};
 
 #define SCORING_PISTON_PORT 'A'
 

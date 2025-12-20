@@ -34,7 +34,7 @@ void auton::four_wing() {
 
   // score blocks in the goal
   chassis.move(-20);
-  intake.setDirection(SCORE);
+  // intake.setDirection(SCORE);
   pros::delay(1300);
 
   // get ready to wing

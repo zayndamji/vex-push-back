@@ -101,10 +101,7 @@ void autonomous() {
   chassis.setMovementsEnabled(true);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
-  intake.setFrontVoltage(127);
-  intake.setTopVoltage(127);
-
-  intake.setColorSortEnabled(false);
+  intake.setVoltage(127);
   intake.setTaskEnabled(true);
 
   // testing functions (un-comment functions to test various autonomous functions)
@@ -219,10 +216,8 @@ void opcontrol() {
   chassis.setMovementsEnabled(false);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
-  intake.setFrontVoltage(127);
-  intake.setTopVoltage(127);
-  intake.setColorSortEnabled(false);
-  intake.setTaskEnabled(true);
+  intake.setVoltage(127);
+  intake.setTaskEnabled(false);
 
   // leftDistanceOdometry.setEnabled(true);
   // rightDistanceOdometry.setEnabled(true);
@@ -232,13 +227,6 @@ void opcontrol() {
 
   uint32_t last = pros::c::millis();
   while (true) {
-    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
-      bool newState = !intake.getColorSortEnabled();
-      intake.setTaskEnabled(newState);
-      intake.setColorSortEnabled(newState);
-      controller.rumble(".");
-    }
-
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
       intake.setDirection(INTAKE);
       if (scoring_piston_enabled) {
@@ -247,16 +235,6 @@ void opcontrol() {
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
       intake.setDirection(OUTTAKE);
       if (scoring_piston_enabled) {
-        toggle_scoring_piston();
-      }
-    } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-      intake.setDirection(SCORE);
-      if (scoring_piston_enabled) {
-        toggle_scoring_piston();
-      }
-    } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
-      intake.setDirection(SCORE_MIDDLE);
-      if (!scoring_piston_enabled) {
         toggle_scoring_piston();
       }
     } else {

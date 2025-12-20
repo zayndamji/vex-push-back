@@ -36,7 +36,7 @@ void auton::old_solo_awp() {
   chassis.moveToPoint(-36, 47, {.forwards = false, .voltMax = 80, .voltMin = 60, .exitRange = 1}).waitUntilDone();
   chassis.move(-60);
   pros::delay(200);
-  intake.setDirection(SCORE);
+  // intake.setDirection(SCORE);
   pros::delay(100);
 
   // score 4 blocks in the goal
@@ -56,7 +56,7 @@ void auton::old_solo_awp() {
   // turn and move to goal
   chassis.turnToPoint(-14, 13, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-14, 13, {.forwards = false, .voltMin = 60, .exitRange = 1}).waitUntilDone();
-  intake.setDirection(SCORE_MIDDLE);
+  // intake.setDirection(SCORE_MIDDLE);
   toggle_scoring_piston();
   chassis.move(-10);
   pros::delay(300);
@@ -97,7 +97,7 @@ void auton::old_solo_awp() {
   // score blocks in the goal
   toggle_loader_piston();
   chassis.move(-20);
-  intake.setDirection(SCORE);
+  // intake.setDirection(SCORE);
   pros::delay(1600);
 
   // turn off robot at auton end

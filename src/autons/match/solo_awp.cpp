@@ -34,7 +34,7 @@ void auton::solo_awp() {
       .waitUntilDone();
   chassis.move(-60);
   pros::delay(200);
-  intake.setDirection(SCORE);
+  // intake.setDirection(SCORE);
   pros::delay(100);
 
   // score blocks in the goal
@@ -61,7 +61,7 @@ void auton::solo_awp() {
   chassis.turnToPoint(-12, 9.5, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-12, 11, {.forwards = false, .voltMin = 60, .exitRange = 1});
   pros::delay(400);
-  intake.setDirection(SCORE_MIDDLE);
+  // intake.setDirection(SCORE_MIDDLE);
   chassis.waitUntilDone();
   toggle_scoring_piston();
   chassis.move(-20);
@@ -95,7 +95,7 @@ void auton::solo_awp() {
       .waitUntilDone();
   chassis.move(-60);
   pros::delay(300);
-  intake.setDirection(SCORE);
+  // intake.setDirection(SCORE);
   chassis.move(-40);
   pros::delay(300);
   chassis.move(-20);

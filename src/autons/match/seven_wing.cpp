@@ -50,7 +50,7 @@ void auton::seven_wing() {
   // score 7 blocks in the goal
   toggle_loader_piston();
   chassis.move(-20);
-  intake.setDirection(SCORE);
+  // intake.setDirection(SCORE);
   pros::delay(2000);
 
   // get ready to wing
