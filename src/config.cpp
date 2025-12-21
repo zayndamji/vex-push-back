@@ -21,9 +21,9 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
 // left side of drivetrain motors (negative means reversed)
 
-#define LEFT_MOTOR_PORT_F -10
+#define LEFT_MOTOR_PORT_F -8
 #define LEFT_MOTOR_PORT_M -9
-#define LEFT_MOTOR_PORT_B -8
+#define LEFT_MOTOR_PORT_B -10
 
 pros::MotorGroup leftMotors{
     {LEFT_MOTOR_PORT_F, LEFT_MOTOR_PORT_M, LEFT_MOTOR_PORT_B}, pros::MotorGears::blue, pros::MotorUnits::degrees};
@@ -48,7 +48,7 @@ TrackingWheel verticalWheel{&vertical, VERTICAL_WHEEL_DIAMETER, VERTICAL_DISTANC
 
 // horizontal odometry wheel port, diameter, and distance
 
-#define HORIZONTAL_PORT 20
+#define HORIZONTAL_PORT 21
 #define HORIZONTAL_WHEEL_DIAMETER 2
 #define HORIZONTAL_DISTANCE -2.5
 
@@ -143,28 +143,37 @@ Chassis chassis{leftMotors,
                 swingSmallExit,
                 slew};
 
-#define INTAKE_MOTOR_LEFT 12
-#define INTAKE_MOTOR_RIGHT 11
+#define INTAKE_MOTOR_LEFT -11
+#define INTAKE_MOTOR_RIGHT 12
 
 pros::Motor intakeMotorLeft{INTAKE_MOTOR_LEFT, pros::MotorGears::green, pros::MotorUnits::degrees};
 pros::Motor intakeMotorRight{INTAKE_MOTOR_RIGHT, pros::MotorGears::green, pros::MotorUnits::degrees};
 
 Intake intake{intakeMotorLeft, intakeMotorRight};
 
-#define SCORING_PISTON_PORT_1 'A'
-#define SCORING_PISTON_PORT_2 'D'
+#define ARM_MOTOR 20
+#define ARM_ROTATION -19
 
-pros::adi::Pneumatics scoringPiston1{SCORING_PISTON_PORT_1, false};
-pros::adi::Pneumatics scoringPiston2{SCORING_PISTON_PORT_2, false};
+pros::Motor armMotor{ARM_MOTOR, pros::MotorGears::red, pros::MotorUnits::degrees};
+pros::Rotation armRotation{ARM_ROTATION};
+
+Arm arm{armMotor, armRotation};
+
+#define SCORING_PISTON_PORT 'A'
+
+pros::adi::Pneumatics scoringPiston{SCORING_PISTON_PORT, false};
 
 bool scoring_piston_enabled = false;
 
 void toggle_scoring_piston() { toggle_scoring_piston(!scoring_piston_enabled); }
 
 void toggle_scoring_piston(bool enabled) {
+  if (scoring_piston_enabled == enabled) {
+    return;
+  }
+
   scoring_piston_enabled = enabled;
-  scoringPiston1.set_value(enabled);
-  scoringPiston2.set_value(enabled);
+  scoringPiston.set_value(enabled);
   logMessage(barc::DEBUG, "Scoring piston set to %d.\n", enabled);
 }
 
@@ -187,6 +196,7 @@ void toggle_loader_piston(bool enabled) {
 pros::adi::Pneumatics wingPiston{WING_PISTON_PORT, false};
 
 bool wing_piston_enabled = false;
+
 void toggle_wing_piston() { toggle_wing_piston(!wing_piston_enabled); }
 
 void toggle_wing_piston(bool enabled) {

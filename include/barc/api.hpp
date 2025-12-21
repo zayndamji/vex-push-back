@@ -1,6 +1,7 @@
 #pragma once
 
 #include "allianceColor.hpp"
+#include "arm.hpp"
 #include "chassis.hpp"
 #include "distanceOdometry.hpp"
 #include "distanceReset.hpp"

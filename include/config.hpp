@@ -34,9 +34,9 @@ extern barc::TrackingWheel horizontalWheel;
 extern barc::TrackingWheel verticalWheel;
 
 extern barc::Intake intake;
+extern barc::Arm arm;
 
-extern pros::adi::Pneumatics scoringPiston1;
-extern pros::adi::Pneumatics scoringPiston2;
+extern pros::adi::Pneumatics scoringPiston;
 void toggle_scoring_piston();
 void toggle_scoring_piston(bool enabled);
 extern bool scoring_piston_enabled;
