@@ -24,7 +24,7 @@ void auton::four_five() {
     // score 4 blocks in middle goal
     chassis.turnToPoint(-14, 13, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.moveToPoint(-14, 13, {.forwards = false, .voltMin = 60, .exitRange = 1}).waitUntilDone();
-    intake.setDirection(SCORE_MIDDLE);
+    // intake.setDirection(SCORE_MIDDLE);
     toggle_scoring_piston();
     chassis.move(-10);
     pros::delay(300);
@@ -34,8 +34,7 @@ void auton::four_five() {
     pros::delay(1400);
 
     // intake 2 middle blocks
-    toggle_wing_piston1();
-    toggle_wing_piston2();
+    toggle_wing_piston();
     chassis.moveToPoint(-11, 42, {.voltMax = 80, .voltMin = 40, .exitRange = 16}).waitUntilDone();
     toggle_scoring_piston();
     chassis.moveToPoint(-7.5, 42, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -44,13 +43,13 @@ void auton::four_five() {
     // score 4 blocks in middle goal
     chassis.turnToPoint(-14.5, 14.5, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.moveToPoint(-14.5, 14.5, {.voltMin = 60, .exitRange = 1});
-    intake.move(SCORE);
+    // intake.move(SCORE);
     pros::delay(100);
     intake.move(INTAKE);
     chassis.waitUntilDone();
 
     // score into goal
-    intake.setFrontVoltage(90);
+    // intake.setFrontVoltage(90);
     intake.setDirection(OUTTAKE);
     chassis.move(10);
     pros::delay(300);
@@ -59,10 +58,9 @@ void auton::four_five() {
 
     // intake 2 middle blocks
     chassis.moveDistance(-4, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-    toggle_wing_piston1();
-    toggle_wing_piston2();
+    toggle_wing_piston();
     chassis.turnToPoint(-10, 42, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    intake.setFrontVoltage(127);
+    // intake.setFrontVoltage(127);
     intake.setDirection(INTAKE);
     chassis.moveToPoint(-10, 42, {.voltMax = 80, .voltMin = 40, .exitRange = 16}).waitUntilDone();
     chassis.moveToPoint(-8, 42, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -99,7 +97,7 @@ void auton::four_five() {
   // score 7 blocks in the goal
   toggle_loader_piston();
   chassis.move(-20);
-  intake.setDirection(SCORE);
+  // intake.setDirection(SCORE);
   pros::delay(1600);
 
   // hit blocks into goal

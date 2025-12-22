@@ -1,4 +1,5 @@
 #include "main.h"
+#include "barc/arm.hpp"
 #include "barc/chassis.hpp"
 #include "barc/intake.hpp"
 #include "barc/log.hpp"
@@ -33,6 +34,7 @@ void initialize() {
   chassis.getOdometry().run();
   chassis.run();
   intake.run();
+  arm.run();
 
   lvgl_screen_init();
 
@@ -101,11 +103,11 @@ void autonomous() {
   chassis.setMovementsEnabled(true);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
-  intake.setFrontVoltage(127);
-  intake.setTopVoltage(127);
-
-  intake.setColorSortEnabled(false);
+  intake.setVoltage(127);
   intake.setTaskEnabled(true);
+
+  arm.setEnabled(true);
+  arm.setTaskEnabled(true);
 
   // testing functions (un-comment functions to test various autonomous functions)
   // test::driveSquare(chassis, chassis.getOdometry(), 96);
@@ -219,10 +221,11 @@ void opcontrol() {
   chassis.setMovementsEnabled(false);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
-  intake.setFrontVoltage(127);
-  intake.setTopVoltage(127);
-  intake.setColorSortEnabled(false);
-  intake.setTaskEnabled(true);
+  intake.setVoltage(127);
+  intake.setTaskEnabled(false);
+
+  arm.setEnabled(true);
+  arm.setTaskEnabled(false);
 
   // leftDistanceOdometry.setEnabled(true);
   // rightDistanceOdometry.setEnabled(true);
@@ -232,33 +235,10 @@ void opcontrol() {
 
   uint32_t last = pros::c::millis();
   while (true) {
-    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
-      bool newState = !intake.getColorSortEnabled();
-      intake.setTaskEnabled(newState);
-      intake.setColorSortEnabled(newState);
-      controller.rumble(".");
-    }
-
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
       intake.setDirection(INTAKE);
-      if (scoring_piston_enabled) {
-        toggle_scoring_piston();
-      }
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
       intake.setDirection(OUTTAKE);
-      if (scoring_piston_enabled) {
-        toggle_scoring_piston();
-      }
-    } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-      intake.setDirection(SCORE);
-      if (scoring_piston_enabled) {
-        toggle_scoring_piston();
-      }
-    } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
-      intake.setDirection(SCORE_MIDDLE);
-      if (!scoring_piston_enabled) {
-        toggle_scoring_piston();
-      }
     } else {
       intake.setDirection(OFF);
     }
@@ -267,21 +247,51 @@ void opcontrol() {
       intake.move();
     }
 
-    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
-      toggle_loader_piston();
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
+      GoalScorePosition goalScorePosition = arm.getGoalScorePosition();
+
+      // return to full score positions
+      if (goalScorePosition == HALF_LONG_GOAL)
+        arm.setGoalScorePosition(LONG_GOAL);
+      else if (goalScorePosition == HALF_MIDDLE_GOAL)
+        arm.setGoalScorePosition(MIDDLE_GOAL);
+
+      arm.score();
     }
 
-    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
-      toggle_wing_piston1();
-      toggle_wing_piston2();
-    }
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
+      GoalScorePosition goalScorePosition = arm.getGoalScorePosition();
 
-    // if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
-    //   toggle_wing_piston2();
-    // }
+      // return to half score positions
+      if (goalScorePosition == LONG_GOAL)
+        arm.setGoalScorePosition(HALF_LONG_GOAL);
+      else if (goalScorePosition == MIDDLE_GOAL)
+        arm.setGoalScorePosition(HALF_MIDDLE_GOAL);
+
+      arm.score();
+    }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
-      toggle_park_piston();
+      GoalScorePosition goalScorePosition = arm.getGoalScorePosition();
+      ArmPosition targetPosition = arm.getTargetPosition();
+
+      if (goalScorePosition == LONG_GOAL) {
+        arm.setGoalScorePosition(MIDDLE_GOAL);
+      } else if (goalScorePosition == MIDDLE_GOAL) {
+        arm.setGoalScorePosition(LONG_GOAL);
+      } else if (goalScorePosition == HALF_LONG_GOAL) {
+        arm.setGoalScorePosition(HALF_MIDDLE_GOAL);
+      } else if (goalScorePosition == HALF_MIDDLE_GOAL) {
+        arm.setGoalScorePosition(HALF_LONG_GOAL);
+      }
+    }
+
+    if (!arm.getTaskEnabled()) {
+      arm.moveArmToPosition();
+    }
+
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
+      toggle_loader_piston();
     }
 
     int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);

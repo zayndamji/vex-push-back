@@ -13,8 +13,7 @@ void auton::solo_awp() {
                                 false);
 
   // wing up
-  toggle_wing_piston1();
-  toggle_wing_piston2();
+  toggle_wing_piston();
 
   // move to loader
   chassis.moveToPoint(chassis.getOdometry().getPose().x, -43.5, {.voltMax = 70, .voltMin = 10, .exitRange = 1})
@@ -34,7 +33,7 @@ void auton::solo_awp() {
       .waitUntilDone();
   chassis.move(-60);
   pros::delay(200);
-  intake.setDirection(SCORE);
+  // intake.setDirection(SCORE);
   pros::delay(100);
 
   // score blocks in the goal
@@ -61,7 +60,7 @@ void auton::solo_awp() {
   chassis.turnToPoint(-12, 9.5, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-12, 11, {.forwards = false, .voltMin = 60, .exitRange = 1});
   pros::delay(400);
-  intake.setDirection(SCORE_MIDDLE);
+  // intake.setDirection(SCORE_MIDDLE);
   chassis.waitUntilDone();
   toggle_scoring_piston();
   chassis.move(-20);
@@ -95,7 +94,7 @@ void auton::solo_awp() {
       .waitUntilDone();
   chassis.move(-60);
   pros::delay(300);
-  intake.setDirection(SCORE);
+  // intake.setDirection(SCORE);
   chassis.move(-40);
   pros::delay(300);
   chassis.move(-20);

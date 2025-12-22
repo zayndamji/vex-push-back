@@ -54,7 +54,7 @@ void auton::skills() {
   chassis.turnToHeading(90, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.move(-50);
   pros::delay(700);
-  intake.setDirection(SCORE);
+  //   intake.setDirection(SCORE);
   chassis.move(-20);
   pros::delay(2000);
 
@@ -98,7 +98,7 @@ void auton::skills() {
   chassis.turnToHeading(90, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.move(-50);
   pros::delay(700);
-  intake.setDirection(SCORE);
+  //   intake.setDirection(SCORE);
   chassis.move(-20);
   pros::delay(2000);
 
@@ -161,7 +161,7 @@ void auton::skills() {
   chassis.turnToHeading(270, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.move(-50);
   pros::delay(700);
-  intake.setDirection(SCORE);
+  //   intake.setDirection(SCORE);
   chassis.move(-15);
   pros::delay(2000);
 
@@ -205,7 +205,7 @@ void auton::skills() {
   chassis.turnToHeading(270, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.move(-50);
   pros::delay(700);
-  intake.setDirection(SCORE);
+  //   intake.setDirection(SCORE);
   chassis.move(-25);
   pros::delay(2200);
 
@@ -250,7 +250,7 @@ void auton::skills() {
   chassis.turnToHeading(315, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.move(-20);
   toggle_scoring_piston();
-  intake.setDirection(barc::SCORE_MIDDLE);
+  //   intake.setDirection(barc::SCORE_MIDDLE);
   pros::delay(4000);
 
   //

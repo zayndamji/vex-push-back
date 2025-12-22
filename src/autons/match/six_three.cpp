@@ -18,8 +18,7 @@ void auton::six_three() {
                                   false);
   }
 
-  toggle_wing_piston1();
-  toggle_wing_piston2();
+  toggle_wing_piston();
 
   // intake 3-block cluster
   intake.setDirection(INTAKE);
@@ -49,7 +48,7 @@ void auton::six_three() {
   chassis.move(-40);
   pros::delay(200);
   chassis.move(-25);
-  intake.setDirection(SCORE);
+  // intake.setDirection(SCORE);
   pros::delay(1900);
   distanceResetRight(chassis.getOdometry(), rightFrontDistance);
 
@@ -84,14 +83,14 @@ void auton::six_three() {
     // score 4 blocks in middle goal
     chassis.turnToPoint(-13.5, 16.5, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.moveToPoint(-13.5, 16.5, {.voltMin = 60, .exitRange = 1});
-    intake.move(SCORE);
+    // intake.move(SCORE);
     pros::delay(150);
     intake.move(INTAKE);
     chassis.waitUntilDone();
 
     // score into goal
     chassis.turnToHeading(135, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    intake.setFrontVoltage(90);
+    // intake.setFrontVoltage(90);
     intake.setDirection(OUTTAKE);
 
     // drive forward at auton end
@@ -119,7 +118,7 @@ void auton::six_three() {
     // move to and score middle
     chassis.turnToHeading(315, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     toggle_scoring_piston();
-    intake.setDirection(SCORE_MIDDLE);
+    // intake.setDirection(SCORE_MIDDLE);
     chassis.move(-40);
     pros::delay(300);
     chassis.move(-10);

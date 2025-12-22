@@ -21,9 +21,9 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
 // left side of drivetrain motors (negative means reversed)
 
-#define LEFT_MOTOR_PORT_F -10
+#define LEFT_MOTOR_PORT_F -8
 #define LEFT_MOTOR_PORT_M -9
-#define LEFT_MOTOR_PORT_B -8
+#define LEFT_MOTOR_PORT_B -10
 
 pros::MotorGroup leftMotors{
     {LEFT_MOTOR_PORT_F, LEFT_MOTOR_PORT_M, LEFT_MOTOR_PORT_B}, pros::MotorGears::blue, pros::MotorUnits::degrees};
@@ -48,7 +48,7 @@ TrackingWheel verticalWheel{&vertical, VERTICAL_WHEEL_DIAMETER, VERTICAL_DISTANC
 
 // horizontal odometry wheel port, diameter, and distance
 
-#define HORIZONTAL_PORT 20
+#define HORIZONTAL_PORT 21
 #define HORIZONTAL_WHEEL_DIAMETER 2
 #define HORIZONTAL_DISTANCE -2.5
 
@@ -143,19 +143,21 @@ Chassis chassis{leftMotors,
                 swingSmallExit,
                 slew};
 
-// three motor intake
+#define INTAKE_MOTOR_LEFT -11
+#define INTAKE_MOTOR_RIGHT 12
 
-#define INTAKE_MOTOR_FRONT 12
-#define INTAKE_MOTOR_TOP 11
+pros::Motor intakeMotorLeft{INTAKE_MOTOR_LEFT, pros::MotorGears::green, pros::MotorUnits::degrees};
+pros::Motor intakeMotorRight{INTAKE_MOTOR_RIGHT, pros::MotorGears::green, pros::MotorUnits::degrees};
 
-pros::Motor intakeMotorFront{INTAKE_MOTOR_FRONT, pros::MotorGears::blue, pros::MotorUnits::degrees};
-pros::Motor intakeMotorTop{INTAKE_MOTOR_TOP, pros::MotorGears::green, pros::MotorUnits::degrees};
+Intake intake{intakeMotorLeft, intakeMotorRight};
 
-#define INTAKE_OPTICAL 7
+#define ARM_MOTOR 20
+#define ARM_ROTATION -19
 
-pros::Optical intakeOptical{INTAKE_OPTICAL};
+pros::Motor armMotor{ARM_MOTOR, pros::MotorGears::red, pros::MotorUnits::degrees};
+pros::Rotation armRotation{ARM_ROTATION};
 
-Intake intake{intakeMotorFront, intakeMotorTop, intakeOptical};
+Arm arm{armMotor, armRotation};
 
 #define SCORING_PISTON_PORT 'A'
 
@@ -166,6 +168,10 @@ bool scoring_piston_enabled = false;
 void toggle_scoring_piston() { toggle_scoring_piston(!scoring_piston_enabled); }
 
 void toggle_scoring_piston(bool enabled) {
+  if (scoring_piston_enabled == enabled) {
+    return;
+  }
+
   scoring_piston_enabled = enabled;
   scoringPiston.set_value(enabled);
   logMessage(barc::DEBUG, "Scoring piston set to %d.\n", enabled);
@@ -185,46 +191,18 @@ void toggle_loader_piston(bool enabled) {
   logMessage(barc::DEBUG, "Loader piston set to %d.\n", enabled);
 }
 
-#define WING_PISTON_PORT_1 'C'
+#define WING_PISTON_PORT 'C'
 
-pros::adi::Pneumatics wingPiston1{WING_PISTON_PORT_1, false};
+pros::adi::Pneumatics wingPiston{WING_PISTON_PORT, false};
 
-bool wing_piston1_enabled = false;
+bool wing_piston_enabled = false;
 
-void toggle_wing_piston1() { toggle_wing_piston1(!wing_piston1_enabled); }
+void toggle_wing_piston() { toggle_wing_piston(!wing_piston_enabled); }
 
-void toggle_wing_piston1(bool enabled) {
-  wing_piston1_enabled = enabled;
-  wingPiston1.set_value(enabled);
-  logMessage(barc::DEBUG, "Wing piston 1 set to %d.\n", enabled);
-}
-
-#define WING_PISTON_PORT_2 'E'
-
-pros::adi::Pneumatics wingPiston2{WING_PISTON_PORT_2, false};
-
-bool wing_piston2_enabled = false;
-
-void toggle_wing_piston2() { toggle_wing_piston2(!wing_piston2_enabled); }
-
-void toggle_wing_piston2(bool enabled) {
-  wing_piston2_enabled = enabled;
-  wingPiston2.set_value(enabled);
-  logMessage(barc::DEBUG, "Wing piston 2 set to %d.\n", enabled);
-}
-
-#define PARK_PISTON_PORT 'D'
-
-pros::adi::Pneumatics parkPiston{PARK_PISTON_PORT, false};
-
-bool park_piston_enabled = false;
-
-void toggle_park_piston() { toggle_park_piston(!park_piston_enabled); }
-
-void toggle_park_piston(bool enabled) {
-  park_piston_enabled = enabled;
-  parkPiston.set_value(enabled);
-  logMessage(barc::DEBUG, "Park piston set to %d.\n", enabled);
+void toggle_wing_piston(bool enabled) {
+  wing_piston_enabled = enabled;
+  wingPiston.set_value(enabled);
+  logMessage(barc::DEBUG, "Wing piston set to %d.\n", enabled);
 }
 
 pros::Distance frontDistance{17};
