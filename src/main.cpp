@@ -106,7 +106,7 @@ void autonomous() {
   intake.setVoltage(127);
   intake.setTaskEnabled(true);
 
-  arm.setEnabled(true);
+  arm.setAutoArmEnabled(true);
   arm.setTaskEnabled(true);
 
   // testing functions (un-comment functions to test various autonomous functions)
@@ -224,7 +224,7 @@ void opcontrol() {
   intake.setVoltage(127);
   intake.setTaskEnabled(false);
 
-  arm.setEnabled(true);
+  arm.setAutoArmEnabled(true);
   arm.setTaskEnabled(false);
 
   // leftDistanceOdometry.setEnabled(true);
@@ -250,39 +250,24 @@ void opcontrol() {
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
       GoalScorePosition goalScorePosition = arm.getGoalScorePosition();
 
-      // return to full score positions
-      if (goalScorePosition == HALF_LONG_GOAL)
-        arm.setGoalScorePosition(LONG_GOAL);
-      else if (goalScorePosition == HALF_MIDDLE_GOAL)
-        arm.setGoalScorePosition(MIDDLE_GOAL);
-
+      arm.setHalfScore(false);
       arm.score();
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
       GoalScorePosition goalScorePosition = arm.getGoalScorePosition();
 
-      // return to half score positions
-      if (goalScorePosition == LONG_GOAL)
-        arm.setGoalScorePosition(HALF_LONG_GOAL);
-      else if (goalScorePosition == MIDDLE_GOAL)
-        arm.setGoalScorePosition(HALF_MIDDLE_GOAL);
-
+      arm.setHalfScore(true);
       arm.score();
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
       GoalScorePosition goalScorePosition = arm.getGoalScorePosition();
-      ArmPosition targetPosition = arm.getTargetPosition();
 
       if (goalScorePosition == LONG_GOAL) {
         arm.setGoalScorePosition(MIDDLE_GOAL);
       } else if (goalScorePosition == MIDDLE_GOAL) {
         arm.setGoalScorePosition(LONG_GOAL);
-      } else if (goalScorePosition == HALF_LONG_GOAL) {
-        arm.setGoalScorePosition(HALF_MIDDLE_GOAL);
-      } else if (goalScorePosition == HALF_MIDDLE_GOAL) {
-        arm.setGoalScorePosition(HALF_LONG_GOAL);
       }
     }
 

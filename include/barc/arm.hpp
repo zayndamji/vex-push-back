@@ -7,7 +7,7 @@
 
 namespace barc {
 
-enum GoalScorePosition { LONG_GOAL = 0, MIDDLE_GOAL, HALF_LONG_GOAL, HALF_MIDDLE_GOAL };
+enum GoalScorePosition { LONG_GOAL = 0, MIDDLE_GOAL };
 enum ArmPosition { DOWN = 0, ABOVE_DOWN, HALF_LONG, HALF_MIDDLE, LONG, MIDDLE };
 
 class Arm {
@@ -15,6 +15,9 @@ public:
   Arm(pros::Motor &motor, pros::Rotation &rotation);
 
   ArmPosition getTargetPosition();
+
+  void setHalfScore(bool halfScore);
+  bool getHalfScore();
 
   void setGoalScorePosition(GoalScorePosition position);
   GoalScorePosition getGoalScorePosition();
@@ -28,16 +31,14 @@ public:
   bool getTaskEnabled();
   void run();
 
-  void setEnabled(bool enabled);
-  bool getEnabled();
+  void setAutoArmEnabled(bool enabled);
+  bool getAutoArmEnabled();
 
 private:
   pros::Motor &motor;
   pros::Rotation &rotation;
 
-  void setVoltage(int voltage);
-  int voltage = 127;
-
+  bool halfScore = false;
   GoalScorePosition goalScorePosition = LONG_GOAL;
   ArmPosition armPosition = DOWN;
 
@@ -49,7 +50,7 @@ private:
   volatile bool taskEnabled = false;
   pros::Task *armTask = nullptr;
 
-  volatile bool enabled = false;
+  volatile bool autoArmEnabled = false;
 };
 
 } // namespace barc

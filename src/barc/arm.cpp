@@ -21,16 +21,16 @@ Arm::Arm(pros::Motor &motor, pros::Rotation &rotation) : motor(motor), rotation(
   rotation.set_position(0);
 }
 
+void Arm::setHalfScore(bool halfScore) { this->halfScore = halfScore; }
+
+bool Arm::getHalfScore() { return halfScore; }
+
 void Arm::setGoalScorePosition(GoalScorePosition goalScorePosition) {
   this->goalScorePosition = goalScorePosition;
 
   if (goalScorePosition == LONG_GOAL) {
     toggle_scoring_piston(false);
   } else if (goalScorePosition == MIDDLE_GOAL) {
-    toggle_scoring_piston(true);
-  } else if (goalScorePosition == HALF_LONG_GOAL) {
-    toggle_scoring_piston(false);
-  } else if (goalScorePosition == HALF_MIDDLE_GOAL) {
     toggle_scoring_piston(true);
   }
 
@@ -41,20 +41,13 @@ GoalScorePosition Arm::getGoalScorePosition() { return goalScorePosition; }
 
 void Arm::score() {
   if (goalScorePosition == LONG_GOAL) {
-    setTargetPosition(LONG);
+    setTargetPosition(halfScore ? HALF_LONG : LONG);
   } else if (goalScorePosition == MIDDLE_GOAL) {
-    setTargetPosition(MIDDLE);
-  } else if (goalScorePosition == HALF_LONG_GOAL) {
-    setTargetPosition(HALF_LONG);
-  } else if (goalScorePosition == HALF_MIDDLE_GOAL) {
-    setTargetPosition(HALF_MIDDLE);
+    setTargetPosition(halfScore ? HALF_MIDDLE : MIDDLE);
   }
 }
 
 void Arm::setTargetPosition(ArmPosition armPosition) {
-  if (!enabled)
-    return;
-
   logMessage(TRACE, "%d, %d, %f, %f\n", this->armPosition, armPosition, armPositions[armPosition],
              armPositions[this->armPosition]);
 
@@ -87,28 +80,37 @@ ArmPosition Arm::getActualPosition() {
   return DOWN; // default
 }
 
-void Arm::setEnabled(bool enabled) { this->enabled = enabled; }
+void Arm::setAutoArmEnabled(bool autoArmEnabled) { this->autoArmEnabled = autoArmEnabled; }
 
-bool Arm::getEnabled() { return enabled; }
+bool Arm::getAutoArmEnabled() { return autoArmEnabled; }
 
 void Arm::setTaskEnabled(bool taskEnabled) { this->taskEnabled = taskEnabled; }
 
 bool Arm::getTaskEnabled() { return taskEnabled; }
 
 void Arm::moveArmToPosition() {
-  if (!enabled)
+  if (!autoArmEnabled)
     return;
 
+  // step 1: check if arm should come back down
+
   double actualRotation = getActualRotation();
-  if (goalScorePosition == LONG_GOAL && actualRotation > armPositions[LONG] - 3) {
-    setTargetPosition(DOWN);
-  } else if (goalScorePosition == MIDDLE_GOAL && actualRotation > armPositions[MIDDLE] - 3) {
-    setTargetPosition(DOWN);
-  } else if (goalScorePosition == HALF_LONG_GOAL && actualRotation > armPositions[HALF_LONG] - 3) {
-    setTargetPosition(DOWN);
-  } else if (goalScorePosition == HALF_MIDDLE_GOAL && actualRotation > armPositions[HALF_MIDDLE] - 3) {
-    setTargetPosition(DOWN);
+
+  if (goalScorePosition == LONG_GOAL) {
+    if (halfScore && actualRotation > armPositions[HALF_LONG] - 3) {
+      setTargetPosition(HALF_LONG);
+    } else if (!halfScore && actualRotation > armPositions[LONG] - 3) {
+      setTargetPosition(DOWN);
+    }
+  } else if (goalScorePosition == MIDDLE_GOAL) {
+    if (halfScore && actualRotation > armPositions[HALF_MIDDLE] - 3) {
+      setTargetPosition(HALF_MIDDLE);
+    } else if (!halfScore && actualRotation > armPositions[MIDDLE] - 3) {
+      setTargetPosition(DOWN);
+    }
   }
+
+  // step 2: physically move arm to target position
 
   double currentPosition = rotation.get_position() / 100.0;
   double aimedPosition = armPositions[armPosition];
@@ -124,9 +126,9 @@ void Arm::moveArmToPosition() {
 
   double exitRange = 1;
   if (std::abs(diff) > exitRange) {
-    motor.move(speed);
+    moveArmWithVoltage(speed);
   } else {
-    motor.move(0);
+    moveArmWithVoltage(0);
   }
 }
 
