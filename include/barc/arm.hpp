@@ -22,7 +22,7 @@ public:
   void setGoalScorePosition(GoalScorePosition position);
   GoalScorePosition getGoalScorePosition();
 
-  void score();
+  void setTargetPosition(ArmPosition position);
 
   void moveArmToPosition();
   void moveArmWithVoltage(std::int32_t voltage);
@@ -34,6 +34,9 @@ public:
   void setAutoArmEnabled(bool enabled);
   bool getAutoArmEnabled();
 
+  // user control functions
+  void score();
+
 private:
   pros::Motor &motor;
   pros::Rotation &rotation;
@@ -41,8 +44,6 @@ private:
   bool halfScore = false;
   GoalScorePosition goalScorePosition = LONG_GOAL;
   ArmPosition armPosition = DOWN;
-
-  void setTargetPosition(ArmPosition position);
 
   double getActualRotation();
   ArmPosition getActualPosition();

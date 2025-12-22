@@ -247,18 +247,21 @@ void opcontrol() {
       intake.move();
     }
 
-    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
-      GoalScorePosition goalScorePosition = arm.getGoalScorePosition();
+    if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+      arm.setAutoArmEnabled(false);
+      arm.setTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
+                                   // essentially readies the arm to go down when R1 is released
+      arm.moveArmWithVoltage(127);
+    }
 
-      arm.setHalfScore(false);
+    else if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
+      arm.setAutoArmEnabled(true);
+      arm.setHalfScore(true);
       arm.score();
     }
 
-    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
-      GoalScorePosition goalScorePosition = arm.getGoalScorePosition();
-
-      arm.setHalfScore(true);
-      arm.score();
+    else {
+      arm.setAutoArmEnabled(true);
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
