@@ -60,26 +60,6 @@ ArmPosition Arm::getTargetPosition() { return armPosition; }
 
 double Arm::getActualRotation() { return rotation.get_position() / 100.0; }
 
-ArmPosition Arm::getActualPosition() {
-  // return the position closest to the current rotation
-  double currentPosition = getActualRotation();
-
-  for (int i = 0; i < armPositions.size(); i++) {
-    if (std::abs(currentPosition - armPositions[i]) < 2.0) {
-      return ArmPosition(i);
-    }
-  }
-
-  // if no position is close enough, return the ArmPosition directly before the current rotation
-  for (int i = armPositions.size() - 1; i >= 0; i--) {
-    if (currentPosition >= armPositions[i]) {
-      return ArmPosition(i);
-    }
-  }
-
-  return DOWN; // default
-}
-
 void Arm::setAutoArmEnabled(bool autoArmEnabled) { this->autoArmEnabled = autoArmEnabled; }
 
 bool Arm::getAutoArmEnabled() { return autoArmEnabled; }

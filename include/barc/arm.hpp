@@ -15,6 +15,7 @@ public:
   Arm(pros::Motor &motor, pros::Rotation &rotation);
 
   ArmPosition getTargetPosition();
+  double getActualRotation();
 
   void setHalfScore(bool halfScore);
   bool getHalfScore();
@@ -44,9 +45,6 @@ private:
   bool halfScore = false;
   GoalScorePosition goalScorePosition = LONG_GOAL;
   ArmPosition armPosition = DOWN;
-
-  double getActualRotation();
-  ArmPosition getActualPosition();
 
   volatile bool taskEnabled = false;
   pros::Task *armTask = nullptr;
