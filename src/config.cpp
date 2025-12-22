@@ -143,8 +143,8 @@ Chassis chassis{leftMotors,
                 swingSmallExit,
                 slew};
 
-#define INTAKE_MOTOR_LEFT -11
-#define INTAKE_MOTOR_RIGHT 12
+#define INTAKE_MOTOR_LEFT 11
+#define INTAKE_MOTOR_RIGHT -12
 
 pros::Motor intakeMotorLeft{INTAKE_MOTOR_LEFT, pros::MotorGears::green, pros::MotorUnits::degrees};
 pros::Motor intakeMotorRight{INTAKE_MOTOR_RIGHT, pros::MotorGears::green, pros::MotorUnits::degrees};
