@@ -78,13 +78,13 @@ void Arm::moveArmToPosition() {
 
   if (goalScorePosition == LONG_GOAL) {
     if (halfScore && actualRotation > armPositions[HALF_LONG] - 3) {
-      setTargetPosition(HALF_LONG);
+      setTargetPosition(DOWN);
     } else if (!halfScore && actualRotation > armPositions[LONG] - 3) {
       setTargetPosition(DOWN);
     }
   } else if (goalScorePosition == MIDDLE_GOAL) {
     if (halfScore && actualRotation > armPositions[HALF_MIDDLE] - 3) {
-      setTargetPosition(HALF_MIDDLE);
+      setTargetPosition(DOWN);
     } else if (!halfScore && actualRotation > armPositions[MIDDLE] - 3) {
       setTargetPosition(DOWN);
     }
