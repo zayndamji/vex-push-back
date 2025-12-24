@@ -109,14 +109,14 @@ void Arm::moveArmToPosition() {
   double currentPosition = rotation.get_position() / 100.0;
   double aimedPosition = armPositions[armPosition];
 
+  double speed = 127;
   double diff = currentPosition - aimedPosition;
 
-  double diffToStartPLoop = 50.0;
-  int maxVoltage = 127;
   if (armPosition == DOWN) {
-    diffToStartPLoop = 70.0;
+    double diffToStartPLoop = 70.0;
+    int maxVoltage = 127;
+    speed = -((diff / diffToStartPLoop) * maxVoltage); // P loop
   }
-  double speed = -((diff / diffToStartPLoop) * maxVoltage); // P loop
 
   double exitRange = 1;
   if (std::abs(diff) > exitRange) {
