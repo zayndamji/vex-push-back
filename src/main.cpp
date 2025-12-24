@@ -243,10 +243,6 @@ void opcontrol() {
       intake.setDirection(OFF);
     }
 
-    if (!intake.getTaskEnabled()) {
-      intake.move();
-    }
-
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
       arm.setAutoArmEnabled(false);
       arm.setTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
@@ -274,12 +270,20 @@ void opcontrol() {
       }
     }
 
+    if (!intake.getTaskEnabled()) {
+      intake.move();
+    }
+
     if (!arm.getTaskEnabled()) {
       arm.moveArmToPosition();
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
       toggle_loader_piston();
+    }
+
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
+      toggle_wing_piston();
     }
 
     int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
