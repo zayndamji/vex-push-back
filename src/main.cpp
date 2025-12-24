@@ -292,10 +292,8 @@ void opcontrol() {
       toggle_loader_piston();
     }
 
-    if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
-      toggle_wing_piston(false);
-    } else {
-      toggle_wing_piston(true);
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
+      toggle_wing_piston();
     }
 
     int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
