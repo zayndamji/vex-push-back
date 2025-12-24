@@ -1,4 +1,5 @@
 #include "autons.h"
+#include "barc/arm.hpp"
 #include "barc/intake.hpp"
 #include "config.hpp"
 
@@ -6,11 +7,11 @@ using namespace barc;
 
 void auton::nine_long() {
   if (side == LEFT) {
-    chassis.getOdometry().setPose({-48 + 7.25f + twoWheelOdometry.getPose().y,
+    chassis.getOdometry().setPose({-48 + 8.00f + twoWheelOdometry.getPose().y,
                                    48 - 6.25f - twoWheelOdometry.getPose().x, 90 + twoWheelOdometry.getPose().theta},
                                   false);
   } else {
-    chassis.getOdometry().setPose({-48 + 7.25f + twoWheelOdometry.getPose().y,
+    chassis.getOdometry().setPose({-48 + 8.00f + twoWheelOdometry.getPose().y,
                                    -48 + 6.25f - twoWheelOdometry.getPose().x, 90 + twoWheelOdometry.getPose().theta},
                                   false);
   }
@@ -43,8 +44,8 @@ void auton::nine_long() {
   chassis.move(-40);
   pros::delay(200);
   chassis.move(-25);
-  // intake.setDirection(SCORE);
-  pros::delay(1900);
+  arm.score();
+  pros::delay(1000);
 
   // drive to loader
   if (side == LEFT) {
@@ -60,7 +61,7 @@ void auton::nine_long() {
   // intake 3 blocks from loader
   intake.setDirection(INTAKE);
   chassis.move(55);
-  pros::delay(700);
+  pros::delay(900);
   chassis.move(15);
   pros::delay(150);
 
@@ -82,8 +83,8 @@ void auton::nine_long() {
   // score 3 blocks in the goal
   toggle_loader_piston();
   chassis.move(-20);
-  // intake.setDirection(SCORE);
-  pros::delay(1500);
+  arm.score();
+  pros::delay(700);
 
   // hit blocks into goal
   chassis.move(60);
