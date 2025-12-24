@@ -254,13 +254,19 @@ void opcontrol() {
       }
     }
 
-    else if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
-      arm.setAutoArmEnabled(true);
-      arm.setHalfScore(true);
-      arm.score();
+    else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+      arm.setAutoArmEnabled(false);
+      arm.setTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
+                                   // essentially readies the arm to go down when R1 is released
+      arm.moveArmWithVoltage(70);
+
+      if (arm.getActualRotation() < armPositions[INTAKE_STOP]) {
+        intake.setDirection(INTAKE);
+      }
     }
 
     else {
+      arm.moveArmWithVoltage(127);
       arm.setAutoArmEnabled(true);
     }
 
