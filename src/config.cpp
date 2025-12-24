@@ -186,6 +186,10 @@ bool loader_piston_enabled = false;
 void toggle_loader_piston() { toggle_loader_piston(!loader_piston_enabled); }
 
 void toggle_loader_piston(bool enabled) {
+  if (loader_piston_enabled == enabled) {
+    return;
+  }
+
   loader_piston_enabled = enabled;
   loaderPiston.set_value(enabled);
   logMessage(barc::DEBUG, "Loader piston set to %d.\n", enabled);
@@ -200,6 +204,10 @@ bool wing_piston_enabled = false;
 void toggle_wing_piston() { toggle_wing_piston(!wing_piston_enabled); }
 
 void toggle_wing_piston(bool enabled) {
+  if (wing_piston_enabled == enabled) {
+    return;
+  }
+
   wing_piston_enabled = enabled;
   wingPiston.set_value(enabled);
   logMessage(barc::DEBUG, "Wing piston set to %d.\n", enabled);
