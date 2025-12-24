@@ -283,9 +283,9 @@ void opcontrol() {
     }
 
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
-      toggle_wing_piston(true);
-    } else {
       toggle_wing_piston(false);
+    } else {
+      toggle_wing_piston(true);
     }
 
     int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
