@@ -2,6 +2,7 @@
 #include "api.hpp"
 #include "config.hpp"
 #include "pros/motors.h"
+#include <algorithm>
 
 using namespace barc;
 
@@ -13,6 +14,10 @@ Intake::Intake(pros::Motor &left, pros::Motor &right) : left(left), right(right)
 void Intake::setVoltage(int voltage) {
   this->voltage = voltage;
   move();
+}
+
+double Intake::getVelocity() {
+  return std::min(std::abs(left.get_actual_velocity()), std::abs(right.get_actual_velocity()));
 }
 
 void Intake::move() {

@@ -1,20 +1,22 @@
 #include "barc/arm.hpp"
 #include "api.hpp"
 #include "config.hpp"
+#include "intake.hpp"
 #include "pros/motors.h"
 
 using namespace barc;
 
 std::vector<float> armPositions = {
     0,   // DOWN
-    2,   // ABOVE_DOWN
+    40,  // INTAKE_STOP
     80,  // HALF_LONG
     80,  // HALF_MIDDLE
     140, // LONG
     145  // MIDDLE
 };
 
-Arm::Arm(pros::Motor &motor, pros::Rotation &rotation) : motor(motor), rotation(rotation) {
+Arm::Arm(pros::Motor &motor, pros::Rotation &rotation, barc::Intake &intake)
+    : motor(motor), rotation(rotation), intake(intake) {
   motor.set_brake_mode_all(pros::E_MOTOR_BRAKE_BRAKE);
 
   rotation.set_data_rate(10);
@@ -90,7 +92,21 @@ void Arm::moveArmToPosition() {
     }
   }
 
-  // step 2: physically move arm to target position
+  // step 2: run intake if aiming for position above DOWN and is below the INTAKE_STOP position
+
+  if (armPosition != DOWN && actualRotation < armPositions[INTAKE_STOP]) {
+    intake.setDirection(INTAKE);
+  }
+
+  // step 3: bring arm to DOWN if it is stuck
+
+  if (armPosition != DOWN && actualRotation < armPositions[INTAKE_STOP] && intake.getVelocity() < 5) {
+    printf("Warning, intake stuck at %lf velocity, bringing arm down from %lf deg\n", intake.getVelocity(),
+           actualRotation);
+    armPosition = DOWN;
+  }
+
+  // step 4: physically move arm to target position
 
   double currentPosition = rotation.get_position() / 100.0;
   double aimedPosition = armPositions[armPosition];

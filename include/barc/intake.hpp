@@ -1,6 +1,5 @@
 #pragma once
 
-#include "api.hpp"
 #include "pros/adi.hpp"
 #include "pros/motors.hpp"
 #include "pros/optical.hpp"
@@ -14,6 +13,7 @@ public:
   Intake(pros::Motor &left, pros::Motor &right);
 
   void setVoltage(int voltage);
+  double getVelocity();
 
   void setDirection(IntakeDirection direction);
 

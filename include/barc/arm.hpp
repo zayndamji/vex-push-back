@@ -1,6 +1,7 @@
 #pragma once
 
 #include "api.hpp"
+#include "barc/intake.hpp"
 #include "pros/adi.hpp"
 #include "pros/motors.hpp"
 #include "pros/rotation.hpp"
@@ -8,11 +9,11 @@
 namespace barc {
 
 enum GoalScorePosition { LONG_GOAL = 0, MIDDLE_GOAL };
-enum ArmPosition { DOWN = 0, ABOVE_DOWN, HALF_LONG, HALF_MIDDLE, LONG, MIDDLE };
+enum ArmPosition { DOWN = 0, INTAKE_STOP, HALF_LONG, HALF_MIDDLE, LONG, MIDDLE };
 
 class Arm {
 public:
-  Arm(pros::Motor &motor, pros::Rotation &rotation);
+  Arm(pros::Motor &motor, pros::Rotation &rotation, Intake &intake);
 
   ArmPosition getTargetPosition();
   double getActualRotation();
@@ -41,6 +42,7 @@ public:
 private:
   pros::Motor &motor;
   pros::Rotation &rotation;
+  barc::Intake &intake;
 
   bool halfScore = false;
   GoalScorePosition goalScorePosition = LONG_GOAL;

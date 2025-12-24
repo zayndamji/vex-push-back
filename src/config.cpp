@@ -157,7 +157,7 @@ Intake intake{intakeMotorLeft, intakeMotorRight};
 pros::Motor armMotor{ARM_MOTOR, pros::MotorGears::red, pros::MotorUnits::degrees};
 pros::Rotation armRotation{ARM_ROTATION};
 
-Arm arm{armMotor, armRotation};
+Arm arm{armMotor, armRotation, intake};
 
 #define SCORING_PISTON_PORT 'A'
 
