@@ -6,6 +6,8 @@
 #include "pros/motors.hpp"
 #include "pros/rotation.hpp"
 
+extern std::vector<float> armPositions;
+
 namespace barc {
 
 enum GoalScorePosition { LONG_GOAL = 0, MIDDLE_GOAL };

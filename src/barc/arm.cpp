@@ -9,8 +9,8 @@ using namespace barc;
 std::vector<float> armPositions = {
     0,   // DOWN
     40,  // INTAKE_STOP
-    80,  // HALF_LONG
-    80,  // HALF_MIDDLE
+    70,  // HALF_LONG
+    70,  // HALF_MIDDLE
     140, // LONG
     145  // MIDDLE
 };
@@ -54,8 +54,6 @@ void Arm::setTargetPosition(ArmPosition armPosition) {
              armPositions[this->armPosition]);
 
   this->armPosition = armPosition;
-
-  logMessage(DEBUG, "Set arm position to %d\n", armPosition);
 }
 
 ArmPosition Arm::getTargetPosition() { return armPosition; }
@@ -100,7 +98,7 @@ void Arm::moveArmToPosition() {
 
   // step 3: bring arm to DOWN if it is stuck
 
-  if (armPosition != DOWN && actualRotation < armPositions[INTAKE_STOP] && intake.getVelocity() < 5) {
+  if (armPosition != DOWN && actualRotation > armPositions[INTAKE_STOP] && intake.getVelocity() < 5) {
     printf("Warning, intake stuck at %lf velocity, bringing arm down from %lf deg\n", intake.getVelocity(),
            actualRotation);
     armPosition = DOWN;

@@ -248,6 +248,10 @@ void opcontrol() {
       arm.setTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
                                    // essentially readies the arm to go down when R1 is released
       arm.moveArmWithVoltage(127);
+
+      if (arm.getActualRotation() < armPositions[INTAKE_STOP]) {
+        intake.setDirection(INTAKE);
+      }
     }
 
     else if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
@@ -270,12 +274,12 @@ void opcontrol() {
       }
     }
 
-    if (!intake.getTaskEnabled()) {
-      intake.move();
-    }
-
     if (!arm.getTaskEnabled()) {
       arm.moveArmToPosition();
+    }
+
+    if (!intake.getTaskEnabled()) {
+      intake.move();
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
