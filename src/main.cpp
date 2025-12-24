@@ -231,7 +231,7 @@ void opcontrol() {
   // rightDistanceOdometry.setEnabled(true);
   // chassis.getOdometry().setPose({-41, 0, 90}, false);
 
-  test::trackDistanceDriverControl(chassis, chassis.getOdometry(), controller);
+  // test::trackDistanceDriverControl(chassis, chassis.getOdometry(), controller);
 
   uint32_t last = pros::c::millis();
   while (true) {
