@@ -29,7 +29,8 @@ public:
   void setTargetPosition(ArmPosition position);
 
   void moveArmToPosition();
-  void moveArmWithVoltage(std::int32_t voltage);
+  void setArmSpeed(int armSpeed);
+  void moveArmWithVoltage();
 
   void setTaskEnabled(bool taskEnabled);
   bool getTaskEnabled();
@@ -49,6 +50,7 @@ private:
   bool halfScore = false;
   GoalScorePosition goalScorePosition = LONG_GOAL;
   ArmPosition armPosition = DOWN;
+  int armSpeed = 127;
 
   volatile bool taskEnabled = false;
   pros::Task *armTask = nullptr;

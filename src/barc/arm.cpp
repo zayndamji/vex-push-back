@@ -44,8 +44,10 @@ GoalScorePosition Arm::getGoalScorePosition() { return goalScorePosition; }
 void Arm::score() {
   if (goalScorePosition == LONG_GOAL) {
     setTargetPosition(halfScore ? HALF_LONG : LONG);
+    setArmSpeed(127);
   } else if (goalScorePosition == MIDDLE_GOAL) {
     setTargetPosition(halfScore ? HALF_MIDDLE : MIDDLE);
+    setArmSpeed(70);
   }
 }
 
@@ -109,7 +111,7 @@ void Arm::moveArmToPosition() {
   double currentPosition = rotation.get_position() / 100.0;
   double aimedPosition = armPositions[armPosition];
 
-  double speed = 127;
+  double speed = armSpeed;
   double diff = currentPosition - aimedPosition;
 
   if (armPosition == DOWN) {
@@ -120,13 +122,17 @@ void Arm::moveArmToPosition() {
 
   double exitRange = 1;
   if (std::abs(diff) > exitRange) {
-    moveArmWithVoltage(speed);
+    setArmSpeed(speed);
+    moveArmWithVoltage();
   } else {
-    moveArmWithVoltage(0);
+    setArmSpeed(0);
+    moveArmWithVoltage();
   }
 }
 
-void Arm::moveArmWithVoltage(std::int32_t voltage) { motor.move(voltage); }
+void Arm::setArmSpeed(int armSpeed) { this->armSpeed = armSpeed; }
+
+void Arm::moveArmWithVoltage() { motor.move(armSpeed); }
 
 void Arm::run() {
   if (armTask == nullptr) {
