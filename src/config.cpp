@@ -65,7 +65,7 @@ TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL
 
 Inertial imu{IMU_PORT, IMU_SCALE};
 
-Odometry twoWheelOdometry{&verticalWheel, &horizontalWheel, imu, {}, barc::OdometryType::VERTICAL_HORIZONTAL};
+Odometry twoWheelOdometry{&verticalWheel, &horizontalWheel, imu, barc::OdometryType::VERTICAL_HORIZONTAL};
 
 // lateralPID = forward/backward movement
 // curvePID = curve movement in move to point & move to pose
@@ -124,7 +124,7 @@ const float slew = 7;
 
 TrackingWheel leftMotorsTracking{&leftMotors, wheelDiameter, trackWidth / 2, rpm};
 TrackingWheel rightMotorsTracking{&rightMotors, wheelDiameter, trackWidth / 2, rpm};
-Odometry drivetrainOdometry{&leftMotorsTracking, &rightMotorsTracking, imu, {}, barc::OdometryType::DRIVETRAIN};
+Odometry drivetrainOdometry{&leftMotorsTracking, &rightMotorsTracking, imu, barc::OdometryType::DRIVETRAIN};
 
 Chassis chassis{leftMotors,
                 rightMotors,

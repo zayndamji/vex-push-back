@@ -1,5 +1,4 @@
 #include "barc/odom.hpp"
-#include "barc/distanceOdometry.hpp"
 #include "barc/imu.hpp"
 #include "barc/util.hpp"
 #include "log.hpp"
@@ -8,9 +7,8 @@
 
 using namespace barc;
 
-Odometry::Odometry(TrackingWheel *tracker1, TrackingWheel *tracker2, Inertial &imu,
-                   const std::initializer_list<DistanceOdometry *> distanceSensors, OdometryType type)
-    : imu(imu), distanceSensors(distanceSensors), type(type) {
+Odometry::Odometry(TrackingWheel *tracker1, TrackingWheel *tracker2, Inertial &imu, OdometryType type)
+    : imu(imu), type(type) {
   imu.set_data_rate(5);
 
   if (type == VERTICAL_HORIZONTAL) {
@@ -45,17 +43,6 @@ void Odometry::setPose(Pose pose, bool radians) {
     odomPose = pose;
   else
     odomPose = Pose(pose.x, pose.y, degToRad(pose.theta));
-}
-
-void Odometry::updateUsingDistance() {
-  for (int i = 0; i < distanceSensors.size(); i++) {
-    Pose p = distanceSensors.at(i)->updateOdometry(getPose());
-    if (p.x != infinityf()) {
-      logMessage(DEBUG, "Setting pose to {%f, %f} (distance %d) (old pose %.2f, %.2f, %.2f)\n", p.x, p.y, i,
-                 getPose().x, getPose().y, getPose().theta);
-      setPose({p.x, p.y, getPose().theta}, false);
-    }
-  }
 }
 
 // int j = 0;

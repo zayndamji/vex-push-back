@@ -2,7 +2,6 @@
 
 #include "barc/api.hpp"
 #include "barc/chassis.hpp"
-#include "barc/distanceOdometry.hpp"
 #include "barc/imu.hpp"
 #include "barc/intake.hpp"
 #include "barc/pid.hpp"

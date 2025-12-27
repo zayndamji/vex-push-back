@@ -1,5 +1,6 @@
 #pragma once
 #include "odom.hpp"
+#include "pros/distance.hpp"
 
 namespace barc {
 
