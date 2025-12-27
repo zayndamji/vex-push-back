@@ -31,9 +31,9 @@ void Arm::setGoalScorePosition(GoalScorePosition goalScorePosition) {
   this->goalScorePosition = goalScorePosition;
 
   if (goalScorePosition == LONG_GOAL) {
-    toggle_scoring_piston(false);
-  } else if (goalScorePosition == MIDDLE_GOAL) {
     toggle_scoring_piston(true);
+  } else if (goalScorePosition == MIDDLE_GOAL) {
+    toggle_scoring_piston(false);
   }
 
   logMessage(DEBUG, "Set goal score position to %d\n", goalScorePosition);

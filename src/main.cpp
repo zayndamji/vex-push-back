@@ -36,6 +36,8 @@ void initialize() {
   intake.run();
   arm.run();
 
+  arm.setGoalScorePosition(MIDDLE_GOAL);
+
   lvgl_screen_init();
 
   // print PIDs for debugging
@@ -108,6 +110,8 @@ void autonomous() {
 
   arm.setAutoArmEnabled(true);
   arm.setTaskEnabled(true);
+
+  arm.setGoalScorePosition(LONG_GOAL);
 
   // testing functions (un-comment functions to test various autonomous functions)
   // test::driveSquare(chassis, chassis.getOdometry(), 96);
@@ -226,6 +230,8 @@ void opcontrol() {
 
   arm.setAutoArmEnabled(true);
   arm.setTaskEnabled(false);
+
+  arm.setGoalScorePosition(LONG_GOAL);
 
   // leftDistanceOdometry.setEnabled(true);
   // rightDistanceOdometry.setEnabled(true);
