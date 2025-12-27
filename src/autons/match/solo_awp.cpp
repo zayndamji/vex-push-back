@@ -32,14 +32,13 @@ void auton::solo_awp() {
   chassis.moveToPoint(-36, chassis.getOdometry().getPose().y, {.forwards = false, .voltMin = 60, .exitRange = 1})
       .waitUntilDone();
   chassis.move(-60);
-  pros::delay(200);
-  // intake.setDirection(SCORE);
-  pros::delay(100);
+  pros::delay(300);
 
   // score blocks in the goal
   toggle_loader_piston();
-  chassis.move(-20);
-  pros::delay(900);
+  chassis.move(-15);
+  arm.score();
+  pros::delay(600);
 
   // intake 3-block cluster
   chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -56,27 +55,17 @@ void auton::solo_awp() {
   chassis.moveToPoint(-22, 22.5, {.voltMax = 30, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_loader_piston();
 
-  // turn and move to goal
+  // score middle goal
   chassis.turnToPoint(-12, 9.5, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-12, 11, {.forwards = false, .voltMin = 60, .exitRange = 1});
-  pros::delay(400);
-  // intake.setDirection(SCORE_MIDDLE);
-  chassis.waitUntilDone();
-  toggle_scoring_piston();
-  chassis.move(-20);
-  pros::delay(300);
-
-  // score in goal
-  chassis.move(0);
+  arm.setGoalScorePosition(MIDDLE_GOAL);
+  chassis.moveToPoint(-12, 11, {.forwards = false, .voltMin = 60, .exitRange = 1}).waitUntilDone();
+  arm.score();
   pros::delay(700);
 
   // drive to loader
   chassis.moveToPoint(-46, 46, {.voltMax = 80, .voltMin = 10, .exitRange = 1});
-  intake.setDirection(OUTTAKE);
-  toggle_scoring_piston();
-  pros::delay(100);
-  intake.setDirection(OFF);
   chassis.waitUntilDistance(25);
+  arm.setGoalScorePosition(LONG_GOAL);
   intake.setDirection(INTAKE);
   toggle_loader_piston();
   chassis.waitUntilDone();
@@ -94,10 +83,10 @@ void auton::solo_awp() {
       .waitUntilDone();
   chassis.move(-60);
   pros::delay(300);
-  // intake.setDirection(SCORE);
   chassis.move(-40);
   pros::delay(300);
   chassis.move(-20);
+  arm.score();
 
   // turn off robot at auton end
   while ((overallStopwatch.get() / 1000.0) < 14.9) {
