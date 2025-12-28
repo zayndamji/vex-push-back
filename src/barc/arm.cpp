@@ -44,10 +44,10 @@ GoalScorePosition Arm::getGoalScorePosition() { return goalScorePosition; }
 void Arm::score() {
   if (goalScorePosition == LONG_GOAL) {
     setTargetPosition(halfScore ? HALF_LONG : LONG);
-    setArmSpeed(115);
+    setArmSpeed(110);
   } else if (goalScorePosition == MIDDLE_GOAL) {
     setTargetPosition(halfScore ? HALF_MIDDLE : MIDDLE);
-    setArmSpeed(60);
+    setArmSpeed(50);
   }
 }
 
@@ -86,6 +86,7 @@ void Arm::moveArmToPosition() {
     }
   } else if (goalScorePosition == MIDDLE_GOAL) {
     if (halfScore && actualRotation > armPositions[HALF_MIDDLE] - 3) {
+      setGoalScorePosition(LONG_GOAL);
       setTargetPosition(DOWN);
     } else if (!halfScore && actualRotation > armPositions[MIDDLE] - 3) {
       setTargetPosition(DOWN);
