@@ -111,6 +111,7 @@ void autonomous() {
   arm.setAutoArmEnabled(true);
   arm.setTaskEnabled(true);
 
+  arm.setTargetPosition(DOWN);
   arm.setGoalScorePosition(LONG_GOAL);
 
   // testing functions (un-comment functions to test various autonomous functions)
@@ -235,6 +236,7 @@ void opcontrol() {
   arm.setAutoArmEnabled(true);
   arm.setTaskEnabled(false);
 
+  arm.setTargetPosition(DOWN);
   arm.setGoalScorePosition(LONG_GOAL);
 
   // leftDistanceOdometry.setEnabled(true);
