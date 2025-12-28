@@ -198,6 +198,10 @@ void autonomous() {
     auton::skills();
   }
 
+  chassis.move(0);
+  intake.setDirection(OFF);
+  arm.setTargetPosition(DOWN);
+
   logMessage(INFO, "Autonomous Duration: %.3lf seconds.\n", (overallStopwatch.get() / 1000.0));
 }
 

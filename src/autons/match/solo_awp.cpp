@@ -8,8 +8,9 @@ void auton::solo_awp() {
   if (side == RIGHT)
     side = LEFT;
 
-  chassis.getOdometry().setPose({-48 + 8.00f + twoWheelOdometry.getPose().y, 48 - 6.25f - twoWheelOdometry.getPose().x,
-                                 90 + twoWheelOdometry.getPose().theta},
+  chassis.getOdometry().setPose({-48 + 8.00f + chassis.getOdometry().getPose().y,
+                                 -48 + 6.25f - chassis.getOdometry().getPose().x,
+                                 90 + chassis.getOdometry().getPose().theta},
                                 false);
 
   // wing up
@@ -40,6 +41,8 @@ void auton::solo_awp() {
   chassis.move(-15);
   arm.score();
   pros::delay(600);
+
+  return;
 
   // intake 3-block cluster
   chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
