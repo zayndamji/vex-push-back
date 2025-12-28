@@ -44,10 +44,10 @@ GoalScorePosition Arm::getGoalScorePosition() { return goalScorePosition; }
 void Arm::score() {
   if (goalScorePosition == LONG_GOAL) {
     setTargetPosition(halfScore ? HALF_LONG : LONG);
-    setArmSpeed(127);
+    setArmSpeed(115);
   } else if (goalScorePosition == MIDDLE_GOAL) {
     setTargetPosition(halfScore ? HALF_MIDDLE : MIDDLE);
-    setArmSpeed(70);
+    setArmSpeed(60);
   }
 }
 
