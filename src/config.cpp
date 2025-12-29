@@ -70,15 +70,14 @@ Odometry twoWheelOdometry{&verticalWheel, &horizontalWheel, imu, barc::OdometryT
 // swingPID = swing movement
 
 // PID constants
-DynamicPID lateralPID{{8.0, 0, 50}};
+DynamicPID lateralPID{{9, 0, 50}};
 /*
 |  P    | I | D   | Slew | Drift After Stopping | Time for 24in |
 |-------|---|-----|------|----------------------|---------------|
-|  8.5  | 0 | 50  | 7    | 0.8 in               | 700 ms        |
-|  8.0  | 0 | 50  | 10   | 0.7 in               | 720 ms        |
-|  8.0  | 0 | 50  | 7    | 0.7 in               | 730 ms        | // option chosen
-|  7.5  | 0 | 50  | 10   | 0.6 in               | 770 ms        |
-|  7.5  | 0 | 50  | 7    | 0.6 in               | 790 ms        |
+|  9.0  | 0 | 50  | 7    | 1.3 in               | 700 ms        |
+|  8.5  | 0 | 50  | 7    | 1.0 in               | 720 ms        |
+|  8.0  | 0 | 50  | 7    | 0.8 in               | 750 ms        |
+|  7.5  | 0 | 50  | 7    | 0.7 in               | 790 ms        |
 */
 
 DynamicPID angularPID_15{.pid = PID{2.7, 0, 0}, .minThreshold = 0, .maxThreshold = 23};
