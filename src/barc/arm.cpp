@@ -47,7 +47,7 @@ void Arm::score() {
     setArmSpeed(110);
   } else if (goalScorePosition == MIDDLE_GOAL) {
     setTargetPosition(halfScore ? HALF_MIDDLE : MIDDLE);
-    setArmSpeed(50);
+    setArmSpeed(60);
   }
 }
 
