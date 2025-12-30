@@ -54,7 +54,7 @@ void auton::six_three() {
   pros::delay(600);
 
   // drive to loader
-  chassis.moveToPoint(-46, 47, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-46, 47.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_loader_piston();
   pros::delay(100);
   chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -65,7 +65,11 @@ void auton::six_three() {
   chassis.move(65);
   pros::delay(600);
   chassis.move(0);
-  pros::delay(150);
+  if (side == LEFT) {
+    pros::delay(150);
+  } else {
+    pros::delay(250);
+  }
 
   if (side == RIGHT) {
     // move to middle
@@ -78,16 +82,15 @@ void auton::six_three() {
     chassis.waitUntilDone();
 
     // score 4 blocks in middle goal
-    chassis.turnToPoint(-13.5, 16.5, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-13.5, 16.5, {.voltMin = 60, .exitRange = 1});
-    // intake.move(SCORE);
+    chassis.turnToPoint(-13.5, 13, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-13.5, 13, {.voltMin = 60, .exitRange = 1});
     pros::delay(150);
     intake.move(INTAKE);
     chassis.waitUntilDone();
 
     // score into goal
     chassis.turnToHeading(135, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    // intake.setFrontVoltage(90);
+    intake.setVoltage(90);
     intake.setDirection(OUTTAKE);
 
     // drive forward at auton end
@@ -101,7 +104,6 @@ void auton::six_three() {
     intake.move(OFF);
     chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
     chassis.move(0);
-    toggle_scoring_piston();
   } else {
     // drive to upper center goal
     chassis.move(-30);
