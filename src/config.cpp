@@ -80,12 +80,13 @@ DynamicPID lateralPID{{9, 0, 50}};
 |  7.5  | 0 | 50  | 7    | 0.7 in               | 790 ms        |
 */
 
-DynamicPID angularPID_15{.pid = PID{2.7, 0, 0}, .minThreshold = 0, .maxThreshold = 23};
-DynamicPID angularPID_30{.pid = PID{1.55, 0, 1.0}, .minThreshold = 24, .maxThreshold = 35};
-DynamicPID angularPID_45{.pid = PID{1.35, 0, 2.0}, .minThreshold = 36, .maxThreshold = 55};
-DynamicPID angularPID_60{.pid = PID{1.35, 0, 4.2}, .minThreshold = 56, .maxThreshold = 75};
-DynamicPID angularPID_90{.pid = PID{1.35, 0, 5.75}, .minThreshold = 76, .maxThreshold = 110};
-DynamicPID angularPID_120{.pid = PID{1.4, 0, 8}, .minThreshold = 111, .maxThreshold = 360};
+DynamicPID angularPID_15{.pid = PID{2.5, 0, 0.5}, .minThreshold = 0, .maxThreshold = 23};
+DynamicPID angularPID_30{.pid = PID{1.6, 0, 0.2}, .minThreshold = 24, .maxThreshold = 35};
+DynamicPID angularPID_45{.pid = PID{1.25, 0, 1.8}, .minThreshold = 36, .maxThreshold = 55};
+DynamicPID angularPID_60{.pid = PID{1.18, 0, 4.0}, .minThreshold = 56, .maxThreshold = 75};
+DynamicPID angularPID_90{.pid = PID{1.15, 0, 5.2}, .minThreshold = 76, .maxThreshold = 110};
+DynamicPID angularPID_120{.pid = PID{1.3, 0, 7.0}, .minThreshold = 111, .maxThreshold = 140};
+DynamicPID angularPID_180{.pid = PID{1.15, 0, 6.7}, .minThreshold = 141, .maxThreshold = 360};
 
 PID curvePID{2.5, 0, 10};
 PID swingPID{1.9, 0, 10};
@@ -122,23 +123,24 @@ TrackingWheel leftMotorsTracking{&leftMotors, wheelDiameter, trackWidth / 2, rpm
 TrackingWheel rightMotorsTracking{&rightMotors, wheelDiameter, trackWidth / 2, rpm};
 Odometry drivetrainOdometry{&leftMotorsTracking, &rightMotorsTracking, imu, barc::OdometryType::DRIVETRAIN};
 
-Chassis chassis{leftMotors,
-                rightMotors,
-                trackWidth,
-                wheelDiameter,
-                rpm,
-                twoWheelOdometry,
-                {lateralPID},
-                {angularPID_15, angularPID_30, angularPID_45, angularPID_60, angularPID_90, angularPID_120},
-                curvePID,
-                swingPID,
-                lateralLargeExit,
-                lateralSmallExit,
-                angularLargeExit,
-                angularSmallExit,
-                swingLargeExit,
-                swingSmallExit,
-                slew};
+Chassis chassis{
+    leftMotors,
+    rightMotors,
+    trackWidth,
+    wheelDiameter,
+    rpm,
+    twoWheelOdometry,
+    {lateralPID},
+    {angularPID_15, angularPID_30, angularPID_45, angularPID_60, angularPID_90, angularPID_120, angularPID_180},
+    curvePID,
+    swingPID,
+    lateralLargeExit,
+    lateralSmallExit,
+    angularLargeExit,
+    angularSmallExit,
+    swingLargeExit,
+    swingSmallExit,
+    slew};
 
 #define INTAKE_MOTOR_LEFT 11
 #define INTAKE_MOTOR_RIGHT -12
