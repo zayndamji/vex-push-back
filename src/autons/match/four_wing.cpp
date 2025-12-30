@@ -21,9 +21,9 @@ void auton::four_wing() {
 
   // intake 3-block cluster
   intake.setDirection(INTAKE);
-  chassis.moveToPoint(-22.5, 24.5, {.voltMax = 55, .voltMin = 20, .exitRange = 10}).waitUntilDone();
+  chassis.moveToPoint(-20.5, 23.5, {.voltMax = 50, .voltMin = 20, .exitRange = 10}).waitUntilDone();
   toggle_loader_piston();
-  chassis.moveToPoint(-22.5, 24.5, {.voltMax = 20, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-20.5, 23.5, {.voltMax = 20, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(200);
   toggle_loader_piston();
 
@@ -52,7 +52,7 @@ void auton::four_wing() {
   pros::delay(100);
 
   // wing blocks
-  chassis.move(-60);
+  chassis.move(-80);
   int i = 0;
   while (fabs(chassis.getOdometry().getPose().x) > 16) {
     pros::delay(10);
