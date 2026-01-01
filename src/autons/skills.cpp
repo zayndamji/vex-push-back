@@ -8,11 +8,13 @@ using namespace barc;
 
 void auton::skills() {
   // scoring positions
-  Pose longGoal1 = {21, 48, 270};
-  Pose longGoal2 = {-21, -48, 90};
-  float distanceFromAlignerToCenter = 8;
+  Pose longGoalTopLeft = {-21, 48};
+  Pose longGoalTopRight = {21, 48};
+  Pose longGoalBottomLeft = {-21, -48};
+  Pose longGoalBottomRight = {21, -48};
+  float distanceFromAlignerToCenter = 7.75;
 
-  chassis.getOdometry().setPose({-48 + 7.25f + twoWheelOdometry.getPose().y, 48 - 6.25f - twoWheelOdometry.getPose().x,
+  chassis.getOdometry().setPose({-48 + 8.00f + twoWheelOdometry.getPose().y, 48 - 6.25f - twoWheelOdometry.getPose().x,
                                  90 + twoWheelOdometry.getPose().theta},
                                 false);
 
@@ -63,8 +65,9 @@ void auton::skills() {
   pros::delay(100);
   float curHeading = chassis.getOdometry().getPose(true).theta;
   curHeading = barc::sanitizeAngle(chassis.getOdometry().getPose(true).theta, true);
-  chassis.getOdometry().setPose({longGoal1.x + distanceFromAlignerToCenter * cosf(curHeading - M_PI_2),
-                                 longGoal1.y - distanceFromAlignerToCenter * sinf(curHeading - M_PI_2), curHeading},
+  chassis.getOdometry().setPose({longGoalTopRight.x + distanceFromAlignerToCenter * cosf(curHeading - M_PI_2),
+                                 longGoalTopRight.y - distanceFromAlignerToCenter * sinf(curHeading - M_PI_2),
+                                 curHeading},
                                 true);
   chassis.getOdometry().printPose(false);
 
@@ -107,8 +110,9 @@ void auton::skills() {
   pros::delay(100);
   curHeading = chassis.getOdometry().getPose(true).theta;
   curHeading = barc::sanitizeAngle(chassis.getOdometry().getPose(true).theta, true);
-  chassis.getOdometry().setPose({longGoal1.x + distanceFromAlignerToCenter * cosf(curHeading - M_PI_2),
-                                 longGoal1.y - distanceFromAlignerToCenter * sinf(curHeading - M_PI_2), curHeading},
+  chassis.getOdometry().setPose({longGoalTopRight.x + distanceFromAlignerToCenter * cosf(curHeading - M_PI_2),
+                                 longGoalTopRight.y - distanceFromAlignerToCenter * sinf(curHeading - M_PI_2),
+                                 curHeading},
                                 true);
   chassis.getOdometry().printPose(false);
 
@@ -170,8 +174,9 @@ void auton::skills() {
   pros::delay(100);
   curHeading = chassis.getOdometry().getPose(true).theta;
   curHeading = barc::sanitizeAngle(chassis.getOdometry().getPose(true).theta, true);
-  chassis.getOdometry().setPose({longGoal2.x + distanceFromAlignerToCenter * cosf(curHeading - M_PI_2),
-                                 longGoal2.y - distanceFromAlignerToCenter * sinf(curHeading - M_PI_2), curHeading},
+  chassis.getOdometry().setPose({longGoalBottomLeft.x + distanceFromAlignerToCenter * cosf(curHeading - M_PI_2),
+                                 longGoalBottomLeft.y - distanceFromAlignerToCenter * sinf(curHeading - M_PI_2),
+                                 curHeading},
                                 true);
   chassis.getOdometry().printPose(false);
 
@@ -214,8 +219,9 @@ void auton::skills() {
   pros::delay(100);
   curHeading = chassis.getOdometry().getPose(true).theta;
   curHeading = barc::sanitizeAngle(chassis.getOdometry().getPose(true).theta, true);
-  chassis.getOdometry().setPose({longGoal2.x + distanceFromAlignerToCenter * cosf(curHeading - M_PI_2),
-                                 longGoal2.y - distanceFromAlignerToCenter * sinf(curHeading - M_PI_2), curHeading},
+  chassis.getOdometry().setPose({longGoalBottomLeft.x + distanceFromAlignerToCenter * cosf(curHeading - M_PI_2),
+                                 longGoalBottomLeft.y - distanceFromAlignerToCenter * sinf(curHeading - M_PI_2),
+                                 curHeading},
                                 true);
   chassis.getOdometry().printPose(false);
 
