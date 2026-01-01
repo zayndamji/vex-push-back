@@ -7,12 +7,17 @@
 using namespace barc;
 
 void auton::skills() {
+  // skills can only happen on RED LEFT
+  side = LEFT;
+  color = RED;
+
   // scoring positions
   Pose longGoalTopLeft = {-21, 48};
   Pose longGoalTopRight = {21, 48};
   Pose longGoalBottomLeft = {-21, -48};
   Pose longGoalBottomRight = {21, -48};
   float distanceFromAlignerToCenter = 7.75;
+  float mmDistanceBeforeTurnToGoal = 405.0;
 
   chassis.getOdometry().setPose({-48 + 8.00f + twoWheelOdometry.getPose().y, 48 - 6.25f - twoWheelOdometry.getPose().x,
                                  90 + twoWheelOdometry.getPose().theta},
@@ -25,44 +30,69 @@ void auton::skills() {
   // move to loader
   chassis.moveToPoint(chassis.getOdometry().getPose().x, 44.25, {.voltMax = 70, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
+  chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_loader_piston();
   intake.move(INTAKE);
-  chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  pros::delay(200);
 
   // intake blocks from loader
   chassis.move(55);
   pros::delay(700);
   chassis.move(15);
-  pros::delay(500);
+  pros::delay(1000);
   chassis.move(-20);
   pros::delay(200);
   chassis.move(25);
-  pros::delay(700);
+  pros::delay(500);
 
-  // drive back to other side of long goal
-  chassis.moveToPoint(-24, 33.5, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
-  pros::delay(400);
+  // get ready to go to other side
+  chassis.moveDistance(-12, {.forwards = false, .voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_loader_piston();
-  chassis.waitUntilDone();
+  pros::delay(600);
+  intake.move(OFF);
+  chassis.turnToPoint(-42, 61, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-42, 61, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(270, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
-  chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(28, chassis.getOdometry().getPose().y, {.forwards = false, .voltMin = 10, .exitRange = 1})
+  // go to other side of long goal
+  chassis
+      .moveToPoint(38, chassis.getOdometry().getPose().y,
+                   {.forwards = false, .voltMax = 100, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
-  chassis.turnToPoint(39, 46.5, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(39, 46.5, {.forwards = false, .voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  pros::delay(100);
+  chassis.turnToHeading(0, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+
+  // move to goal Y using distance sensor
+  float diff = frontDistance.get_distance() - mmDistanceBeforeTurnToGoal;
+  while (diff < -5) {
+    if (fabs(diff) < 30) {
+      chassis.move(-10);
+    } else {
+      chassis.move(-25);
+    }
+    pros::delay(10);
+    diff = frontDistance.get_distance() - mmDistanceBeforeTurnToGoal;
+  }
+  chassis.move(0);
 
   // turn towards goal and score
-  pros::delay(300);
-  chassis.turnToHeading(90, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  pros::delay(100);
+  chassis.turnToHeading(90, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.move(-50);
+  pros::delay(500);
+  intake.move(INTAKE);
+  arm.score(70);
+  chassis.move(-15);
   pros::delay(700);
-  //   intake.setDirection(SCORE);
-  chassis.move(-20);
-  pros::delay(2000);
+  arm.setTargetPosition(DOWN);
+  pros::delay(500);
+  arm.score(127);
+  pros::delay(600);
 
   // reset position
   chassis.move(0);
-  pros::delay(100);
+  pros::delay(200);
+  chassis.getOdometry().printPose(false);
   float curHeading = chassis.getOdometry().getPose(true).theta;
   curHeading = barc::sanitizeAngle(chassis.getOdometry().getPose(true).theta, true);
   chassis.getOdometry().setPose({longGoalTopRight.x + distanceFromAlignerToCenter * cosf(curHeading - M_PI_2),
@@ -77,37 +107,42 @@ void auton::skills() {
 
   // move to loader
   intake.move(INTAKE);
-  toggle_loader_piston();
-  chassis.moveToPoint(46, 48, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(47, 50, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(90, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  toggle_loader_piston();
+  pros::delay(200);
 
   // intake blocks from loader
   chassis.move(55);
   pros::delay(700);
   chassis.move(15);
-  pros::delay(500);
+  pros::delay(1000);
   chassis.move(-20);
   pros::delay(200);
   chassis.move(25);
-  pros::delay(700);
+  pros::delay(500);
 
-  // drive back to other side of long goal
-  chassis.moveToPoint(39, 48, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
-  pros::delay(400);
+  // drive back to goal
+  chassis.moveToPoint(36, 50, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_loader_piston();
-  chassis.waitUntilDone();
+  chassis.turnToHeading(90, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  pros::delay(200);
 
   // turn towards goal and score
-  chassis.turnToHeading(90, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.move(-50);
+  pros::delay(500);
+  arm.score(60);
+  chassis.move(-15);
   pros::delay(700);
-  //   intake.setDirection(SCORE);
-  chassis.move(-20);
-  pros::delay(2000);
+  arm.setTargetPosition(DOWN);
+  pros::delay(500);
+  arm.score(127);
+  pros::delay(500);
 
   // reset position
   chassis.move(0);
-  pros::delay(100);
+  pros::delay(200);
+  chassis.getOdometry().printPose(false);
   curHeading = chassis.getOdometry().getPose(true).theta;
   curHeading = barc::sanitizeAngle(chassis.getOdometry().getPose(true).theta, true);
   chassis.getOdometry().setPose({longGoalTopRight.x + distanceFromAlignerToCenter * cosf(curHeading - M_PI_2),
@@ -123,6 +158,8 @@ void auton::skills() {
   pros::delay(100);
   chassis.move(-25);
   pros::delay(350);
+
+  return;
 
   //
   // PART C: LOADER 3

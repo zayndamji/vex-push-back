@@ -194,8 +194,6 @@ void autonomous() {
     side = AutonSide::LEFT;
     auton::solo_awp();
   } else if (autonType == SKILLS) {
-    side = AutonSide::LEFT;
-    color = RED;
     auton::skills();
   }
 

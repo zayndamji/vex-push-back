@@ -51,5 +51,3 @@ void toggle_wing_piston(bool enabled);
 extern bool wing_piston_enabled;
 
 extern pros::Distance frontDistance;
-extern pros::Distance rightFrontDistance;
-extern pros::Distance rightBackDistance;
