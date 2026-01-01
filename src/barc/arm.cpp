@@ -42,12 +42,19 @@ void Arm::setGoalScorePosition(GoalScorePosition goalScorePosition) {
 GoalScorePosition Arm::getGoalScorePosition() { return goalScorePosition; }
 
 void Arm::score() {
+  if (goalScorePosition == LONG_GOAL)
+    score(110);
+  else
+    score(60);
+}
+
+void Arm::score(int armSpeed) {
   if (goalScorePosition == LONG_GOAL) {
     setTargetPosition(halfScore ? HALF_LONG : LONG);
-    setArmSpeed(110);
+    setArmSpeed(armSpeed);
   } else if (goalScorePosition == MIDDLE_GOAL) {
     setTargetPosition(halfScore ? HALF_MIDDLE : MIDDLE);
-    setArmSpeed(60);
+    setArmSpeed(armSpeed);
   }
 }
 

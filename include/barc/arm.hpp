@@ -39,8 +39,8 @@ public:
   void setAutoArmEnabled(bool enabled);
   bool getAutoArmEnabled();
 
-  // user control functions
   void score();
+  void score(int armSpeed);
 
 private:
   pros::Motor &motor;
