@@ -38,12 +38,21 @@ void auton::seven_wing() {
   chassis.move(65);
   pros::delay(625);
   chassis.move(15);
-  pros::delay(0);
+  if (side == LEFT) {
+    pros::delay(0);
+  } else {
+    pros::delay(200);
+  }
 
   // drive back to goal
-  chassis.moveToPoint(-36, 48, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  if (side == LEFT) {
+    chassis.moveToPoint(-36, 48, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  } else {
+    chassis.moveToPoint(-36, 48.5, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  }
   toggle_loader_piston();
-  chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  pros::delay(300);
+  chassis.turnToHeading(270, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // score blocks in the goal
   chassis.move(-60);
@@ -53,12 +62,23 @@ void auton::seven_wing() {
   pros::delay(600);
 
   // get ready to wing
-  chassis.move(40);
-  pros::delay(200);
-  chassis.moveToPoint(-36, 38, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.turnToHeading(270, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.move(0);
-  pros::delay(100);
+  if (side == LEFT) {
+    chassis.move(40);
+    pros::delay(200);
+    chassis.moveToPoint(-36, 38, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToHeading(270, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.move(0);
+    pros::delay(100);
+  } else {
+    chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+    toggle_wing_piston();
+    chassis.turnToPoint(-30, 57.25, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-30, 57.25, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.move(0);
+    pros::delay(100);
+    chassis.turnToHeading(270, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    toggle_wing_piston();
+  }
 
   // outtake extra blocks
   intake.setDirection(OUTTAKE);

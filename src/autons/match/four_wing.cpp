@@ -28,15 +28,20 @@ void auton::four_wing() {
   toggle_loader_piston();
 
   // drive to loader
-  chassis.turnToPoint(-38, 47.25, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-38, 47.25, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  if (side == LEFT) {
+    chassis.turnToPoint(-38, 47.25, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-38, 47.25, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  } else {
+    chassis.turnToPoint(-38, 48, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-38, 48, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  }
   pros::delay(100);
   chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(100);
 
   // drive back to goal
   chassis.move(-60);
-  pros::delay(300);
+  pros::delay(400);
 
   // score blocks in the goal
   chassis.move(-20);
@@ -44,12 +49,21 @@ void auton::four_wing() {
   pros::delay(600);
 
   // get ready to wing
-  chassis.move(40);
-  pros::delay(200);
-  chassis.moveToPoint(-36, 38.25, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.turnToHeading(270, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.move(0);
-  pros::delay(100);
+  if (side == LEFT) {
+    chassis.move(40);
+    pros::delay(200);
+    chassis.moveToPoint(-36, 38.25, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToHeading(270, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  } else {
+    chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+    toggle_wing_piston();
+    chassis.turnToPoint(-30, 57.25, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-30, 57.25, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.move(0);
+    pros::delay(100);
+    chassis.turnToHeading(270, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    toggle_wing_piston();
+  }
 
   // wing blocks
   chassis.move(-80);
