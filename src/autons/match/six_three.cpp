@@ -33,13 +33,13 @@ void auton::six_three() {
   // intake 2 center blocks
   chassis.moveToPoint(-8, 43, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   // toggle_loader_piston();
-  chassis.moveDistance(3, {.voltMin = 10, .exitRange = 1, .timeout = 500}).waitUntilDone();
+  // chassis.moveDistance(3, {.voltMin = 10, .exitRange = 1, .timeout = 500}).waitUntilDone();
   pros::delay(400);
 
   // align to goal
   chassis.moveToPoint(-24, 34, {.forwards = false, .voltMin = 60, .exitRange = 1}).waitUntilDone();
-  chassis.turnToPoint(-34.5, 47.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-34.5, 47.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-34.5, 48.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-34.5, 48.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(100);
   chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(100);
@@ -54,7 +54,7 @@ void auton::six_three() {
   pros::delay(600);
 
   // drive to loader
-  chassis.moveToPoint(-46, 47.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-46, 48, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_loader_piston();
   pros::delay(100);
   chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -76,21 +76,21 @@ void auton::six_three() {
     chassis.move(-50);
     pros::delay(350);
     intake.setDirection(INTAKE);
-    chassis.moveToPoint(-21.5, 24, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
+    chassis.moveToPoint(-24, 24, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
     pros::delay(500);
     toggle_loader_piston();
     chassis.waitUntilDone();
 
     // score 4 blocks in middle goal
-    chassis.turnToPoint(-13.5, 13, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-13.5, 13, {.voltMin = 60, .exitRange = 1});
+    chassis.turnToPoint(-16, 15, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-16, 15, {.voltMin = 60, .exitRange = 1});
     pros::delay(150);
     intake.move(INTAKE);
     chassis.waitUntilDone();
 
     // score into goal
     chassis.turnToHeading(135, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    intake.setVoltage(90);
+    intake.setVoltage(60);
     intake.setDirection(OUTTAKE);
 
     // drive forward at auton end
