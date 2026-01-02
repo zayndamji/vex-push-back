@@ -50,10 +50,14 @@ void auton::four_wing() {
 
   // get ready to wing
   if (side == LEFT) {
-    chassis.move(40);
-    pros::delay(200);
-    chassis.moveToPoint(-36, 38.25, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+    toggle_wing_piston();
+    chassis.turnToPoint(-30, 38.75, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-30, 38.75, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.move(0);
+    pros::delay(100);
     chassis.turnToHeading(270, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    toggle_wing_piston();
   } else {
     chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
     toggle_wing_piston();
