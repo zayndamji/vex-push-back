@@ -37,7 +37,12 @@ void auton::six_three() {
   pros::delay(400);
 
   // align to goal
-  chassis.moveToPoint(-24, 34, {.forwards = false, .voltMin = 60, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-24, 34, {.forwards = false, .voltMin = 60, .exitRange = 1});
+  intake.setVoltage(80);
+  chassis.waitUntilDistance(10);
+  intake.setDirection(OFF);
+  intake.setVoltage(127);
+  chassis.waitUntilDone();
   chassis.turnToPoint(-34.5, 48.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-34.5, 48.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(100);
@@ -66,7 +71,7 @@ void auton::six_three() {
   pros::delay(600);
   chassis.move(0);
   if (side == LEFT) {
-    pros::delay(150);
+    pros::delay(200);
   } else {
     pros::delay(250);
   }
@@ -124,12 +129,12 @@ void auton::six_three() {
     arm.score();
 
     // drive forward at auton end
-    while ((overallStopwatch.get() / 1000.0) < 14.7) {
+    while ((overallStopwatch.get() / 1000.0) < 14.75) {
       pros::delay(10);
     }
 
     chassis.move(127);
-    pros::delay(300);
+    pros::delay(250);
 
     intake.move(OFF);
     chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
