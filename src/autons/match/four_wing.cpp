@@ -2,6 +2,7 @@
 #include "barc/intake.hpp"
 #include "config.hpp"
 #include "pros/device.hpp"
+#include "pros/motors.h"
 #include "pros/rtos.hpp"
 
 using namespace barc;
@@ -18,6 +19,7 @@ void auton::four_wing() {
   }
 
   arm.setGoalScorePosition(LONG_GOAL);
+  toggle_wing_piston();
 
   // intake 3-block cluster
   intake.setDirection(INTAKE);
@@ -51,16 +53,14 @@ void auton::four_wing() {
   // get ready to wing
   if (side == LEFT) {
     chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    toggle_wing_piston();
-    chassis.turnToPoint(-30, 38.75, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-30, 38.75, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-30, 39, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-30, 39, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.move(0);
     pros::delay(100);
     chassis.turnToHeading(270, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     toggle_wing_piston();
   } else {
     chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    toggle_wing_piston();
     chassis.turnToPoint(-30, 57.25, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.moveToPoint(-30, 57.25, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.move(0);
@@ -78,15 +78,21 @@ void auton::four_wing() {
   }
   logMessage(DEBUG, "Within 16 inches after %d ms.\n", (i * 10 + 100));
   chassis.move(0, -20);
+  // chassis.move(0);
+  // pros::delay(300);
+
+  // // lock robot
+  // chassis.move(127, -30);
+  // pros::delay(500);
+  // chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
+  // chassis.move(0);
 
   // wait until almost end of auton
-  while ((overallStopwatch.get() / 1000.0) < 14.9) {
+  while ((overallStopwatch.get() / 1000.0) < 15) {
     pros::delay(10);
   }
 
-  chassis.move(30);
-  pros::delay(100);
-
   intake.move(OFF);
+  chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
   chassis.move(0);
 }
