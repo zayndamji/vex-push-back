@@ -83,8 +83,8 @@ void auton::seven_wing() {
   }
 
   // outtake extra blocks
-  intake.setDirection(OUTTAKE);
-  arm.score();
+  // intake.setDirection(OUTTAKE);
+  // arm.score();
 
   // wing blocks
   chassis.move(-80);
