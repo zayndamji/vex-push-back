@@ -136,6 +136,9 @@ private:
   void chooseAngularPID(Movement &movement);
 
   float distanceTraveled = 0;
+
+  float throttleDeadzone = 10;
+  float turnDeadzone = 20;
 };
 
 } // namespace barc

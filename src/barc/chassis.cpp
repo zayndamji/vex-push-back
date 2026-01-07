@@ -764,7 +764,18 @@ void Chassis::swingToHeadingInternal(Movement movement) {
   logMessage(DEBUG, "Actual location: %f, %f, %f\n", pose.x, pose.y, pose.theta);
 }
 
-void Chassis::arcade(int throttle, int turn) { move(throttle + turn, throttle - turn); }
+void Chassis::arcade(int throttle, int turn) {
+  // vertical/throttle deadzone
+  if (fabs(throttle) < throttleDeadzone) {
+    throttle = 0;
+  } 
+  // horizontal/turn deadzone
+  if (fabs(turn) < turnDeadzone) {
+    turn = 0;
+  }
+  
+  move(throttle + turn, throttle - turn); 
+}
 
 void Chassis::choosePID(Movement &movement) {
   chooseLateralPID(movement);
