@@ -31,7 +31,7 @@ void auton::solo_awp() {
   pros::delay(100);
 
   // drive back to goal
-  chassis.moveToPoint(-36, -49, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-34, -49, {.forwards = false, .voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
   toggle_loader_piston();
   chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
 
@@ -67,7 +67,7 @@ void auton::solo_awp() {
 
   // score middle goal
   chassis.turnToPoint(-12, 11.75, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-12, 11.75, {.forwards = false, .voltMin = 60, .exitRange = 1});
+  chassis.moveToPoint(-12, 11.75, {.forwards = false, .voltMin = 60, .exitRange = 1, .timeout = 1000});
   chassis.waitUntilDistance(7);
   arm.setGoalScorePosition(MIDDLE_GOAL);
   chassis.waitUntilDone();
@@ -76,7 +76,7 @@ void auton::solo_awp() {
   pros::delay(700);
 
   // drive to loader
-  chassis.moveToPoint(-50, 46, {.voltMax = 100, .voltMin = 10, .exitRange = 1});
+  chassis.moveToPoint(-50, 45, {.voltMax = 100, .voltMin = 10, .exitRange = 1});
   chassis.waitUntilDistance(5);
   arm.setHalfScore(false);
   arm.setTargetPosition(DOWN);
@@ -84,7 +84,7 @@ void auton::solo_awp() {
   intake.setDirection(INTAKE);
   chassis.waitUntilDone();
   pros::delay(200);
-  chassis.turnToHeading(272, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(270, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_loader_piston();
   pros::delay(200);
 
@@ -96,9 +96,9 @@ void auton::solo_awp() {
   pros::delay(200);
 
   // drive back to goal
-  chassis.moveToPoint(-36, 48, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-34, 47, {.forwards = false, .voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
   toggle_loader_piston();
-  chassis.turnToHeading(268, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(270, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // score blocks in the goal
   chassis.move(-60);

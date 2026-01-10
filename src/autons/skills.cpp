@@ -19,7 +19,7 @@ void auton::skills() {
   Pose longGoalBottomRight = {21, -48};
   float distanceFromAlignerToCenter = 7.75;
   float mmDistanceBeforeTurnToGoal = 420.0;
-  float mmDistanceBeforeTurnToLoader = 575.0;
+  float mmDistanceBeforeTurnToLoader = 550.0;
   float mmDistanceBeforePark = 200.0;
 
   chassis.getOdometry().setPose({-48 + 8.00f + twoWheelOdometry.getPose().y, 48 - 6.25f - twoWheelOdometry.getPose().x,
@@ -87,7 +87,7 @@ void auton::skills() {
   pros::delay(500);
   intake.setVoltage(127);
   intake.move(INTAKE);
-  arm.score(70);
+  arm.score(75);
   chassis.move(-15);
   pros::delay(1200);
   arm.setTargetPosition(DOWN);
@@ -164,16 +164,18 @@ void auton::skills() {
 
   // drive to third loader
   arm.setTargetPosition(DOWN);
+  intake.setDirection(OUTTAKE);
   chassis.moveDistance(12, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  intake.setDirection(INTAKE);
-  chassis.turnToPoint(45, -12, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(45, -12, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  // intake.setDirection(INTAKE);
+  chassis.turnToPoint(42.5, -12, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(42.5, -12, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(100);
-  chassis.moveToPoint(52, -32, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(49.5, -32, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // move to loader Y using distance sensor
+  intake.setDirection(INTAKE);
   pros::delay(100);
-  chassis.turnToHeading(177.5, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(178.5, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   diff = frontDistance.get_distance() - mmDistanceBeforeTurnToLoader;
   while (diff > 5) {
     if (fabs(diff) < 40) {
@@ -221,6 +223,7 @@ void auton::skills() {
   chassis.turnToHeading(180, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // move to goal Y using distance sensor
+  mmDistanceBeforeTurnToGoal -= 20;
   diff = frontDistance.get_distance() - mmDistanceBeforeTurnToGoal;
   while (diff < -5) {
     if (fabs(diff) < 30) {
@@ -267,7 +270,7 @@ void auton::skills() {
   // move to loader
   arm.setTargetPosition(DOWN);
   intake.move(INTAKE);
-  chassis.moveToPoint(-47, -48.5, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-47, -47.5, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_loader_piston();
   pros::delay(200);
@@ -322,16 +325,16 @@ void auton::skills() {
   chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   intake.setVoltage(127);
   intake.setDirection(INTAKE);
-  chassis.turnToPoint(-24, -22, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-24, -22, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-23.75, -22, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-23.75, -22, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // second middle cluster
-  chassis.turnToPoint(-25, 24, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-25, 24, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-23.5, 24, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-23.5, 24, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // move to center goal
-  chassis.turnToPoint(-13, 13, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-13, 13, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1, .timeout = 1000})
+  chassis.turnToPoint(-11, 12, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-11, 12, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1, .timeout = 1000})
       .waitUntilDone();
 
   // turn and score
@@ -362,15 +365,17 @@ void auton::skills() {
   }
   chassis.move(0);
 
-  chassis.turnToHeading(185, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(190, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // park
   intake.setDirection(OUTTAKE);
   chassis.move(80);
-  pros::delay(1200);
+  pros::delay(1000);
 
   // move back slightly
   chassis.move(0);
+  pros::delay(100);
+  chassis.move(-10);
   pros::delay(100);
 
   // off
