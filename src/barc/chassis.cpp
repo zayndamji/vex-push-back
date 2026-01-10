@@ -766,15 +766,15 @@ void Chassis::swingToHeadingInternal(Movement movement) {
 
 void Chassis::arcade(int throttle, int turn) {
   // vertical/throttle deadzone
-  if (fabs(throttle) < throttleDeadzone) {
+  if (abs(throttle) < throttleDeadzone) {
     throttle = 0;
-  } 
+  }
   // horizontal/turn deadzone
-  if (fabs(turn) < turnDeadzone) {
+  if (abs(turn) < turnDeadzone) {
     turn = 0;
   }
-  
-  move(throttle + turn, throttle - turn); 
+
+  move(throttle + turn, throttle - turn);
 }
 
 void Chassis::choosePID(Movement &movement) {

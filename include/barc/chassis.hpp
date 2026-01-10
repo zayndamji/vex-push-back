@@ -137,8 +137,8 @@ private:
 
   float distanceTraveled = 0;
 
-  float throttleDeadzone = 10;
-  float turnDeadzone = 20;
+  float throttleDeadzone = 0;
+  float turnDeadzone = 10;
 };
 
 } // namespace barc
