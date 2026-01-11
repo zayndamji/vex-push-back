@@ -41,7 +41,7 @@ void auton::solo_awp() {
   chassis.move(-60);
   pros::delay(400);
   chassis.move(-15);
-  arm.score();
+  arm.score(127);
   pros::delay(600);
   intake.setDirection(OUTTAKE);
   arm.setHalfScore(true);
@@ -49,20 +49,21 @@ void auton::solo_awp() {
 
   // intake 3-block cluster
   chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.turnToPoint(-24, -23, {.voltMin = 10, .exitRange = 3}).waitUntilDone();
   arm.setHalfScore(false);
   arm.setTargetPosition(DOWN);
+  chassis.turnToPoint(-24.25, -23, {.voltMin = 10, .exitRange = 3}).waitUntilDone();
   intake.setDirection(INTAKE);
-  chassis.moveToPoint(-24, -23, {.voltMax = 80, .voltMin = 30, .exitRange = 12}).waitUntilDone();
+  chassis.moveToPoint(-24.25, -23, {.voltMax = 90, .voltMin = 30, .exitRange = 12}).waitUntilDone();
+  intake.setDirection(INTAKE);
   toggle_loader_piston();
-  chassis.moveToPoint(-24, -23, {.voltMax = 30, .voltMin = 10, .exitRange = 3}).waitUntilDone();
+  chassis.moveToPoint(-24.25, -23, {.voltMax = 30, .voltMin = 10, .exitRange = 3}).waitUntilDone();
   toggle_loader_piston();
 
   // intake 3-block cluster
-  chassis.moveToPoint(-24, 26, {.voltMax = 80, .voltMin = 25, .exitRange = 17}).waitUntilDone();
+  chassis.moveToPoint(-24, 26, {.voltMax = 90, .voltMin = 30, .exitRange = 17}).waitUntilDone();
   toggle_loader_piston();
-  chassis.moveToPoint(-24, 26, {.voltMax = 25, .voltMin = 10, .exitRange = 2}).waitUntilDone();
-  pros::delay(200);
+  chassis.moveToPoint(-24, 26, {.voltMax = 30, .voltMin = 10, .exitRange = 2, .timeout = 1400}).waitUntilDone();
+  pros::delay(100);
   toggle_loader_piston();
 
   // score middle goal
@@ -83,7 +84,7 @@ void auton::solo_awp() {
   arm.setGoalScorePosition(LONG_GOAL);
   intake.setDirection(INTAKE);
   chassis.waitUntilDone();
-  pros::delay(200);
+  intake.setDirection(INTAKE);
   chassis.turnToHeading(270, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_loader_piston();
   pros::delay(200);
@@ -104,11 +105,14 @@ void auton::solo_awp() {
   chassis.move(-60);
   pros::delay(400);
   chassis.move(-15);
-  arm.score();
+  arm.score(127);
 
-  while ((overallStopwatch.get() / 1000.0) < 15) {
+  while ((overallStopwatch.get() / 1000.0) < 14.9) {
     pros::delay(10);
   }
+
+  chassis.move(40);
+  pros::delay(100);
 
   arm.setTargetPosition(DOWN);
   intake.move(OFF);
