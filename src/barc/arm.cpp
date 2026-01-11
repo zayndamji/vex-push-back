@@ -106,13 +106,19 @@ void Arm::moveArmToPosition() {
     intake.setDirection(INTAKE);
   }
 
+  // step 3: outtake if arm is above INTAKE_STOP position
+
+  if (actualRotation > armPositions[INTAKE_STOP]) {
+    intake.setDirection(OUTTAKE);
+  }
+
   // step 3: bring arm to DOWN if it is stuck
 
-  if (armPosition != DOWN && actualRotation > armPositions[INTAKE_STOP] && intake.getVelocity() < 5) {
-    printf("Warning, intake stuck at %lf velocity, bringing arm down from %lf deg\n", intake.getVelocity(),
-           actualRotation);
-    armPosition = DOWN;
-  }
+  // if (armPosition != DOWN && actualRotation > armPositions[INTAKE_STOP] && intake.getVelocity() < 5) {
+  //   printf("Warning, intake stuck at %lf velocity, bringing arm down from %lf deg\n", intake.getVelocity(),
+  //          actualRotation);
+  //   armPosition = DOWN;
+  // }
 
   // step 4: physically move arm to target position
 
