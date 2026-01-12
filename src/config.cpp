@@ -12,10 +12,10 @@
 AllianceColor color = barc::RED;
 
 // side of field to run auton (can be changed on brain)
-AutonSide side = barc::LEFT;
+AutonSide side = barc::RIGHT;
 
 // auton program to run by default (can be changed on brain)
-AutonType autonType = barc::SOLO_AWP;
+AutonType autonType = barc::SEVEN_WING;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
@@ -92,6 +92,8 @@ PID curvePID{2.5, 0, 10};
 PID swingPID{1.9, 0, 10};
 
 // when to exit in turning movements
+
+// 1 200, 3 500
 
 ExitCondition angularSmallExit{
     2,   // small error range, in degrees

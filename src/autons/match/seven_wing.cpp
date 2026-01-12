@@ -20,14 +20,14 @@ void auton::seven_wing() {
 
   // intake 3-block cluster
   intake.setDirection(INTAKE);
-  chassis.moveToPoint(-20.5, 23.5, {.voltMax = 50, .voltMin = 20, .exitRange = 10}).waitUntilDone();
+  chassis.moveToPoint(-20.5, 23.5, {.voltMax = 70, .voltMin = 25, .exitRange = 10}).waitUntilDone();
   toggle_loader_piston();
-  chassis.moveToPoint(-20.5, 23.5, {.voltMax = 20, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-20.5, 23.5, {.voltMax = 25, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(200);
   toggle_loader_piston();
 
   // drive to loader
-  chassis.moveToPoint(-50.5, 45, {.voltMax = 100, .voltMin = 10, .exitRange = 1});
+  chassis.moveToPoint(-50, 46.25, {.voltMax = 100, .voltMin = 10, .exitRange = 1});
   chassis.waitUntilDistance(19);
   toggle_loader_piston();
   chassis.waitUntilDone();
@@ -48,16 +48,17 @@ void auton::seven_wing() {
   if (side == LEFT) {
     chassis.moveToPoint(-36, 48, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
-    chassis.moveToPoint(-36, 48.5, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-36, 49.5, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
   toggle_loader_piston();
-  pros::delay(300);
+  pros::delay(200);
   chassis.turnToHeading(270, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // score blocks in the goal
   chassis.move(-60);
-  pros::delay(400);
+  pros::delay(500);
   chassis.move(-15);
+  pros::delay(250);
   arm.score();
   pros::delay(600);
 
