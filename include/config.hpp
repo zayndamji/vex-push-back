@@ -45,7 +45,8 @@ void toggle_loader_piston();
 void toggle_loader_piston(bool enabled);
 extern bool loader_piston_enabled;
 
-extern pros::adi::Pneumatics wingPiston;
+extern pros::adi::Pneumatics wingPiston1;
+extern pros::adi::Pneumatics wingPiston2;
 void toggle_wing_piston();
 void toggle_wing_piston(bool enabled);
 extern bool wing_piston_enabled;
