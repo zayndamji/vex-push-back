@@ -102,7 +102,7 @@ void Arm::moveArmToPosition() {
 
   // step 2: bring hood up if arm is moving to score
 
-  if (actualRotation > armPositions[DOWN] + 10) {
+  if (actualRotation > armPositions[DOWN] + 4) {
     toggle_hood_piston(true);
   } else {
     toggle_hood_piston(false);
