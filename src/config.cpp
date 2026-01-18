@@ -214,4 +214,22 @@ void toggle_wing_piston(bool enabled) {
   logMessage(barc::DEBUG, "Wing piston set to %d.\n", enabled);
 }
 
+#define HOOD_PISTON_PORT 'D'
+
+pros::adi::Pneumatics hoodPiston{HOOD_PISTON_PORT, false};
+
+bool hood_piston_enabled = false;
+
+void toggle_hood_piston() { toggle_hood_piston(!hood_piston_enabled); }
+
+void toggle_hood_piston(bool enabled) {
+  if (hood_piston_enabled == enabled) {
+    return;
+  }
+
+  hood_piston_enabled = enabled;
+  hoodPiston.set_value(enabled);
+  logMessage(barc::DEBUG, "Hood piston set to %d.\n", enabled);
+}
+
 pros::Distance frontDistance{17};

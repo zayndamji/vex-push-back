@@ -50,4 +50,9 @@ void toggle_wing_piston();
 void toggle_wing_piston(bool enabled);
 extern bool wing_piston_enabled;
 
+extern pros::adi::Pneumatics hoodPiston;
+void toggle_hood_piston();
+void toggle_hood_piston(bool enabled);
+extern bool hood_piston_enabled;
+
 extern pros::Distance frontDistance;

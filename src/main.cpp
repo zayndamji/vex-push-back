@@ -255,6 +255,7 @@ void opcontrol() {
     }
 
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+      toggle_hood_piston(true);
       arm.setAutoArmEnabled(false);
       arm.setTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
                                    // essentially readies the arm to go down when R1 is released
@@ -267,6 +268,7 @@ void opcontrol() {
     }
 
     else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+      toggle_hood_piston(true);
       arm.setAutoArmEnabled(false);
       arm.setTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
                                    // essentially readies the arm to go down when R1 is released

@@ -100,19 +100,27 @@ void Arm::moveArmToPosition() {
     }
   }
 
-  // step 2: run intake if aiming for position above DOWN and is below the INTAKE_STOP position
+  // step 2: bring hood up if arm is moving to score
+
+  if (actualRotation > armPositions[DOWN] + 10) {
+    toggle_hood_piston(true);
+  } else {
+    toggle_hood_piston(false);
+  }
+
+  // step 3: run intake if aiming for position above DOWN and is below the INTAKE_STOP position
 
   if (armPosition != DOWN && actualRotation < armPositions[INTAKE_STOP]) {
     intake.setDirection(INTAKE);
   }
 
-  // step 3: outtake if arm is above INTAKE_STOP position
+  // step 4: outtake if arm is above INTAKE_STOP position
 
   if (actualRotation > armPositions[INTAKE_STOP]) {
     intake.setDirection(OUTTAKE);
   }
 
-  // step 3: bring arm to DOWN if it is stuck
+  // step 5: bring arm to DOWN if it is stuck
 
   // if (armPosition != DOWN && actualRotation > armPositions[INTAKE_STOP] && intake.getVelocity() < 5) {
   //   printf("Warning, intake stuck at %lf velocity, bringing arm down from %lf deg\n", intake.getVelocity(),
@@ -120,7 +128,7 @@ void Arm::moveArmToPosition() {
   //   armPosition = DOWN;
   // }
 
-  // step 4: physically move arm to target position
+  // step 6: physically move arm to target position
 
   double currentPosition = rotation.get_position() / 100.0;
   double aimedPosition = armPositions[armPosition];
