@@ -104,7 +104,7 @@ void barc::test::turnToHeading(Chassis &chassis, Odometry &odometry) {
   auto headings = headings_180deg; // set this to test a specific set of headings
 
   for (int heading : headings) {
-    chassis.turnToHeading(heading, {.exitRange = 1, .direction = AngularDirection::CW_CLOCKWISE}).waitUntilDone();
+    chassis.turnToHeading(heading, {}).waitUntilDone();
     pros::delay(1000);
     chassis.getOdometry().printPose();
     printf("\n\n");

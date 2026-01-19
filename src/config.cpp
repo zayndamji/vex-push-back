@@ -12,7 +12,7 @@
 AllianceColor color = barc::RED;
 
 // side of field to run auton (can be changed on brain)
-AutonSide side = barc::RIGHT;
+AutonSide side = barc::LEFT;
 
 // auton program to run by default (can be changed on brain)
 AutonType autonType = barc::SEVEN_WING;
@@ -82,13 +82,13 @@ DynamicPID lateralPID{{9, 0, 50}};
 |  7.5  | 0 | 50  | 7    | 0.7 in               | 790 ms        |
 */
 
-DynamicPID angularPID_15{.pid = PID{2.5, 0, 0.5}, .minThreshold = 0, .maxThreshold = 23};
-DynamicPID angularPID_30{.pid = PID{1.6, 0, 0.2}, .minThreshold = 24, .maxThreshold = 35};
-DynamicPID angularPID_45{.pid = PID{1.25, 0, 1.8}, .minThreshold = 36, .maxThreshold = 55};
-DynamicPID angularPID_60{.pid = PID{1.18, 0, 4.0}, .minThreshold = 56, .maxThreshold = 75};
-DynamicPID angularPID_90{.pid = PID{1.15, 0, 5.2}, .minThreshold = 76, .maxThreshold = 110};
-DynamicPID angularPID_120{.pid = PID{1.3, 0, 7.0}, .minThreshold = 111, .maxThreshold = 140};
-DynamicPID angularPID_180{.pid = PID{1.15, 0, 6.7}, .minThreshold = 141, .maxThreshold = 360};
+DynamicPID angularPID_15{.pid = PID{2.5, 0, 2.5}, .minThreshold = 0, .maxThreshold = 23};
+DynamicPID angularPID_30{.pid = PID{1.6, 0, 3.0}, .minThreshold = 24, .maxThreshold = 35};
+DynamicPID angularPID_45{.pid = PID{1.4, 0, 5.25}, .minThreshold = 36, .maxThreshold = 55};
+DynamicPID angularPID_60{.pid = PID{1.45, 0, 7.25}, .minThreshold = 56, .maxThreshold = 75};
+DynamicPID angularPID_90{.pid = PID{1.5, 0, 8.5}, .minThreshold = 76, .maxThreshold = 110};
+DynamicPID angularPID_120{.pid = PID{1.6, 0, 10.5}, .minThreshold = 111, .maxThreshold = 140};
+DynamicPID angularPID_180{.pid = PID{1.6, 0, 11.5}, .minThreshold = 141, .maxThreshold = 360};
 
 PID curvePID{2.5, 0, 10};
 PID swingPID{1.9, 0, 10};
@@ -98,12 +98,12 @@ PID swingPID{1.9, 0, 10};
 // 1 200, 3 500
 
 ExitCondition angularSmallExit{
-    2,   // small error range, in degrees
-    200, // small error range timeout, in milliseconds
+    1,  // small error range, in degrees
+    50, // small error range timeout, in milliseconds
 };
 ExitCondition angularLargeExit{
-    10, // large error range, in degrees
-    300 // large error range timeout, in milliseconds
+    3,  // large error range, in degrees
+    200 // large error range timeout, in milliseconds
 };
 
 // when to exit in forward/backward/curve movements
