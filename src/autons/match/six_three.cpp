@@ -51,8 +51,8 @@ void auton::six_three() {
     chassis.turnToPoint(-37, 47, {.exitRange = 1}).waitUntilDone();
     chassis.moveToPoint(-37, 47, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
-    chassis.turnToPoint(-37, 48.5, {.exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-37, 48.5, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-37, 47, {.exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-37, 47, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
   chassis.turnToHeading(270).waitUntilDone();
 
@@ -91,7 +91,7 @@ void auton::six_three() {
   if (side == RIGHT) {
     // move to middle
     chassis.move(-50);
-    pros::delay(350);
+    pros::delay(200);
     intake.setDirection(INTAKE);
     chassis.moveToPoint(-24, 24, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
     pros::delay(500);
@@ -99,13 +99,13 @@ void auton::six_three() {
     chassis.waitUntilDone();
 
     // score 4 blocks in middle goal
-    chassis.turnToPoint(-15.75, 14.75, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-15.75, 14.75, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-16.5, 14.75).waitUntilDone();
+    chassis.moveToPoint(-16.5, 14.75, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
     // score into goal
     intake.setVoltage(50);
     intake.setDirection(OUTTAKE);
-    chassis.turnToHeading(135, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToHeading(135).waitUntilDone();
 
     chassis.move(0);
     pros::delay(300);
@@ -114,15 +114,12 @@ void auton::six_three() {
     chassis.move(-10);
     pros::delay(500);
 
-    // chassis.turnToPoint(-30, 37.25, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-30, 37.25, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.move(0);
-    pros::delay(100);
-    chassis.turnToHeading(90, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-34, 32, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToHeading(265).waitUntilDone();
     toggle_wing_piston();
 
-    chassis.moveDistance(18, {.voltMin = 10, .exitRange = 2}).waitUntilDone();
-    chassis.turnToHeading(150, {.voltMin = 10, .exitRange = 1, .timeout = 800}).waitUntilDone();
+    chassis.moveDistance(-24, {.forwards = false, .voltMin = 10, .exitRange = 2}).waitUntilDone();
+    // chassis.turnToHeading(150, {.voltMin = 10, .exitRange = 1, .timeout = 800}).waitUntilDone();
 
     // drive forward at auton end
     while ((overallStopwatch.get() / 1000.0) < 15) {
