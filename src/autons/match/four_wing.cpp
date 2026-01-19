@@ -9,11 +9,11 @@ using namespace barc;
 
 void auton::four_wing() {
   if (side == LEFT) {
-    chassis.getOdometry().setPose({-48 + 8.00f + twoWheelOdometry.getPose().y,
+    chassis.getOdometry().setPose({-48 + 7.00f + twoWheelOdometry.getPose().y,
                                    48 - 6.25f - twoWheelOdometry.getPose().x, 90 + twoWheelOdometry.getPose().theta},
                                   false);
   } else {
-    chassis.getOdometry().setPose({-48 + 8.00f + twoWheelOdometry.getPose().y,
+    chassis.getOdometry().setPose({-48 + 7.00f + twoWheelOdometry.getPose().y,
                                    -48 + 6.25f - twoWheelOdometry.getPose().x, 90 + twoWheelOdometry.getPose().theta},
                                   false);
   }
@@ -23,23 +23,21 @@ void auton::four_wing() {
 
   // intake 3-block cluster
   intake.setDirection(INTAKE);
-  chassis.moveToPoint(-20.5, 23.5, {.voltMax = 70, .voltMin = 25, .exitRange = 10}).waitUntilDone();
+  chassis.moveToPoint(-20.5, 23.5, {.voltMax = 80, .voltMin = 25, .exitRange = 14}).waitUntilDone();
   toggle_loader_piston();
   chassis.moveToPoint(-20.5, 23.5, {.voltMax = 25, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  pros::delay(200);
   toggle_loader_piston();
 
   // drive to loader
   if (side == LEFT) {
-    chassis.turnToPoint(-38, 47.25, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-38, 47.25, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-37, 48, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-37, 48, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
-    chassis.turnToPoint(-38, 48, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-38, 48, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-37, 48, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-37, 48, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
   pros::delay(100);
-  chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  pros::delay(100);
+  chassis.turnToHeading(270, {.voltMax = 80, .timeout = 800}).waitUntilDone();
 
   // drive back to goal
   chassis.move(-60);
@@ -53,19 +51,19 @@ void auton::four_wing() {
   // get ready to wing
   if (side == LEFT) {
     chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.turnToPoint(-30, 39, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-30, 39, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-31, 40.25, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
+    chassis.moveToPoint(-31, 40.25, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.move(0);
     pros::delay(100);
-    chassis.turnToHeading(270, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToHeading(270, {.timeout = 600}).waitUntilDone();
     toggle_wing_piston();
   } else {
     chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.turnToPoint(-30, 57.25, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-30, 57.25, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-31, 57.25, {.forwards = false, .voltMax = 80, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-31, 57.25, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.move(0);
     pros::delay(100);
-    chassis.turnToHeading(270, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToHeading(270, {.timeout = 600}).waitUntilDone();
     toggle_wing_piston();
   }
 
