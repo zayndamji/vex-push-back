@@ -59,7 +59,7 @@ void auton::four_wing() {
     toggle_wing_piston();
   } else {
     chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.turnToPoint(-31, 57.25, {.forwards = false, .voltMax = 80, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-31, 57.25, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
     chassis.moveToPoint(-31, 57.25, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.move(0);
     pros::delay(100);
