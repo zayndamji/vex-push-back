@@ -28,7 +28,7 @@ void auton::seven_wing() {
   toggle_loader_piston();
 
   // drive to loader
-  chassis.moveToPoint(-50, 46.25, {.voltMax = 100, .voltMin = 10, .exitRange = 1});
+  chassis.moveToPoint(-50, 45.75, {.voltMax = 100, .voltMin = 10, .exitRange = 1});
   chassis.waitUntilDistance(19);
   toggle_loader_piston();
   chassis.waitUntilDone();
@@ -38,7 +38,7 @@ void auton::seven_wing() {
 
   // intake from loader
   intake.setDirection(INTAKE);
-  chassis.move(65);
+  chassis.move(60);
   pros::delay(625);
   chassis.move(15);
   if (side == LEFT) {
@@ -51,7 +51,7 @@ void auton::seven_wing() {
   if (side == LEFT) {
     chassis.moveToPoint(-34, 48.5, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
-    chassis.moveToPoint(-34, 49.5, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-34, 47.5, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
   toggle_loader_piston();
   // chassis.turnToHeading(270, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -74,8 +74,8 @@ void auton::seven_wing() {
     toggle_wing_piston();
   } else {
     chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.turnToPoint(-31, 57.25, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
-    chassis.moveToPoint(-31, 57.25, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-31, 37.5, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
+    chassis.moveToPoint(-31, 37.5, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.move(0);
     pros::delay(100);
     chassis.turnToHeading(270, {.timeout = 600}).waitUntilDone();
@@ -94,7 +94,11 @@ void auton::seven_wing() {
     i++;
   }
   logMessage(DEBUG, "Within 16 inches after %d ms.\n", (i * 10 + 100));
-  chassis.move(0, -20);
+  if (side == LEFT) {
+    chassis.move(0, -20);
+  } else {
+    chassis.move(-20, 0);
+  }
 
   // wait until almost end of auton
   while ((overallStopwatch.get() / 1000.0) < 14.9) {

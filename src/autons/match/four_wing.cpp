@@ -33,8 +33,8 @@ void auton::four_wing() {
     chassis.turnToPoint(-37, 48, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
     chassis.moveToPoint(-37, 48, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
-    chassis.turnToPoint(-37, 48, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-37, 48, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-37, 47.75, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-37, 47.75, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
   pros::delay(100);
   chassis.turnToHeading(270, {.voltMax = 80, .timeout = 800}).waitUntilDone();
@@ -59,8 +59,8 @@ void auton::four_wing() {
     toggle_wing_piston();
   } else {
     chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.turnToPoint(-31, 57.25, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
-    chassis.moveToPoint(-31, 57.25, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-31, 37, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
+    chassis.moveToPoint(-31, 37, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.move(0);
     pros::delay(100);
     chassis.turnToHeading(270, {.timeout = 600}).waitUntilDone();
@@ -75,7 +75,11 @@ void auton::four_wing() {
     i++;
   }
   logMessage(DEBUG, "Within 16 inches after %d ms.\n", (i * 10 + 100));
-  chassis.move(0, -20);
+  if (side == LEFT) {
+    chassis.move(0, -20);
+  } else {
+    chassis.move(-20, 0);
+  }
   // chassis.move(0);
   // pros::delay(300);
 
