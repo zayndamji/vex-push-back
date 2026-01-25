@@ -271,7 +271,7 @@ void opcontrol() {
       arm.setAutoArmEnabled(false);
       arm.setTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
                                    // essentially readies the arm to go down when R1 is released
-      arm.setArmSpeed(70);
+      arm.setArmSpeed(60);
       arm.moveArmWithVoltage();
 
       if (arm.getActualRotation() < armPositions[INTAKE_STOP]) {
