@@ -19,14 +19,14 @@ using namespace barc;
 Chassis::Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors, float trackWidth, float wheelDiameter,
                  float rpm, Odometry &odometry, const std::initializer_list<DynamicPID> lateralPIDList,
                  const std::initializer_list<DynamicPID> angularPIDList, PID &curvePID, PID &swingPID,
-                 ExitCondition &lateralLargeExit, ExitCondition &lateralSmallExit, ExitCondition &angularLargeExit,
-                 ExitCondition &angularSmallExit, ExitCondition &swingLargeExit, ExitCondition &swingSmallExit,
-                 float slew)
+                 ExitCondition &lateralLargeExit, ExitCondition &lateralSmallExit, ExitCondition &angularVeryLargeExit,
+                 ExitCondition &angularLargeExit, ExitCondition &angularSmallExit, ExitCondition &swingLargeExit,
+                 ExitCondition &swingSmallExit, float slew)
     : leftMotors(leftMotors), rightMotors(rightMotors), trackWidth(trackWidth), wheelDiameter(wheelDiameter),
       rpm(rpm), odometry{odometry}, lateralPIDList(lateralPIDList), angularPIDList(angularPIDList), curvePID(curvePID),
       swingPID(swingPID), lateralLargeExit(lateralLargeExit), lateralSmallExit(lateralSmallExit),
-      angularLargeExit(angularLargeExit), angularSmallExit(angularSmallExit), swingLargeExit(swingLargeExit),
-      swingSmallExit(swingSmallExit), slew(slew){};
+      angularVeryLargeExit(angularVeryLargeExit), angularLargeExit(angularLargeExit),
+      angularSmallExit(angularSmallExit), swingLargeExit(swingLargeExit), swingSmallExit(swingSmallExit), slew(slew){};
 
 Odometry &Chassis::getOdometry() { return odometry; }
 
@@ -508,12 +508,15 @@ void Chassis::turnToPointInternal(Movement movement) {
   std::optional<float> prevDeltaTheta = std::nullopt;
   distanceTraveled = 0;
   Timer timer(movement.timeout);
+  angularVeryLargeExit.reset();
   angularLargeExit.reset();
   angularSmallExit.reset();
   movement.angularPID->reset();
 
   // main loop
-  while (!timer.isDone() && !angularLargeExit.getExit() && !angularSmallExit.getExit() && movementsEnabled) {
+  bool logged = false;
+  while (!timer.isDone() && !angularVeryLargeExit.getExit() && !angularLargeExit.getExit() &&
+         !angularSmallExit.getExit() && movementsEnabled) {
     // update variables
     Pose pose = odometry.getPose();
     pose.theta = (movement.forwards) ? fmod(pose.theta, 360) : fmod(pose.theta - 180, 360);
@@ -549,6 +552,7 @@ void Chassis::turnToPointInternal(Movement movement) {
 
     // calculate the speed
     motorPower = movement.angularPID->update(deltaTheta);
+    angularVeryLargeExit.update(deltaTheta);
     angularLargeExit.update(deltaTheta);
     angularSmallExit.update(deltaTheta);
 
@@ -568,6 +572,13 @@ void Chassis::turnToPointInternal(Movement movement) {
     // move the drivetrain
     leftMotors.move(motorPower);
     rightMotors.move(-motorPower);
+
+    if (logged == false) {
+      logged = true;
+
+      logMessage(DEBUG, "Target theta: %.4f, Current theta: %.4f, Delta theta: %.4f\n", targetTheta, pose.theta,
+                 deltaTheta);
+    }
 
     pros::delay(10);
   }
@@ -595,12 +606,15 @@ void Chassis::turnToHeadingInternal(Movement movement) {
   distanceTraveled = 0;
 
   // reset PID & exit
+  angularVeryLargeExit.reset();
   angularSmallExit.reset();
   angularLargeExit.reset();
   movement.angularPID->reset();
 
+  bool logged = false;
   uint32_t last = pros::c::millis();
-  while (!timer.isDone() && !angularLargeExit.getExit() && !angularSmallExit.getExit() && movementsEnabled) {
+  while (!timer.isDone() && !angularVeryLargeExit.getExit() && !angularLargeExit.getExit() &&
+         !angularSmallExit.getExit() && movementsEnabled) {
     // update variables
     Pose pose = odometry.getPose();
     targetTheta = movement.theta;
@@ -630,6 +644,7 @@ void Chassis::turnToHeadingInternal(Movement movement) {
     motorPower = movement.angularPID->update(deltaTheta);
     angularSmallExit.update(deltaTheta);
     angularLargeExit.update(deltaTheta);
+    angularVeryLargeExit.update(deltaTheta);
 
     // cap the speed
     if (motorPower > movement.voltMax)
@@ -653,6 +668,13 @@ void Chassis::turnToHeadingInternal(Movement movement) {
 
     logMessage(TRACE, "%.4f, %.4f, %.4f, %.2f, %d\n", targetTheta, pose.theta, deltaTheta, motorPower,
                timer.getTimePassed());
+
+    if (logged == false) {
+      logged = true;
+
+      logMessage(DEBUG, "Target theta: %.4f, Current theta: %.4f, Delta theta: %.4f\n", targetTheta, pose.theta,
+                 deltaTheta);
+    }
 
     pros::c::task_delay_until(&last, 10);
   }
@@ -817,22 +839,30 @@ void Chassis::chooseAngularPID(Movement &movement) {
   if (movement.angularPID == &placeholderPID) {
     movement.angularPID = &angularPIDList[0].pid; // default to the first angular PID
 
-    Pose pose = odometry.getPose(false, false);
-
-    float target = movement.theta;
+    float deltaTheta;
     if (movement.type == MovementType::TURN_TO_POINT) {
-      float deltaX = movement.y - pose.y;
-      float deltaY = movement.x - pose.x;
-      target = fmod(radToDeg(M_PI_2 - atan2(deltaY, deltaX)), 360);
+      // update variables
+      Pose pose = odometry.getPose();
+      pose.theta = (movement.forwards) ? fmod(pose.theta, 360) : fmod(pose.theta - 180, 360);
+
+      float deltaX = movement.x - pose.x;
+      float deltaY = movement.y - pose.y;
+      float targetTheta = fmod(radToDeg(M_PI_2 - atan2(deltaY, deltaX)), 360);
+
+      // calculate deltaTheta
+      deltaTheta = angleError(targetTheta, pose.theta, false, movement.direction);
+    } else {
+      // update variables
+      Pose pose = odometry.getPose();
+      float targetTheta = movement.theta;
+
+      // calculate deltaTheta
+      deltaTheta = angleError(targetTheta, pose.theta, false, movement.direction);
     }
 
-    // printf("Target: %f, Pose Theta: %f\n", target, pose.theta);
-
-    float deltaTheta = angleError(target, pose.theta, false, movement.direction);
-
     for (DynamicPID &dynamicPID : angularPIDList) {
-      // printf("Checking dynamicPID: %f to %f against deltaTheta: %f\n", dynamicPID.minThreshold,
-      // dynamicPID.maxThreshold, std::abs(deltaTheta));
+      logMessage(DEBUG, "Checking dynamicPID: %f to %f against deltaTheta: %f\n", dynamicPID.minThreshold,
+                 dynamicPID.maxThreshold, std::abs(deltaTheta));
       if (dynamicPID.minThreshold <= std::abs(deltaTheta) && dynamicPID.maxThreshold >= std::abs(deltaTheta)) {
         // printf("Matched!\n");
         movement.angularPID = &dynamicPID.pid;

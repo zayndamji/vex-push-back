@@ -83,12 +83,12 @@ DynamicPID lateralPID{{9, 0, 50}};
 */
 
 DynamicPID angularPID_15{.pid = PID{2.8, 0, 2.5}, .minThreshold = 0, .maxThreshold = 23};
-DynamicPID angularPID_30{.pid = PID{1.7, 0, 3.0}, .minThreshold = 24, .maxThreshold = 35};
-DynamicPID angularPID_45{.pid = PID{1.5, 0, 5.25}, .minThreshold = 36, .maxThreshold = 55};
-DynamicPID angularPID_60{.pid = PID{1.45, 0, 7.25}, .minThreshold = 56, .maxThreshold = 75};
-DynamicPID angularPID_90{.pid = PID{1.5, 0, 9.0}, .minThreshold = 76, .maxThreshold = 110};
-DynamicPID angularPID_120{.pid = PID{1.6, 0, 11}, .minThreshold = 111, .maxThreshold = 140};
-DynamicPID angularPID_180{.pid = PID{1.6, 0, 11.5}, .minThreshold = 141, .maxThreshold = 360};
+DynamicPID angularPID_30{.pid = PID{1.7, 0, 3.0}, .minThreshold = 23, .maxThreshold = 35};
+DynamicPID angularPID_45{.pid = PID{1.5, 0, 5.25}, .minThreshold = 35, .maxThreshold = 55};
+DynamicPID angularPID_60{.pid = PID{1.45, 0, 7.25}, .minThreshold = 55, .maxThreshold = 75};
+DynamicPID angularPID_90{.pid = PID{1.5, 0, 9.0}, .minThreshold = 75, .maxThreshold = 110};
+DynamicPID angularPID_120{.pid = PID{1.6, 0, 11}, .minThreshold = 110, .maxThreshold = 140};
+DynamicPID angularPID_180{.pid = PID{1.6, 0, 11.5}, .minThreshold = 140, .maxThreshold = 360};
 
 PID curvePID{2.5, 0, 10};
 PID swingPID{1.9, 0, 10};
@@ -104,6 +104,10 @@ ExitCondition angularSmallExit{
 ExitCondition angularLargeExit{
     1, // large error range, in degrees
     50 // large error range timeout, in milliseconds
+};
+ExitCondition angularVeryLargeExit{
+    4,  // large error range, in degrees
+    200 // large error range timeout, in milliseconds
 };
 
 // when to exit in forward/backward/curve movements
@@ -140,6 +144,7 @@ Chassis chassis{
     swingPID,
     lateralLargeExit,
     lateralSmallExit,
+    angularVeryLargeExit,
     angularLargeExit,
     angularSmallExit,
     swingLargeExit,

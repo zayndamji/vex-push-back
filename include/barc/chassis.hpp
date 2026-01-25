@@ -60,8 +60,9 @@ public:
   Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors, float trackWidth, float wheelDiameter, float rpm,
           Odometry &odometry, const std::initializer_list<DynamicPID> lateralPIDList,
           const std::initializer_list<DynamicPID> angularPIDList, PID &curvePID, PID &swingPID,
-          ExitCondition &lateralLargeExit, ExitCondition &lateralSmallExit, ExitCondition &angularLargeExit,
-          ExitCondition &angularSmallExit, ExitCondition &swingLargeExit, ExitCondition &swingSmallExit, float slew);
+          ExitCondition &lateralLargeExit, ExitCondition &lateralSmallExit, ExitCondition &angularVeryLargeExit,
+          ExitCondition &angularLargeExit, ExitCondition &angularSmallExit, ExitCondition &swingLargeExit,
+          ExitCondition &swingSmallExit, float slew);
 
   Odometry &getOdometry();
 
@@ -111,6 +112,7 @@ private:
 
   ExitCondition &lateralLargeExit;
   ExitCondition &lateralSmallExit;
+  ExitCondition &angularVeryLargeExit;
   ExitCondition &angularLargeExit;
   ExitCondition &angularSmallExit;
   ExitCondition &swingLargeExit;
