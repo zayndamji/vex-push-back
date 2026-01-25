@@ -18,7 +18,7 @@ void auton::skills() {
   Pose longGoalBottomLeft = {-21, -48};
   Pose longGoalBottomRight = {21, -48};
   float distanceFromAlignerToCenter = 7.25;
-  float mmDistanceBeforeTurnToGoal = 420.0;
+  float mmDistanceBeforeTurnToGoal = 425.0;
   float mmDistanceBeforeTurnToLoader = 580.0;
   float mmDistanceBeforePark = 230.0;
 
@@ -333,9 +333,9 @@ void auton::skills() {
   chassis.moveToPoint(-25.5, 24, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // move to center goal
-  chassis.turnToPoint(-14.25, 12, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
+  chassis.turnToPoint(-12, 12, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
   arm.setGoalScorePosition(barc::MIDDLE_GOAL);
-  chassis.moveToPoint(-14.25, 12, {.forwards = false, .voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
+  chassis.moveToPoint(-12, 12, {.forwards = false, .voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
   chassis.move(-20);
   pros::delay(100);
 
@@ -350,7 +350,7 @@ void auton::skills() {
   //
 
   // go to park zone
-  chassis.moveToPoint(-58, 21, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-58, 20, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(270).waitUntilDone();
 
   // move to park Y using distance sensor
@@ -371,7 +371,7 @@ void auton::skills() {
   // park
   intake.setDirection(OUTTAKE);
   chassis.move(80);
-  pros::delay(1100);
+  pros::delay(1200);
 
   // move back slightly
   chassis.move(0);
