@@ -325,17 +325,17 @@ void auton::skills() {
   chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   intake.setVoltage(127);
   intake.setDirection(INTAKE);
-  chassis.turnToPoint(-23.75, -22).waitUntilDone();
-  chassis.moveToPoint(-23.75, -22, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-24, -22).waitUntilDone();
+  chassis.moveToPoint(-24, -22, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // second middle cluster
-  chassis.turnToPoint(-25, 24, {.exitRange = 3}).waitUntilDone();
-  chassis.moveToPoint(-25, 24, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-25.5, 24, {.exitRange = 3}).waitUntilDone();
+  chassis.moveToPoint(-25.5, 24, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // move to center goal
-  chassis.turnToPoint(-12.25, 12, {.forwards = false, .exitRange = 2}).waitUntilDone();
+  chassis.turnToPoint(-14.25, 12, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
   arm.setGoalScorePosition(barc::MIDDLE_GOAL);
-  chassis.moveToPoint(-12.25, 12, {.forwards = false, .voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
+  chassis.moveToPoint(-14.25, 12, {.forwards = false, .voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
   chassis.move(-20);
   pros::delay(100);
 
