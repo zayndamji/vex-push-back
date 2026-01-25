@@ -33,8 +33,7 @@ void auton::seven_wing() {
   toggle_loader_piston();
   chassis.waitUntilDone();
   chassis.move(0);
-  pros::delay(100);
-  chassis.turnToHeading(270, {.voltMax = 80, .timeout = 800}).waitUntilDone();
+  chassis.turnToHeading(270).waitUntilDone();
 
   // intake from loader
   intake.setDirection(INTAKE);
@@ -74,10 +73,9 @@ void auton::seven_wing() {
     toggle_wing_piston();
   } else {
     chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.turnToPoint(-31, 37.5, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
+    chassis.turnToPoint(-31, 37.5, {.forwards = false}).waitUntilDone();
     chassis.moveToPoint(-31, 37.5, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.move(0);
-    pros::delay(100);
     chassis.turnToHeading(270, {.timeout = 600}).waitUntilDone();
     toggle_wing_piston();
   }
