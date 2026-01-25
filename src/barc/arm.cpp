@@ -118,6 +118,9 @@ void Arm::moveArmToPosition() {
 
   if (actualRotation > armPositions[INTAKE_STOP]) {
     intake.setDirection(OUTTAKE);
+  } else if (actualRotation <= armPositions[INTAKE_STOP]) {
+    if (intake.getDirection() == OUTTAKE)
+      intake.setDirection(INTAKE);
   }
 
   // step 5: bring arm to DOWN if it is stuck

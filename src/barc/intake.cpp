@@ -44,6 +44,8 @@ void Intake::move(IntakeDirection direction) {
 
 void Intake::setDirection(IntakeDirection direction) { this->direction = direction; }
 
+bool Intake::getDirection() { return direction; }
+
 void Intake::setTaskEnabled(bool taskEnabled) { this->taskEnabled = taskEnabled; }
 
 bool Intake::getTaskEnabled() { return taskEnabled; }
