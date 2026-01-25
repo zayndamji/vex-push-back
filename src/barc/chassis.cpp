@@ -651,10 +651,14 @@ void Chassis::turnToHeadingInternal(Movement movement) {
     leftMotors.move(motorPower);
     rightMotors.move(-motorPower);
 
+    logMessage(TRACE, "%.4f, %.4f, %.4f, %.2f, %d\n", targetTheta, pose.theta, deltaTheta, motorPower,
+               timer.getTimePassed());
+
     pros::c::task_delay_until(&last, 10);
   }
 
   logMessage(DEBUG, "Finished turn to heading %f\n", movement.theta);
+  // pros::delay(100);
   Pose pose = odometry.getPose();
   logMessage(DEBUG, "Actual location: %f, %f, %f\n", pose.x, pose.y, pose.theta);
 }
