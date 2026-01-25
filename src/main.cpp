@@ -17,7 +17,7 @@ Stopwatch overallStopwatch{"general"};
  * to keep execution time for this mode under a few seconds.
  */
 void initialize() {
-  currentLevel = barc::DEBUG;
+  currentLevel = barc::NOTHING;
 
   logMessage(INFO, "Initialize\n");
 
@@ -113,6 +113,8 @@ void autonomous() {
 
   arm.setTargetPosition(DOWN);
   arm.setGoalScorePosition(LONG_GOAL);
+
+  arm.setAutoOuttake(true);
 
   // testing functions (un-comment functions to test various autonomous functions)
   // test::driveSquare(chassis, chassis.getOdometry(), 96);
@@ -236,6 +238,8 @@ void opcontrol() {
 
   arm.setTargetPosition(DOWN);
   arm.setGoalScorePosition(LONG_GOAL);
+
+  arm.setAutoOuttake(false);
 
   // leftDistanceOdometry.setEnabled(true);
   // rightDistanceOdometry.setEnabled(true);

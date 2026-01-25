@@ -16,7 +16,7 @@ public:
   double getVelocity();
 
   void setDirection(IntakeDirection direction);
-  bool getDirection();
+  IntakeDirection getDirection();
 
   void move();
   void move(IntakeDirection direction);

@@ -140,7 +140,7 @@ int refresh_screen_loop() {
       controller.print(2, 0, "%.1lf,%.1lf,%.1lf  ", odomPos.x, odomPos.y, odomPos.theta);
     }
 
-    if (print_to_controller || currentLevel > INFO) {
+    if (print_to_controller) {
       sprintf(text, "(%.2lf, %.2lf, %.2lf)     ", odomPos.x, odomPos.y, odomPos.theta);
       lv_label_set_text(stats_label, text);
     }

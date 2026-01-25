@@ -39,6 +39,9 @@ public:
   void setAutoArmEnabled(bool enabled);
   bool getAutoArmEnabled();
 
+  void setAutoOuttake(bool enabled);
+  bool getAutoOuttake();
+
   void score();
   void score(int armSpeed);
 
@@ -56,6 +59,7 @@ private:
   pros::Task *armTask = nullptr;
 
   volatile bool autoArmEnabled = false;
+  volatile bool autoOuttake = false;
 };
 
 } // namespace barc
