@@ -133,8 +133,6 @@ void auton::six_three() {
     // drive to upper center goal
     chassis.move(-30);
     pros::delay(300);
-    chassis.move(0);
-    pros::delay(300);
     arm.setGoalScorePosition(barc::MIDDLE_GOAL);
     chassis.moveToPoint(-14.25, 14.25, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
     pros::delay(500);
@@ -142,7 +140,7 @@ void auton::six_three() {
     chassis.waitUntilDone();
     chassis.move(-40);
     pros::delay(150);
-    arm.score(65);
+    arm.score(60);
 
     while ((overallStopwatch.get() / 1000.0) < 14.5) {
       pros::delay(10);
