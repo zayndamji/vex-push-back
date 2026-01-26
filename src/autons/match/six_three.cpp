@@ -48,8 +48,8 @@ void auton::six_three() {
   chassis.waitUntilDone();
   pros::delay(100);
   if (side == LEFT) {
-    chassis.turnToPoint(-37, 47, {.exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-37, 47, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-37, 45.5, {.exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-37, 45.5, {.voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
     chassis.turnToPoint(-37, 47, {.exitRange = 1}).waitUntilDone();
     chassis.moveToPoint(-37, 47, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -67,9 +67,9 @@ void auton::six_three() {
 
   // drive to loader
   if (side == LEFT) {
-    chassis.moveToPoint(-46, 47, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-46, 46.5, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
-    chassis.moveToPoint(-46, 49, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-46, 48.5, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
   arm.setTargetPosition(DOWN);
   pros::delay(100);
@@ -99,13 +99,14 @@ void auton::six_three() {
     chassis.waitUntilDone();
 
     // score 4 blocks in middle goal
-    chassis.turnToPoint(-16.5, 14.75).waitUntilDone();
-    chassis.moveToPoint(-16.5, 14.75, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-15, 14.25).waitUntilDone();
+    chassis.moveToPoint(-15, 14.25, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
     // score into goal
+    arm.setAutoOuttake(false);
     intake.setVoltage(50);
     intake.setDirection(OUTTAKE);
-    chassis.turnToHeading(135).waitUntilDone();
+    chassis.turnToHeading(135, {.timeout = 500}).waitUntilDone();
 
     chassis.move(0);
     pros::delay(300);
@@ -114,7 +115,7 @@ void auton::six_three() {
     chassis.move(-10);
     pros::delay(500);
 
-    chassis.moveToPoint(-34, 32, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-34, 34, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.turnToHeading(265).waitUntilDone();
     toggle_wing_piston();
 
@@ -138,9 +139,10 @@ void auton::six_three() {
     pros::delay(500);
     toggle_loader_piston();
     chassis.waitUntilDone();
+    pros::delay(1500);
     chassis.move(-40);
     pros::delay(150);
-    arm.score(60);
+    arm.score(70);
 
     while ((overallStopwatch.get() / 1000.0) < 14.5) {
       pros::delay(10);
