@@ -116,6 +116,10 @@ void autonomous() {
 
   arm.setAutoOuttake(true);
 
+  // printf("%d\n", overallStopwatch.get());
+  // arm.score();
+  // return;
+
   // testing functions (un-comment functions to test various autonomous functions)
   // test::driveSquare(chassis, chassis.getOdometry(), 96);
   // test::driveForward(chassis, chassis.getOdometry(), 24, 3, false);
@@ -250,10 +254,13 @@ void opcontrol() {
   uint32_t last = pros::c::millis();
   while (true) {
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+      intake.setVoltage(127);
       intake.setDirection(INTAKE);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
+      intake.setVoltage(90);
       intake.setDirection(OUTTAKE);
     } else {
+      intake.setVoltage(127);
       intake.setDirection(OFF);
     }
 
