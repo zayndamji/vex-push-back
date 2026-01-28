@@ -102,7 +102,8 @@ void Arm::moveArmToPosition() {
 
   // step 2: bring hood up if arm is moving to score
 
-  if (actualRotation > armPositions[DOWN] + 4 || armPosition != DOWN) {
+  if (armPosition != DOWN || actualRotation > armPositions[DOWN] + 4) {
+    // printf("h %d\n", overallStopwatch.get());
     toggle_hood_piston(true);
   } else {
     toggle_hood_piston(false);
