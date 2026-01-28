@@ -89,10 +89,10 @@ void autonomous() {
     logMessage(INFO, "Autonomous Type: Skills\n");
   } else {
     logMessage(INFO, "Autonomous Type: %s %s\n", ((side == LEFT) ? "Left" : "Right"),
-               ((autonType == barc::NINE_LONG)
-                    ? "9 Long"
-                    : ((autonType == barc::FOUR_FIVE)
-                           ? "4+5"
+               ((autonType == barc::PLACEHOLDER_1)
+                    ? "X"
+                    : ((autonType == barc::PLACEHOLDER_2)
+                           ? "X"
                            : ((autonType == barc::SEVEN_WING)
                                   ? "7 Wing"
                                   : ((autonType == barc::FOUR_WING)
@@ -186,19 +186,19 @@ void autonomous() {
   // chassis.turnToHeading(180, {.voltMin = 10, .exitRange = 1, .direction = barc::AngularDirection::CW_CLOCKWISE})
   //     .waitUntilDone();
 
-  if (autonType == NINE_LONG) {
-    auton::nine_long();
-  } else if (autonType == SEVEN_WING) {
+  if (autonType == SEVEN_WING) {
     auton::seven_wing();
   } else if (autonType == FOUR_WING) {
     auton::four_wing();
   } else if (autonType == SIX_THREE) {
     auton::six_three();
-  } else if (autonType == FOUR_FIVE) {
-    auton::four_five();
   } else if (autonType == SOLO_AWP) {
     side = AutonSide::LEFT;
     auton::solo_awp();
+  } else if (autonType == PLACEHOLDER_1) {
+    auton::placeholder_1();
+  } else if (autonType == PLACEHOLDER_2) {
+    auton::placeholder_2();
   } else if (autonType == SKILLS) {
     auton::skills();
   }
@@ -257,7 +257,7 @@ void opcontrol() {
       intake.setVoltage(127);
       intake.setDirection(INTAKE);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-      intake.setVoltage(90);
+      intake.setVoltage(70);
       intake.setDirection(OUTTAKE);
     } else {
       intake.setVoltage(127);

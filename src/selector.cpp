@@ -28,10 +28,10 @@ void refresh_all_buttons() {
     lv_style_set_text_color(button_map.at(3).style, lv_color_hex(0x39FF14));
   }
 
-  if (autonType == NINE_LONG) {
+  if (autonType == SEVEN_WING) {
     lv_style_set_border_color(button_map.at(4).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(4).style, lv_color_hex(0x39FF14));
-  } else if (autonType == SEVEN_WING) {
+  } else if (autonType == barc::FOUR_WING) {
     lv_style_set_border_color(button_map.at(5).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(5).style, lv_color_hex(0x39FF14));
   } else if (autonType == barc::SIX_THREE) {
@@ -42,13 +42,15 @@ void refresh_all_buttons() {
     lv_style_set_text_color(button_map.at(7).style, lv_color_hex(0x39FF14));
   }
 
-  else if (autonType == barc::SKILLS) {
+  else if (autonType == barc::PLACEHOLDER_1) {
     lv_style_set_border_color(button_map.at(8).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(8).style, lv_color_hex(0x39FF14));
-  } else if (autonType == barc::FOUR_FIVE) {
+  } else if (autonType == barc::PLACEHOLDER_2) {
     lv_style_set_border_color(button_map.at(9).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(9).style, lv_color_hex(0x39FF14));
-  } else if (autonType == barc::FOUR_WING) {
+  }
+
+  else if (autonType == barc::SKILLS) {
     lv_style_set_border_color(button_map.at(10).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(10).style, lv_color_hex(0x39FF14));
   }
@@ -82,10 +84,10 @@ static void event_handler(lv_event_t *e) {
       side = RIGHT;
       break;
     case 4:
-      autonType = NINE_LONG;
+      autonType = SEVEN_WING;
       break;
     case 5:
-      autonType = SEVEN_WING;
+      autonType = FOUR_WING;
       break;
     case 6:
       autonType = SIX_THREE;
@@ -94,13 +96,13 @@ static void event_handler(lv_event_t *e) {
       autonType = SOLO_AWP;
       break;
     case 8:
-      autonType = SKILLS;
+      autonType = PLACEHOLDER_1;
       break;
     case 9:
-      autonType = FOUR_FIVE;
+      autonType = PLACEHOLDER_2;
       break;
     case 10:
-      autonType = FOUR_WING;
+      autonType = SKILLS;
       break;
     }
 
@@ -156,17 +158,18 @@ void lvgl_screen_init() {
   create_button("Red", 120, 40, 5, 5);
   create_button("Blue", 120, 40, 135, 5);
 
-  create_button("Left", 120, 40, 5, 50);
-  create_button("Right", 120, 40, 135, 50);
+  create_button("Left", 120, 35, 5, 50);
+  create_button("Right", 120, 35, 135, 50);
 
-  create_button("9", 57, 40, 5, 95);
-  create_button("7W", 57, 40, 67, 95);
-  create_button("6+3", 57, 40, 129, 95);
-  create_button("SAWP", 57, 40, 191, 95);
+  create_button("7W", 120, 35, 5, 95);
+  create_button("4W", 120, 35, 135, 95);
+  create_button("6+3", 120, 35, 5, 140);
+  create_button("SAWP", 120, 35, 135, 140);
 
-  create_button("Skills", 57, 40, 5, 140);
-  create_button("4+5", 57, 40, 67, 140);
-  create_button("4W", 57, 40, 129, 140);
+  create_button("X", 120, 35, 300, 95);
+  create_button("X", 120, 35, 300, 140);
+
+  create_button("Skills", 250, 35, 5, 185);
 
   stats_label = lv_label_create(lv_scr_act());
   lv_label_set_text(stats_label, "Position is loading...");

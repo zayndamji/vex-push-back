@@ -2,7 +2,7 @@
 #include "barc/api.hpp"
 
 namespace barc {
-enum AutonType { NINE_LONG, SEVEN_WING, FOUR_WING, SIX_THREE, FOUR_FIVE, SOLO_AWP, SKILLS };
+enum AutonType { SEVEN_WING, FOUR_WING, SIX_THREE, SOLO_AWP, PLACEHOLDER_1, PLACEHOLDER_2, SKILLS };
 }
 
 extern barc::AllianceColor color;
@@ -11,13 +11,13 @@ extern barc::AutonSide side;
 
 namespace auton {
 
-void nine_long();
 void seven_wing();
 void four_wing();
 void six_three();
-void four_five();
 void solo_awp();
-void old_solo_awp();
+
+void placeholder_1();
+void placeholder_2();
 
 void skills();
 

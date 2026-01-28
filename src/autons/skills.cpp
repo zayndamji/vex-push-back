@@ -383,3 +383,6 @@ void auton::skills() {
   chassis.move(0);
   intake.setDirection(OFF);
 }
+
+void auton::placeholder_1() {}
+void auton::placeholder_2() {}
