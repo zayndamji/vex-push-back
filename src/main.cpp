@@ -269,7 +269,12 @@ void opcontrol() {
       arm.setAutoArmEnabled(false);
       arm.setTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
                                    // essentially readies the arm to go down when R1 is released
-      arm.setArmSpeed(127);
+
+      if (autonType == SKILLS) {
+        arm.setArmSpeed(60);
+      } else {
+        arm.setArmSpeed(127);
+      }
       arm.moveArmWithVoltage();
 
       if (arm.getActualRotation() < armPositions[INTAKE_STOP]) {
@@ -282,7 +287,12 @@ void opcontrol() {
       arm.setAutoArmEnabled(false);
       arm.setTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
                                    // essentially readies the arm to go down when R1 is released
-      arm.setArmSpeed(60);
+
+      if (autonType == SKILLS) {
+        arm.setArmSpeed(40);
+      } else {
+        arm.setArmSpeed(60);
+      }
       arm.moveArmWithVoltage();
 
       if (arm.getActualRotation() < armPositions[INTAKE_STOP]) {
