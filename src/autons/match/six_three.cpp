@@ -48,13 +48,13 @@ void auton::six_three() {
   chassis.waitUntilDone();
   pros::delay(100);
   if (side == LEFT) {
-    chassis.turnToPoint(-37, 45.5, {.exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-37, 45.5, {.voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-37, 45.25, {.exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-37, 45.25, {.voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
     chassis.turnToPoint(-37, 47, {.exitRange = 1}).waitUntilDone();
     chassis.moveToPoint(-37, 47, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
-  chassis.turnToHeading(270).waitUntilDone();
+  chassis.turnToHeading(270, {.timeout = 500}).waitUntilDone();
 
   // drive back to goal
   chassis.move(-60);
@@ -67,13 +67,13 @@ void auton::six_three() {
 
   // drive to loader
   if (side == LEFT) {
-    chassis.moveToPoint(-46, 46.5, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-46, 47, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
-    chassis.moveToPoint(-46, 48.5, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-46, 49, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
   arm.setTargetPosition(DOWN);
   pros::delay(100);
-  chassis.turnToHeading(270).waitUntilDone();
+  chassis.turnToHeading(270, {.timeout = 500}).waitUntilDone();
   toggle_loader_piston();
   pros::delay(200);
 
