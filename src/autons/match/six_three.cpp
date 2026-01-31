@@ -33,7 +33,7 @@ void auton::six_three() {
   if (side == LEFT) {
     chassis.moveToPoint(-10, 43, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
-    chassis.moveToPoint(-9, 44, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-9, 44, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
   // toggle_loader_piston();
   // chassis.moveDistance(3, {.voltMin = 10, .exitRange = 1, .timeout = 500}).waitUntilDone();
@@ -56,14 +56,14 @@ void auton::six_three() {
     chassis.turnToPoint(-37, 45.25, {.exitRange = 1}).waitUntilDone();
     chassis.moveToPoint(-37, 45.25, {.voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
-    chassis.turnToPoint(-37, 47, {.exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-37, 47, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-37, 47.5, {.exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-37, 47.5, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
   chassis.turnToHeading(270, {.timeout = 500}).waitUntilDone();
 
   // drive back to goal
   chassis.move(-60);
-  pros::delay(400);
+  pros::delay(600);
 
   // score blocks in the goal
   chassis.move(-20);
@@ -74,7 +74,7 @@ void auton::six_three() {
   if (side == LEFT) {
     chassis.moveToPoint(-46, 47, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
-    chassis.moveToPoint(-46, 48, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-46, 48.5, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
   arm.setTargetPosition(DOWN);
   pros::delay(100);
@@ -120,7 +120,8 @@ void auton::six_three() {
     chassis.move(-10);
     pros::delay(500);
 
-    chassis.moveToPoint(-35.5, 33.5, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-35.5, 33.75, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1})
+        .waitUntilDone();
     chassis.turnToHeading(270).waitUntilDone();
     toggle_wing_piston();
 

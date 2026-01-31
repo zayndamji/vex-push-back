@@ -28,7 +28,7 @@ void auton::seven_wing() {
   toggle_loader_piston();
 
   // drive to loader
-  chassis.moveToPoint(-50, 46.5, {.voltMax = 100, .voltMin = 10, .exitRange = 1});
+  chassis.moveToPoint(-50, 47.25, {.voltMax = 100, .voltMin = 10, .exitRange = 1});
   chassis.waitUntilDistance(19);
   toggle_loader_piston();
   chassis.waitUntilDone();
@@ -50,7 +50,7 @@ void auton::seven_wing() {
   if (side == LEFT) {
     chassis.moveToPoint(-34, 48.5, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
-    chassis.moveToPoint(-34, 48.5, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-34, 48.75, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
   toggle_loader_piston();
   // chassis.turnToHeading(270, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -73,8 +73,8 @@ void auton::seven_wing() {
     toggle_wing_piston();
   } else {
     chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.turnToPoint(-31, 39, {.forwards = false}).waitUntilDone();
-    chassis.moveToPoint(-31, 39, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-31, 39.25, {.forwards = false}).waitUntilDone();
+    chassis.moveToPoint(-31, 39.25, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.move(0);
     chassis.turnToHeading(270, {.timeout = 600}).waitUntilDone();
     toggle_wing_piston();
