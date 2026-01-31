@@ -12,7 +12,7 @@
 AllianceColor color = barc::RED;
 
 // side of field to run auton (can be changed on brain)
-AutonSide side = barc::LEFT;
+AutonSide side = barc::RIGHT;
 
 // auton program to run by default (can be changed on brain)
 AutonType autonType = barc::SIX_THREE;
@@ -83,8 +83,8 @@ DynamicPID lateralPID{{9, 0, 50}};
 */
 
 DynamicPID angularPID_15{.pid = PID{2.8, 0, 2.5}, .minThreshold = 0, .maxThreshold = 23};
-DynamicPID angularPID_30{.pid = PID{1.7, 0, 3.0}, .minThreshold = 23, .maxThreshold = 35};
-DynamicPID angularPID_45{.pid = PID{1.5, 0, 5.25}, .minThreshold = 35, .maxThreshold = 55};
+DynamicPID angularPID_30{.pid = PID{1.75, 0, 3.0}, .minThreshold = 23, .maxThreshold = 37};
+DynamicPID angularPID_45{.pid = PID{1.5, 0, 5.25}, .minThreshold = 37, .maxThreshold = 55};
 DynamicPID angularPID_60{.pid = PID{1.45, 0, 7.25}, .minThreshold = 55, .maxThreshold = 75};
 DynamicPID angularPID_90{.pid = PID{1.5, 0, 9.0}, .minThreshold = 75, .maxThreshold = 110};
 DynamicPID angularPID_120{.pid = PID{1.6, 0, 11}, .minThreshold = 110, .maxThreshold = 140};

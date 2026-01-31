@@ -106,7 +106,7 @@ void auton::solo_awp() {
   arm.setTargetPosition(DOWN);
   arm.setGoalScorePosition(LONG_GOAL);
   chassis.moveToPoint(-43, 36, {.voltMax = 80, .voltMin = 40, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-52, 45.75, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-50.5, 45.75, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   intake.setDirection(INTAKE);
   chassis.turnToHeading(266).waitUntilDone();
   toggle_loader_piston();
