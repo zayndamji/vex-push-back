@@ -90,7 +90,7 @@ void auton::six_three() {
   if (side == LEFT) {
     pros::delay(300);
   } else {
-    pros::delay(300);
+    pros::delay(350);
   }
 
   if (side == RIGHT) {
@@ -98,14 +98,14 @@ void auton::six_three() {
     chassis.move(-50);
     pros::delay(200);
     intake.setDirection(INTAKE);
-    chassis.moveToPoint(-24.5, 24, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
+    chassis.moveToPoint(-25, 24, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
     pros::delay(500);
     toggle_loader_piston();
     chassis.waitUntilDone();
 
     // score 4 blocks in middle goal
-    chassis.turnToPoint(-15.5, 14.25).waitUntilDone();
-    chassis.moveToPoint(-15.5, 14.25, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-15.75, 14.25).waitUntilDone();
+    chassis.moveToPoint(-15.75, 14.25, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
     // score into goal
     arm.setAutoOuttake(false);
@@ -126,7 +126,7 @@ void auton::six_three() {
     toggle_wing_piston();
 
     // wing blocks
-    chassis.move(-80);
+    chassis.move(-60);
     int i = 0;
     while (fabs(chassis.getOdometry().getPose().x) > 16) {
       pros::delay(10);
