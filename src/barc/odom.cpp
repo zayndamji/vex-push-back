@@ -11,7 +11,11 @@ Odometry::Odometry(TrackingWheel *tracker1, TrackingWheel *tracker2, Inertial &i
     : imu(imu), type(type) {
   imu.set_data_rate(5);
 
-  if (type == VERTICAL_HORIZONTAL) {
+  if (type == VERTICAL_ONLY) {
+    vertical = tracker1;
+    horizontal = nullptr;
+    logMessage(DEBUG, "Odometry type: VERTICAL_ONLY\n");
+  } else if (type == VERTICAL_HORIZONTAL) {
     vertical = tracker1;
     horizontal = tracker2;
     logMessage(DEBUG, "Odometry type: VERTICAL_HORIZONTAL\n");
@@ -43,6 +47,73 @@ void Odometry::setPose(Pose pose, bool radians) {
     odomPose = pose;
   else
     odomPose = Pose(pose.x, pose.y, degToRad(pose.theta));
+}
+
+// int j = 0;
+void Odometry::updateVerticalOnly() {
+  // get the current sensor values
+  float verticalRaw = vertical->getDistanceTraveled();
+  float imuRaw = degToRad(reduce_negative_180_to_180(imu.get_scaled_rotation()));
+
+  if (imuRaw == infinity()) {
+    // printf("IMU not calibrated.\n");
+    return;
+  }
+
+  // calculate the change in sensor values
+  float deltaVertical = verticalRaw - prevVertical;
+  float deltaImu = imuRaw - prevImu;
+
+  // update the previous sensor values
+  prevVertical = verticalRaw;
+  prevImu = imuRaw;
+
+  // calculate the heading of the robot
+  float heading = odomPose.theta + deltaImu;
+  float avgHeading = odomPose.theta + deltaImu / 2;
+
+  // get offsets
+  float verticalOffset = vertical->getOffset();
+
+  // calculate local x and y
+  float localX = 0;
+  float localY = 0;
+
+  if (deltaImu == 0) { // prevent divide by 0
+    localX = 0;
+    localY = deltaVertical;
+  }
+
+  else {
+    localX = 0;
+    localY = 2 * sin(deltaImu / 2) * (deltaVertical / deltaImu + verticalOffset);
+  }
+
+  // save previous pose
+  Pose prevPose = odomPose;
+
+  // calculate global x and y
+  odomPose.x += localY * sin(avgHeading);
+  odomPose.y += localY * cos(avgHeading);
+  odomPose.x += localX * -cos(avgHeading);
+  odomPose.y += localX * sin(avgHeading);
+  odomPose.theta = heading;
+
+  // updateUsingDistance();
+  // distance.updateOdometry(getPose());
+
+  // if (j == 100) {
+  //   printf("(%f, %f, %f)\n", odomPose.x, odomPose.y, odomPose.theta);
+  //   j = 0;
+  // } else {
+  //   j++;
+  // }
+
+  // printf("%.2f, %.2f, %.2f | %.2f, %.2f, %.2f | %.2f, %.2f, %.2f | "
+  //        "%.2f, %.2f | %.2f, %.2f | %.2f, %.2f, %.2f\n",
+  //        verticalRaw, horizontalRaw, imuRaw, deltaVertical, deltaHorizontal,
+  //        deltaImu, prevVertical, prevHorizontal, prevImu, heading,
+  //        avgHeading, localX, localY, odomPose.x, odomPose.y, odomPose.theta);
 }
 
 // int j = 0;
@@ -187,7 +258,10 @@ void Odometry::updateDrivetrain() {
 void Odometry::run() {
   if (trackingTask == nullptr) {
     trackingTask = new pros::Task{[&] {
-      if (type == VERTICAL_HORIZONTAL) {
+      if (type == VERTICAL_ONLY) {
+        prevVertical = vertical->getDistanceTraveled();
+        prevHorizontal = 0;
+      } else if (type == VERTICAL_HORIZONTAL) {
         prevVertical = vertical->getDistanceTraveled();
         prevHorizontal = horizontal->getDistanceTraveled();
       } else if (type == DRIVETRAIN) {
@@ -200,7 +274,9 @@ void Odometry::run() {
 
       uint32_t last = pros::c::millis();
       while (true) {
-        if (type == VERTICAL_HORIZONTAL) {
+        if (type == VERTICAL_ONLY) {
+          updateVerticalOnly();
+        } else if (type == VERTICAL_HORIZONTAL) {
           updateVerticalHorizontal();
         } else if (type == DRIVETRAIN) {
           updateDrivetrain();

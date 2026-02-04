@@ -61,6 +61,43 @@ bool barc::distanceResetFront(Odometry &odom, pros::Distance &distance) {
   return true;
 }
 
+bool barc::distanceResetLeft(Odometry &odom, pros::Distance &distance) {
+  Pose pose = odom.getPose();
+
+  float x = pose.x;
+  float y = pose.y;
+  float theta = sanitizeAngle(pose.theta, false);
+
+  const float MM_TO_INCH = 25.4;
+  float distanceValue = distance.get() / MM_TO_INCH;
+
+  float angle, angleRad, distanceToWall, newOdomPos;
+
+  const float wallDistanceFromCenter = 66.9;
+
+  if (x < 0 && y < 0) { // fourth quadrant (-x, -y)
+    if (theta > 260 && theta < 280) {
+      angle = theta - 270;
+      angleRad = angle * M_PI / 180;
+
+      distanceToWall = distanceValue * cos(angleRad);
+      logMessage(TRACE, "%f\n", distanceToWall);
+
+      newOdomPos = wallDistanceFromCenter - distanceToWall;
+
+      odom.setPose(Pose(x, -newOdomPos, theta), false);
+      logMessage(DEBUG, "{%.1f, %.1f, %.1f}, new y pos reset: %.2f, {%.1f, %.1f, %.1f}\n", x, y, theta, newOdomPos, x,
+                 newOdomPos, theta);
+    }
+
+    else {
+      return false;
+    }
+  }
+
+  return true;
+}
+
 bool barc::distanceResetRight(Odometry &odom, pros::Distance &distance) {
   Pose pose = odom.getPose();
 

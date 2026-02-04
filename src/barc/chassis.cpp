@@ -432,7 +432,7 @@ void Chassis::moveToPointInternal(Movement movement) {
     float angularOut = movement.curvePID->update(radToDeg(angularError));
     logMessage(TRACE, "out-%f, %f", lateralOut, angularOut);
 
-    if (distTarget < 6) {
+    if (distTarget < 10) {
       angularOut = 0;
     }
 
@@ -861,8 +861,8 @@ void Chassis::chooseAngularPID(Movement &movement) {
     }
 
     for (DynamicPID &dynamicPID : angularPIDList) {
-      logMessage(DEBUG, "Checking dynamicPID: %f to %f against deltaTheta: %f\n", dynamicPID.minThreshold,
-                 dynamicPID.maxThreshold, std::abs(deltaTheta));
+      // logMessage(DEBUG, "Checking dynamicPID: %f to %f against deltaTheta: %f\n", dynamicPID.minThreshold,
+      //            dynamicPID.maxThreshold, std::abs(deltaTheta));
       if (dynamicPID.minThreshold <= std::abs(deltaTheta) && dynamicPID.maxThreshold >= std::abs(deltaTheta)) {
         // printf("Matched!\n");
         movement.angularPID = &dynamicPID.pid;

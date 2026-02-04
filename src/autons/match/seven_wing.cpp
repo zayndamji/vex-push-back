@@ -8,12 +8,14 @@ using namespace barc;
 
 void auton::seven_wing() {
   if (side == LEFT) {
-    chassis.getOdometry().setPose({-48 + 7.00f + twoWheelOdometry.getPose().y,
-                                   48 - 6.25f - twoWheelOdometry.getPose().x, 90 + twoWheelOdometry.getPose().theta},
+    chassis.getOdometry().setPose({-48 + 7.00f + chassis.getOdometry().getPose().y,
+                                   48 - 6.25f - chassis.getOdometry().getPose().x,
+                                   90 + chassis.getOdometry().getPose().theta},
                                   false);
   } else {
-    chassis.getOdometry().setPose({-48 + 7.00f + twoWheelOdometry.getPose().y,
-                                   -48 + 6.25f - twoWheelOdometry.getPose().x, 90 + twoWheelOdometry.getPose().theta},
+    chassis.getOdometry().setPose({-48 + 7.00f + chassis.getOdometry().getPose().y,
+                                   -48 + 6.25f - chassis.getOdometry().getPose().x,
+                                   90 + chassis.getOdometry().getPose().theta},
                                   false);
   }
 

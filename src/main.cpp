@@ -1,6 +1,7 @@
 #include "main.h"
 #include "barc/arm.hpp"
 #include "barc/chassis.hpp"
+#include "barc/distanceReset.hpp"
 #include "barc/intake.hpp"
 #include "barc/log.hpp"
 #include "barc/test.hpp"
@@ -39,6 +40,8 @@ void initialize() {
   arm.setGoalScorePosition(MIDDLE_GOAL);
 
   lvgl_screen_init();
+
+  // chassis.getOdometry().setPose({-30, -48, 270}, false);
 
   // print PIDs for debugging
   // logMessage(DEBUG, "Lateral PID: %s\n", lateralPID.pid.toString().c_str());
@@ -114,7 +117,12 @@ void autonomous() {
   arm.setTargetPosition(DOWN);
   arm.setGoalScorePosition(LONG_GOAL);
 
-  arm.setAutoOuttake(true);
+  arm.setAutoOuttake(false);
+
+  // testing distance reset
+  // chassis.getOdometry().setPose({-30, -48, 270}, false);
+  // distanceResetLeft(chassis.getOdometry(), leftDistance);
+  // return;
 
   // printf("%d\n", overallStopwatch.get());
   // arm.score();

@@ -12,10 +12,10 @@
 AllianceColor color = barc::RED;
 
 // side of field to run auton (can be changed on brain)
-AutonSide side = barc::RIGHT;
+AutonSide side = barc::LEFT;
 
 // auton program to run by default (can be changed on brain)
-AutonType autonType = barc::SEVEN_WING;
+AutonType autonType = barc::SOLO_AWP;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
@@ -90,7 +90,7 @@ DynamicPID angularPID_90{.pid = PID{1.5, 0, 9.0}, .minThreshold = 75, .maxThresh
 DynamicPID angularPID_120{.pid = PID{1.6, 0, 11}, .minThreshold = 110, .maxThreshold = 140};
 DynamicPID angularPID_180{.pid = PID{1.6, 0, 11.5}, .minThreshold = 140, .maxThreshold = 360};
 
-PID curvePID{2.5, 0, 10};
+PID curvePID{3, 0, 10};
 PID swingPID{1.9, 0, 10};
 
 // when to exit in turning movements
@@ -131,13 +131,15 @@ TrackingWheel leftMotorsTracking{&leftMotors, wheelDiameter, trackWidth / 2, rpm
 TrackingWheel rightMotorsTracking{&rightMotors, wheelDiameter, trackWidth / 2, rpm};
 Odometry drivetrainOdometry{&leftMotorsTracking, &rightMotorsTracking, imu, barc::OdometryType::DRIVETRAIN};
 
+Odometry verticalOnlyOdometry{&verticalWheel, nullptr, imu, barc::OdometryType::VERTICAL_ONLY};
+
 Chassis chassis{
     leftMotors,
     rightMotors,
     trackWidth,
     wheelDiameter,
     rpm,
-    twoWheelOdometry,
+    verticalOnlyOdometry,
     {lateralPID},
     {angularPID_15, angularPID_30, angularPID_45, angularPID_60, angularPID_90, angularPID_120, angularPID_180},
     curvePID,
@@ -243,3 +245,5 @@ void toggle_hood_piston(bool enabled) {
 }
 
 pros::Distance frontDistance{17};
+pros::Distance leftDistance{15};
+pros::Distance rightDistance{16};

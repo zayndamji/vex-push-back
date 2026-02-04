@@ -7,7 +7,7 @@
 
 namespace barc {
 
-enum OdometryType { VERTICAL_HORIZONTAL, DRIVETRAIN };
+enum OdometryType { VERTICAL_ONLY, VERTICAL_HORIZONTAL, DRIVETRAIN };
 
 class Odometry {
 public:
@@ -15,6 +15,7 @@ public:
   Pose getPose(bool radians = false, bool standardPos = false);
   void printPose(bool radians = false);
   void setPose(Pose pose, bool radians);
+  void updateVerticalOnly();
   void updateVerticalHorizontal();
   void updateDrivetrain();
   void run();
