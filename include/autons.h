@@ -13,6 +13,7 @@ namespace auton {
 
 void seven_wing();
 void four_wing();
+void four_wing_loader();
 void six_three();
 void solo_awp();
 

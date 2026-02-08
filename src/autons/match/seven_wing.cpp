@@ -30,12 +30,17 @@ void auton::seven_wing() {
   toggle_loader_piston();
 
   // drive to loader
-  chassis.moveToPoint(-50, 47.25, {.voltMax = 100, .voltMin = 10, .exitRange = 1});
+  chassis.moveToPoint(-50, 45, {.voltMax = 80, .voltMin = 10, .exitRange = 1});
   chassis.waitUntilDistance(19);
   toggle_loader_piston();
   chassis.waitUntilDone();
   chassis.move(0);
   chassis.turnToHeading(270, {.timeout = 600}).waitUntilDone();
+  if (side == RIGHT) {
+    distanceResetLeft(chassis.getOdometry(), leftDistance);
+  } else {
+    distanceResetRight(chassis.getOdometry(), rightDistance);
+  }
 
   // intake from loader
   intake.setDirection(INTAKE);
@@ -47,6 +52,11 @@ void auton::seven_wing() {
   } else {
     pros::delay(200);
   }
+  if (side == RIGHT) {
+    distanceResetLeft(chassis.getOdometry(), leftDistance);
+  } else {
+    distanceResetRight(chassis.getOdometry(), rightDistance);
+  }
 
   // drive back to goal
   if (side == LEFT) {
@@ -55,6 +65,11 @@ void auton::seven_wing() {
     chassis.moveToPoint(-34, 48.75, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
   toggle_loader_piston();
+  if (side == RIGHT) {
+    distanceResetLeft(chassis.getOdometry(), leftDistance);
+  } else {
+    distanceResetRight(chassis.getOdometry(), rightDistance);
+  }
   // chassis.turnToHeading(270, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // score blocks in the goal
@@ -63,6 +78,11 @@ void auton::seven_wing() {
   chassis.move(-15);
   arm.score();
   pros::delay(600);
+  if (side == RIGHT) {
+    distanceResetLeft(chassis.getOdometry(), leftDistance);
+  } else {
+    distanceResetRight(chassis.getOdometry(), rightDistance);
+  }
 
   // get ready to wing
   if (side == LEFT) {

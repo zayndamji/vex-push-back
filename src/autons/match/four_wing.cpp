@@ -9,12 +9,14 @@ using namespace barc;
 
 void auton::four_wing() {
   if (side == LEFT) {
-    chassis.getOdometry().setPose({-48 + 7.00f + twoWheelOdometry.getPose().y,
-                                   48 - 6.25f - twoWheelOdometry.getPose().x, 90 + twoWheelOdometry.getPose().theta},
+    chassis.getOdometry().setPose({-48 + 7.00f + chassis.getOdometry().getPose().y,
+                                   48 - 6.25f - chassis.getOdometry().getPose().x,
+                                   90 + chassis.getOdometry().getPose().theta},
                                   false);
   } else {
-    chassis.getOdometry().setPose({-48 + 7.00f + twoWheelOdometry.getPose().y,
-                                   -48 + 6.25f - twoWheelOdometry.getPose().x, 90 + twoWheelOdometry.getPose().theta},
+    chassis.getOdometry().setPose({-48 + 7.00f + chassis.getOdometry().getPose().y,
+                                   -48 + 6.25f - chassis.getOdometry().getPose().x,
+                                   90 + chassis.getOdometry().getPose().theta},
                                   false);
   }
 
@@ -38,6 +40,11 @@ void auton::four_wing() {
   }
   pros::delay(100);
   chassis.turnToHeading(270, {.voltMax = 80, .timeout = 800}).waitUntilDone();
+  if (side == RIGHT) {
+    distanceResetLeft(chassis.getOdometry(), leftDistance);
+  } else {
+    distanceResetRight(chassis.getOdometry(), rightDistance);
+  }
 
   // drive back to goal
   chassis.move(-60);
@@ -47,6 +54,12 @@ void auton::four_wing() {
   chassis.move(-20);
   arm.score();
   pros::delay(600);
+
+  if (side == RIGHT) {
+    distanceResetLeft(chassis.getOdometry(), leftDistance);
+  } else {
+    distanceResetRight(chassis.getOdometry(), rightDistance);
+  }
 
   // get ready to wing
   if (side == LEFT) {
