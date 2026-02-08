@@ -58,8 +58,8 @@ void auton::six_three() {
     chassis.turnToPoint(-37, 47, {.exitRange = 1}).waitUntilDone();
     chassis.moveToPoint(-37, 47, {.voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
-    chassis.turnToPoint(-37, 47.5, {.exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-37, 47.5, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-37, 48, {.exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-37, 48, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
   chassis.turnToHeading(270, {.timeout = 500}).waitUntilDone();
   if (side == RIGHT) {
@@ -117,14 +117,14 @@ void auton::six_three() {
     chassis.move(-50);
     pros::delay(200);
     intake.setDirection(INTAKE);
-    chassis.moveToPoint(-26, 24, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
+    chassis.moveToPoint(-28, 24, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
     pros::delay(500);
     toggle_loader_piston();
     chassis.waitUntilDone();
 
     // score 4 blocks in middle goal
-    chassis.turnToPoint(-16.5, 14.25).waitUntilDone();
-    chassis.moveToPoint(-16.5, 14.25, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-18.5, 14.25).waitUntilDone();
+    chassis.moveToPoint(-18.5, 14.25, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
 
     // score into goal
     arm.setAutoOuttake(false);
