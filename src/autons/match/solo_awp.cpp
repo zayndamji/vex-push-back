@@ -22,7 +22,7 @@ void auton::solo_awp() {
   arm.setGoalScorePosition(LONG_GOAL);
 
   // move to loader
-  chassis.moveToPoint(chassis.getOdometry().getPose().x, -45.5, {.voltMax = 70, .voltMin = 10, .exitRange = 1})
+  chassis.moveToPoint(chassis.getOdometry().getPose().x, -45, {.voltMax = 70, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
   toggle_loader_piston();
   intake.move(INTAKE);
@@ -98,22 +98,24 @@ void auton::solo_awp() {
   // return;
 
   // score middle goal
-  chassis.turnToPoint(-15, 14, {.forwards = false, .timeout = 700}).waitUntilDone();
+  chassis.turnToPoint(-14, 14, {.forwards = false, .timeout = 700}).waitUntilDone();
   arm.setGoalScorePosition(MIDDLE_GOAL);
-  chassis.moveToPoint(-15, 14, {.forwards = false, .exitRange = 1, .timeout = 1000}).waitUntilDone();
+  chassis.moveToPoint(-14, 14, {.forwards = false, .exitRange = 1, .timeout = 1000}).waitUntilDone();
   chassis.move(-20);
+  pros::delay(200);
   arm.setHalfScore(true);
   arm.score();
-  pros::delay(700);
+  pros::delay(500);
 
   // drive to loader
   arm.setHalfScore(false);
   arm.setTargetPosition(DOWN);
   arm.setGoalScorePosition(LONG_GOAL);
   chassis.moveToPoint(-43, 36, {.voltMax = 80, .voltMin = 40, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-50.5, 45.75, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-50.5, 46.75, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   intake.setDirection(INTAKE);
-  chassis.turnToHeading(266).waitUntilDone();
+  chassis.turnToHeading(268).waitUntilDone();
+  distanceResetRight(chassis.getOdometry(), rightDistance);
   toggle_loader_piston();
   pros::delay(200);
 
@@ -123,12 +125,10 @@ void auton::solo_awp() {
   pros::delay(700);
   chassis.move(15);
   pros::delay(200);
+  distanceResetRight(chassis.getOdometry(), rightDistance);
 
   // drive back to goal
-  chassis
-      .moveToPoint(-36, chassis.getOdometry().getPose().y,
-                   {.forwards = false, .voltMin = 10, .exitRange = 1, .timeout = 1000})
-      .waitUntilDone();
+  chassis.moveToPoint(-36, 48, {.forwards = false, .voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
   toggle_loader_piston();
   // chassis.turnToHeading(270).waitUntilDone();
 
@@ -142,6 +142,7 @@ void auton::solo_awp() {
     pros::delay(10);
   }
 
+  distanceResetRight(chassis.getOdometry(), rightDistance);
   chassis.move(40);
   pros::delay(100);
 
