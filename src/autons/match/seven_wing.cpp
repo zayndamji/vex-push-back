@@ -30,7 +30,11 @@ void auton::seven_wing() {
   toggle_loader_piston();
 
   // drive to loader
-  chassis.moveToPoint(-50, 45, {.voltMax = 80, .voltMin = 10, .exitRange = 1});
+  if (side == LEFT) {
+    chassis.moveToPoint(-50, 43, {.voltMax = 80, .voltMin = 10, .exitRange = 1});
+  } else {
+    chassis.moveToPoint(-50, 45, {.voltMax = 80, .voltMin = 10, .exitRange = 1});
+  }
   chassis.waitUntilDistance(19);
   toggle_loader_piston();
   chassis.waitUntilDone();
