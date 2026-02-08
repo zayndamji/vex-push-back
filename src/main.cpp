@@ -41,7 +41,7 @@ void initialize() {
 
   lvgl_screen_init();
 
-  // chassis.getOdometry().setPose({-30, -48, 270}, false);
+  // chassis.getOdometry().setPose({-30, 48, 270}, false);
 
   // print PIDs for debugging
   // logMessage(DEBUG, "Lateral PID: %s\n", lateralPID.pid.toString().c_str());
@@ -117,11 +117,11 @@ void autonomous() {
   arm.setTargetPosition(DOWN);
   arm.setGoalScorePosition(LONG_GOAL);
 
-  arm.setAutoOuttake(false);
+  arm.setAutoOuttake(true);
 
   // testing distance reset
-  // chassis.getOdometry().setPose({-30, -48, 270}, false);
-  // distanceResetLeft(chassis.getOdometry(), leftDistance);
+  // chassis.getOdometry().setPose({-30, 48, 270}, false);
+  // distanceResetRight(chassis.getOdometry(), rightDistance);
   // return;
 
   // printf("%d\n", overallStopwatch.get());

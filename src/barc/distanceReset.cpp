@@ -71,11 +71,15 @@ bool barc::distanceResetLeft(Odometry &odom, pros::Distance &distance) {
   const float MM_TO_INCH = 25.4;
   float distanceValue = distance.get() / MM_TO_INCH;
 
+  if (distanceValue > 48 || distanceValue < 0) {
+    return false;
+  }
+
   float angle, angleRad, distanceToWall, newOdomPos;
 
   const float wallDistanceFromCenter = 66.9;
 
-  if (x < 0 && y < 0) { // fourth quadrant (-x, -y)
+  if (x < 0 && y < 0) { // third quadrant (-x, -y)
     if (theta > 260 && theta < 280) {
       angle = theta - 270;
       angleRad = angle * M_PI / 180;
@@ -108,12 +112,16 @@ bool barc::distanceResetRight(Odometry &odom, pros::Distance &distance) {
   const float MM_TO_INCH = 25.4;
   float distanceValue = distance.get() / MM_TO_INCH;
 
+  if (distanceValue > 48 || distanceValue < 0) {
+    return false;
+  }
+
   float angle, angleRad, distanceToWall, newOdomPos;
 
-  const float wallDistanceFromCenter = 64.6;
+  const float wallDistanceFromCenter = 66.6;
 
   if (x < 0 && y > 0) { // second quadrant (-x, +y)
-    if (theta > 255 && theta < 285) {
+    if (theta > 260 && theta < 280) {
       angle = theta - 270;
       angleRad = angle * M_PI / 180;
 
