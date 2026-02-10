@@ -16,13 +16,17 @@ bool barc::distanceResetFront(Odometry &odom, pros::Distance &distance) {
   const float MM_TO_INCH = 25.4;
   float distanceValue = distance.get() / MM_TO_INCH;
 
+  if (distanceValue > 48 || distanceValue < 0) {
+    return false;
+  }
+
   float angle, angleRad, distanceToWall, newOdomPos;
 
-  const float wallDistanceFromCenter = 66.4;
+  const float wallDistanceFromCenter = 67.8;
 
   if (x < 0 && y < 0) { // third quadrant (-x, -y)
-    if (theta > 175 && theta < 185) {
-      angle = theta - 180;
+    if (theta > 260 && theta < 280) {
+      angle = theta - 270;
       angleRad = angle * M_PI / 180;
 
       distanceToWall = distanceValue * cos(angleRad);
@@ -30,8 +34,9 @@ bool barc::distanceResetFront(Odometry &odom, pros::Distance &distance) {
 
       newOdomPos = wallDistanceFromCenter - distanceToWall;
 
-      odom.setPose(Pose(x, -newOdomPos, theta), false);
-      logMessage(DEBUG, "new y pos reset: %.2f\n", -newOdomPos);
+      odom.setPose(Pose(-newOdomPos, y, theta), false);
+      logMessage(DEBUG, "{%.1f, %.1f, %.1f}, new x pos reset: %.2f, {%.1f, %.1f, %.1f}\n", x, y, theta, newOdomPos,
+                 -newOdomPos, y, theta);
     }
 
     else {
@@ -39,9 +44,9 @@ bool barc::distanceResetFront(Odometry &odom, pros::Distance &distance) {
     }
   }
 
-  if (x < 0 && y > 0) { // second quadrant (-x, +y)
-    if (theta < 15 || theta > 345) {
-      angle = reduce_negative_180_to_180(theta);
+  else if (x < 0 && y > 0) { // second quadrant (-x, +y)
+    if (theta > 260 && theta < 280) {
+      angle = theta - 270;
       angleRad = angle * M_PI / 180;
 
       distanceToWall = distanceValue * cos(angleRad);
@@ -49,8 +54,9 @@ bool barc::distanceResetFront(Odometry &odom, pros::Distance &distance) {
 
       newOdomPos = wallDistanceFromCenter - distanceToWall;
 
-      odom.setPose(Pose(x, newOdomPos, theta), false);
-      logMessage(DEBUG, "new y pos reset: %.2f\n", newOdomPos);
+      odom.setPose(Pose(-newOdomPos, y, theta), false);
+      logMessage(DEBUG, "{%.1f, %.1f, %.1f}, new x pos reset: %.2f, {%.1f, %.1f, %.1f}\n", x, y, theta, newOdomPos,
+                 -newOdomPos, y, theta);
     }
 
     else {
@@ -77,7 +83,7 @@ bool barc::distanceResetLeft(Odometry &odom, pros::Distance &distance) {
 
   float angle, angleRad, distanceToWall, newOdomPos;
 
-  const float wallDistanceFromCenter = 66.3;
+  const float wallDistanceFromCenter = 67.3;
 
   if (x < 0 && y < 0) { // third quadrant (-x, -y)
     if (theta > 260 && theta < 280) {
@@ -118,7 +124,7 @@ bool barc::distanceResetRight(Odometry &odom, pros::Distance &distance) {
 
   float angle, angleRad, distanceToWall, newOdomPos;
 
-  const float wallDistanceFromCenter = 65.7;
+  const float wallDistanceFromCenter = 66.2;
 
   if (x < 0 && y > 0) { // second quadrant (-x, +y)
     if (theta > 260 && theta < 280) {
