@@ -13,8 +13,8 @@ void auton::seven_wing() {
                                    90 + chassis.getOdometry().getPose().theta},
                                   false);
   } else {
-    chassis.getOdometry().setPose({-48 + 7.00f + chassis.getOdometry().getPose().y,
-                                   -48 + 6.25f - chassis.getOdometry().getPose().x,
+    chassis.getOdometry().setPose({-48 - 7.00f + chassis.getOdometry().getPose().y,
+                                   -24 + 6.25f - chassis.getOdometry().getPose().x,
                                    90 + chassis.getOdometry().getPose().theta},
                                   false);
   }
@@ -24,16 +24,16 @@ void auton::seven_wing() {
 
   // intake 3-block cluster
   intake.setDirection(INTAKE);
-  chassis.moveToPoint(-20.5, 23.5, {.voltMax = 80, .voltMin = 25, .exitRange = 14}).waitUntilDone();
+  chassis.moveToPoint(-20.5, 23, {.voltMax = 80, .voltMin = 25, .exitRange = 14}).waitUntilDone();
   toggle_loader_piston();
-  chassis.moveToPoint(-20.5, 23.5, {.voltMax = 25, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-20.5, 23, {.voltMax = 25, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_loader_piston();
 
   // drive to loader
   if (side == LEFT) {
     chassis.moveToPoint(-50, 43, {.voltMax = 80, .voltMin = 10, .exitRange = 1});
   } else {
-    chassis.moveToPoint(-50, 45, {.voltMax = 80, .voltMin = 10, .exitRange = 1});
+    chassis.moveToPoint(-50, 43, {.voltMax = 80, .voltMin = 10, .exitRange = 1});
   }
   chassis.waitUntilDistance(19);
   toggle_loader_piston();
@@ -58,8 +58,10 @@ void auton::seven_wing() {
   }
   if (side == RIGHT) {
     distanceResetLeft(chassis.getOdometry(), leftDistance);
+    distanceResetFront(chassis.getOdometry(), frontDistance);
   } else {
     distanceResetRight(chassis.getOdometry(), rightDistance);
+    distanceResetFront(chassis.getOdometry(), frontDistance);
   }
 
   // drive back to goal

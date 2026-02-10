@@ -14,8 +14,8 @@ void auton::four_wing() {
                                    90 + chassis.getOdometry().getPose().theta},
                                   false);
   } else {
-    chassis.getOdometry().setPose({-48 + 7.00f + chassis.getOdometry().getPose().y,
-                                   -48 + 6.25f - chassis.getOdometry().getPose().x,
+    chassis.getOdometry().setPose({-48 - 7.00f + chassis.getOdometry().getPose().y,
+                                   -24 + 6.25f - chassis.getOdometry().getPose().x,
                                    90 + chassis.getOdometry().getPose().theta},
                                   false);
   }
@@ -25,9 +25,9 @@ void auton::four_wing() {
 
   // intake 3-block cluster
   intake.setDirection(INTAKE);
-  chassis.moveToPoint(-20.5, 23.5, {.voltMax = 80, .voltMin = 25, .exitRange = 14}).waitUntilDone();
+  chassis.moveToPoint(-20.5, 23, {.voltMax = 80, .voltMin = 25, .exitRange = 14}).waitUntilDone();
   toggle_loader_piston();
-  chassis.moveToPoint(-20.5, 23.5, {.voltMax = 25, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-20.5, 23, {.voltMax = 25, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   toggle_loader_piston();
 
   // drive to loader
@@ -35,8 +35,8 @@ void auton::four_wing() {
     chassis.turnToPoint(-37, 48, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
     chassis.moveToPoint(-37, 48, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
-    chassis.turnToPoint(-37, 47.75, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-37, 47.75, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-37, 47, {.voltMax = 80, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-37, 47, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
   pros::delay(100);
   chassis.turnToHeading(270, {.voltMax = 80, .timeout = 800}).waitUntilDone();
