@@ -10,8 +10,8 @@ using namespace barc;
 
 void auton::six_three() {
   if (side == LEFT) {
-    chassis.getOdometry().setPose({-48 + 7.00f + chassis.getOdometry().getPose().y,
-                                   48 - 6.25f - chassis.getOdometry().getPose().x,
+    chassis.getOdometry().setPose({-48 - 7.00f + chassis.getOdometry().getPose().y,
+                                   24 - 6.25f - chassis.getOdometry().getPose().x,
                                    90 + chassis.getOdometry().getPose().theta},
                                   false);
   } else {
@@ -55,8 +55,8 @@ void auton::six_three() {
   chassis.waitUntilDone();
   pros::delay(100);
   if (side == LEFT) {
-    chassis.turnToPoint(-37, 47, {.exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-37, 47, {.voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-37, 48.25, {.exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-37, 48.25, {.voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
     chassis.turnToPoint(-37, 48, {.exitRange = 1}).waitUntilDone();
     chassis.moveToPoint(-37, 48, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -170,7 +170,7 @@ void auton::six_three() {
     chassis.move(-30);
     pros::delay(300);
     arm.setGoalScorePosition(barc::MIDDLE_GOAL);
-    chassis.moveToPoint(-14.25, 14, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
+    chassis.moveToPoint(-15, 14, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
     pros::delay(500);
     toggle_loader_piston();
     chassis.waitUntilDone();

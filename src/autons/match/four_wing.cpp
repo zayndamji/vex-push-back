@@ -9,8 +9,8 @@ using namespace barc;
 
 void auton::four_wing() {
   if (side == LEFT) {
-    chassis.getOdometry().setPose({-48 + 7.00f + chassis.getOdometry().getPose().y,
-                                   48 - 6.25f - chassis.getOdometry().getPose().x,
+    chassis.getOdometry().setPose({-48 - 7.00f + chassis.getOdometry().getPose().y,
+                                   24 - 6.25f - chassis.getOdometry().getPose().x,
                                    90 + chassis.getOdometry().getPose().theta},
                                   false);
   } else {
@@ -64,8 +64,8 @@ void auton::four_wing() {
   // get ready to wing
   if (side == LEFT) {
     chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.turnToPoint(-31, 38.25, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
-    chassis.moveToPoint(-31, 38.25, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-31, 38.75, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
+    chassis.moveToPoint(-31, 38.75, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.move(0);
     pros::delay(100);
     chassis.turnToHeading(270, {.timeout = 600}).waitUntilDone();

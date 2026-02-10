@@ -8,8 +8,8 @@ using namespace barc;
 
 void auton::seven_wing() {
   if (side == LEFT) {
-    chassis.getOdometry().setPose({-48 + 7.00f + chassis.getOdometry().getPose().y,
-                                   48 - 6.25f - chassis.getOdometry().getPose().x,
+    chassis.getOdometry().setPose({-48 - 7.00f + chassis.getOdometry().getPose().y,
+                                   24 - 6.25f - chassis.getOdometry().getPose().x,
                                    90 + chassis.getOdometry().getPose().theta},
                                   false);
   } else {
@@ -31,7 +31,7 @@ void auton::seven_wing() {
 
   // drive to loader
   if (side == LEFT) {
-    chassis.moveToPoint(-50, 43, {.voltMax = 80, .voltMin = 10, .exitRange = 1});
+    chassis.moveToPoint(-50, 44.75, {.voltMax = 80, .voltMin = 10, .exitRange = 1});
   } else {
     chassis.moveToPoint(-50, 43, {.voltMax = 80, .voltMin = 10, .exitRange = 1});
   }
@@ -66,7 +66,7 @@ void auton::seven_wing() {
 
   // drive back to goal
   if (side == LEFT) {
-    chassis.moveToPoint(-34, 48.5, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-34, 48, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
     chassis.moveToPoint(-34, 48.75, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
@@ -93,8 +93,8 @@ void auton::seven_wing() {
   // get ready to wing
   if (side == LEFT) {
     chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.turnToPoint(-31, 38.75, {.forwards = false, .exitRange = 1.5, .timeout = 600}).waitUntilDone();
-    chassis.moveToPoint(-31, 38.75, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-31, 39.25, {.forwards = false, .exitRange = 1.5, .timeout = 600}).waitUntilDone();
+    chassis.moveToPoint(-31, 39.25, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.move(0);
     pros::delay(100);
     chassis.turnToHeading(265, {.timeout = 600}).waitUntilDone();
