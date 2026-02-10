@@ -102,6 +102,15 @@ static void event_handler(lv_event_t *e) {
       autonType = PLACEHOLDER_2;
       break;
     case 10:
+      distanceResetLeft(chassis.getOdometry(), leftDistance);
+      break;
+    case 11:
+      distanceResetRight(chassis.getOdometry(), rightDistance);
+      break;
+    case 12:
+      distanceResetFront(chassis.getOdometry(), frontDistance);
+      break;
+    case 13:
       autonType = SKILLS;
       break;
     }
@@ -168,6 +177,10 @@ void lvgl_screen_init() {
 
   create_button("X", 120, 35, 300, 95);
   create_button("X", 120, 35, 300, 140);
+
+  create_button("L", 33, 35, 300, 185);
+  create_button("R", 33, 35, 343, 185);
+  create_button("F", 33, 35, 386, 185);
 
   create_button("Skills", 250, 35, 5, 185);
 
