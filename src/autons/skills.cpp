@@ -26,6 +26,8 @@ void auton::skills() {
                                  90 + twoWheelOdometry.getPose().theta},
                                 false);
 
+  toggle_wing_piston();
+
   //
   // PART A: LOADER 1
   //
