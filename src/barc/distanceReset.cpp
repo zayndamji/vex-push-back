@@ -34,9 +34,9 @@ bool barc::distanceResetFront(Odometry &odom, pros::Distance &distance) {
 
       newOdomPos = wallDistanceFromCenter - distanceToWall;
 
-      odom.setPose(Pose(-newOdomPos, y, theta), false);
-      logMessage(DEBUG, "{%.1f, %.1f, %.1f}, new x pos reset: %.2f, {%.1f, %.1f, %.1f}\n", x, y, theta, newOdomPos,
-                 -newOdomPos, y, theta);
+      // odom.setPose(Pose(-newOdomPos, y, theta), false);
+      logMessage(DEBUG, "{%.1f, %.1f, %.1f}, new x pos reset: %.2f, {%.1f, %.1f, %.1f}, distance reading: %.2f\n", x, y,
+                 theta, newOdomPos, -newOdomPos, y, theta, distanceValue);
     }
 
     else {
@@ -54,7 +54,7 @@ bool barc::distanceResetFront(Odometry &odom, pros::Distance &distance) {
 
       newOdomPos = wallDistanceFromCenter - distanceToWall;
 
-      odom.setPose(Pose(-newOdomPos, y, theta), false);
+      // odom.setPose(Pose(-newOdomPos, y, theta), false);
       logMessage(DEBUG, "{%.1f, %.1f, %.1f}, new x pos reset: %.2f, {%.1f, %.1f, %.1f}\n", x, y, theta, newOdomPos,
                  -newOdomPos, y, theta);
     }
@@ -95,7 +95,7 @@ bool barc::distanceResetLeft(Odometry &odom, pros::Distance &distance) {
 
       newOdomPos = wallDistanceFromCenter - distanceToWall;
 
-      odom.setPose(Pose(x, -newOdomPos, theta), false);
+      // odom.setPose(Pose(x, -newOdomPos, theta), false);
       logMessage(DEBUG, "{%.1f, %.1f, %.1f}, new y pos reset: %.2f, {%.1f, %.1f, %.1f}\n", x, y, theta, newOdomPos, x,
                  newOdomPos, theta);
     }
@@ -124,7 +124,7 @@ bool barc::distanceResetRight(Odometry &odom, pros::Distance &distance) {
 
   float angle, angleRad, distanceToWall, newOdomPos;
 
-  const float wallDistanceFromCenter = 66.2;
+  const float wallDistanceFromCenter = 66.6;
 
   if (x < 0 && y > 0) { // second quadrant (-x, +y)
     if (theta > 260 && theta < 280) {
@@ -136,7 +136,7 @@ bool barc::distanceResetRight(Odometry &odom, pros::Distance &distance) {
 
       newOdomPos = wallDistanceFromCenter - distanceToWall;
 
-      odom.setPose(Pose(x, newOdomPos, theta), false);
+      // odom.setPose(Pose(x, newOdomPos, theta), false);
       logMessage(DEBUG, "{%.1f, %.1f, %.1f}, new y pos reset: %.2f, {%.1f, %.1f, %.1f}\n", x, y, theta, newOdomPos, x,
                  newOdomPos, theta);
     }
@@ -169,22 +169,22 @@ bool barc::angleResetRight(Odometry &odom, pros::Distance &distanceFront, pros::
 
   if (theta < 10 || theta > 350) {
     float newTheta = sanitizeAngle(0 + angleDeg, false);
-    odom.setPose(Pose(x, y, newTheta), false);
+    // odom.setPose(Pose(x, y, newTheta), false);
     logMessage(DEBUG, "new theta reset: %.2f (old was %.2f)\n", newTheta, theta);
     return true;
   } else if (theta > 80 && theta < 100) {
     float newTheta = sanitizeAngle(90 + angleDeg, false);
-    odom.setPose(Pose(x, y, newTheta), false);
+    // odom.setPose(Pose(x, y, newTheta), false);
     logMessage(DEBUG, "new theta reset: %.2f (old was %.2f)\n", newTheta, theta);
     return true;
   } else if (theta > 170 && theta < 190) {
     float newTheta = sanitizeAngle(180 + angleDeg, false);
-    odom.setPose(Pose(x, y, newTheta), false);
+    // odom.setPose(Pose(x, y, newTheta), false);
     logMessage(DEBUG, "new theta reset: %.2f (old was %.2f)\n", newTheta, theta);
     return true;
   } else if (theta > 260 && theta < 280) {
     float newTheta = sanitizeAngle(270 + angleDeg, false);
-    odom.setPose(Pose(x, y, newTheta), false);
+    // odom.setPose(Pose(x, y, newTheta), false);
     logMessage(DEBUG, "new theta reset: %.2f (old was %.2f)\n", newTheta, theta);
     return true;
   }
