@@ -1,6 +1,7 @@
 #include "autons.h"
 #include "barc/arm.hpp"
 #include "barc/distanceReset.hpp"
+#include "barc/util.hpp"
 #include "config.hpp"
 #include "pros/motors.h"
 #include "pros/rtos.hpp"
@@ -55,8 +56,8 @@ void auton::six_three() {
   chassis.waitUntilDone();
   pros::delay(100);
   if (side == LEFT) {
-    chassis.turnToPoint(-37, 48.25, {.exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-37, 48.25, {.voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-37, 48, {.exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-37, 48, {.voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
     chassis.turnToPoint(-37, 48, {.exitRange = 1}).waitUntilDone();
     chassis.moveToPoint(-37, 48, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -85,13 +86,14 @@ void auton::six_three() {
 
   // drive to loader
   if (side == LEFT) {
-    chassis.moveToPoint(-46, 47, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-46, 48, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
     chassis.moveToPoint(-46, 47.5, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
   arm.setTargetPosition(DOWN);
   // pros::delay(100);
-  // chassis.turnToHeading(270, {.timeout = 500}).waitUntilDone();
+  if ((reduce_negative_180_to_180(chassis.getOdometry().getPose(false).theta) - (-90)) > 1)
+    chassis.turnToHeading(270, {.timeout = 500}).waitUntilDone();
   toggle_loader_piston();
   pros::delay(200);
 
@@ -170,7 +172,7 @@ void auton::six_three() {
     chassis.move(-30);
     pros::delay(300);
     arm.setGoalScorePosition(barc::MIDDLE_GOAL);
-    chassis.moveToPoint(-15, 14, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
+    chassis.moveToPoint(-16, 14, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
     pros::delay(500);
     toggle_loader_piston();
     chassis.waitUntilDone();
