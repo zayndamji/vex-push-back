@@ -139,7 +139,7 @@ Chassis chassis{
     trackWidth,
     wheelDiameter,
     rpm,
-    verticalOnlyOdometry,
+    twoWheelOdometry,
     {lateralPID},
     {angularPID_15, angularPID_30, angularPID_45, angularPID_60, angularPID_90, angularPID_120, angularPID_180},
     curvePID,
