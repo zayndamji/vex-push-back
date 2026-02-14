@@ -51,8 +51,8 @@ void refresh_all_buttons() {
   }
 
   else if (autonType == barc::SKILLS) {
-    lv_style_set_border_color(button_map.at(10).style, lv_color_hex(0x39FF14));
-    lv_style_set_text_color(button_map.at(10).style, lv_color_hex(0x39FF14));
+    lv_style_set_border_color(button_map.at(13).style, lv_color_hex(0x39FF14));
+    lv_style_set_text_color(button_map.at(13).style, lv_color_hex(0x39FF14));
   }
 
   for (int i = 0; i < button_map.size(); i++) {
