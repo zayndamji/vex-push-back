@@ -34,7 +34,7 @@ void auton::six_three() {
 
   // intake 2 center blocks
   if (side == LEFT) {
-    chassis.moveToPoint(-8, 42, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-9, 42, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
     chassis.moveToPoint(-8, 42, {.voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
@@ -48,7 +48,11 @@ void auton::six_three() {
   }
 
   // align to goal
-  chassis.moveToPoint(-24, 34, {.forwards = false, .voltMin = 10, .exitRange = 1});
+  if (side == LEFT) {
+    chassis.moveToPoint(-25, 34, {.forwards = false, .voltMin = 10, .exitRange = 1});
+  } else {
+    chassis.moveToPoint(-24, 34, {.forwards = false, .voltMin = 10, .exitRange = 1});
+  }
   intake.setVoltage(80);
   chassis.waitUntilDistance(10);
   intake.setDirection(OFF);
@@ -56,17 +60,17 @@ void auton::six_three() {
   chassis.waitUntilDone();
   pros::delay(100);
   if (side == LEFT) {
-    chassis.turnToPoint(-37, 48, {.exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-37, 48, {.voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-38, 46.5, {.exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-38, 46.5, {.voltMax = 70, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   } else {
     chassis.turnToPoint(-37, 48, {.exitRange = 1}).waitUntilDone();
     chassis.moveToPoint(-37, 48, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
   chassis.turnToHeading(270, {.timeout = 500}).waitUntilDone();
   if (side == RIGHT) {
-    distanceResetLeft(chassis.getOdometry(), leftDistance);
+    // distanceResetLeft(chassis.getOdometry(), leftDistance);
   } else {
-    distanceResetRight(chassis.getOdometry(), rightDistance);
+    // distanceResetRight(chassis.getOdometry(), rightDistance);
   }
 
   // drive back to goal
@@ -79,16 +83,16 @@ void auton::six_three() {
   pros::delay(600);
 
   if (side == RIGHT) {
-    distanceResetLeft(chassis.getOdometry(), leftDistance);
+    // distanceResetLeft(chassis.getOdometry(), leftDistance);
   } else {
-    distanceResetRight(chassis.getOdometry(), rightDistance);
+    // distanceResetRight(chassis.getOdometry(), rightDistance);
   }
 
   // drive to loader
   if (side == LEFT) {
-    chassis.moveToPoint(-46, 48, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  } else {
     chassis.moveToPoint(-46, 47.5, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  } else {
+    chassis.moveToPoint(-46, 48.5, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
   arm.setTargetPosition(DOWN);
   // pros::delay(100);
@@ -101,32 +105,32 @@ void auton::six_three() {
   intake.setDirection(INTAKE);
   chassis.move(60);
   pros::delay(600);
-  chassis.move(20);
+  chassis.move(15);
   if (side == LEFT) {
-    pros::delay(300);
+    pros::delay(350);
   } else {
     pros::delay(300);
   }
 
   if (side == RIGHT) {
-    distanceResetLeft(chassis.getOdometry(), leftDistance);
-    distanceResetFront(chassis.getOdometry(), frontDistance);
+    // distanceResetLeft(chassis.getOdometry(), leftDistance);
+    // distanceResetFront(chassis.getOdometry(), frontDistance);
   } else {
-    distanceResetRight(chassis.getOdometry(), rightDistance);
-    distanceResetFront(chassis.getOdometry(), frontDistance);
+    // distanceResetRight(chassis.getOdometry(), rightDistance);
+    // distanceResetFront(chassis.getOdometry(), frontDistance);
   }
 
   if (side == RIGHT) {
     // move to middle
-    chassis.moveDistance(-8, {.voltMin = 10, .exitRange = 2}).waitUntilDone();
-    distanceResetLeft(chassis.getOdometry(), leftDistance);
-    distanceResetFront(chassis.getOdometry(), frontDistance);
+    chassis.moveDistance(-8, {.forwards = false, .voltMin = 10, .exitRange = 2}).waitUntilDone();
+    // distanceResetLeft(chassis.getOdometry(), leftDistance);
+    // distanceResetFront(chassis.getOdometry(), frontDistance);
     intake.setDirection(INTAKE);
     toggle_loader_piston();
 
     // score 4 blocks in middle goal
-    chassis.turnToPoint(-18.25, 14).waitUntilDone();
-    chassis.moveToPoint(-18.25, 14, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-16.5, 15.5).waitUntilDone();
+    chassis.moveToPoint(-16.5, 15.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
 
     // score into goal
     arm.setAutoOuttake(false);
@@ -137,12 +141,11 @@ void auton::six_three() {
     chassis.move(0);
     pros::delay(400);
 
-    intake.setVoltage(60);
+    // intake.setVoltage(60);
     chassis.move(-10);
     pros::delay(700);
 
-    chassis.moveToPoint(-35.5, 31.25, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1})
-        .waitUntilDone();
+    chassis.moveToPoint(-35.5, 35.5, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.turnToHeading(270).waitUntilDone();
     toggle_wing_piston();
 
@@ -172,13 +175,16 @@ void auton::six_three() {
     chassis.move(-30);
     pros::delay(300);
     arm.setGoalScorePosition(barc::MIDDLE_GOAL);
-    chassis.moveToPoint(-16, 14, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
+    chassis.moveToPoint(-14.75, 14, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
     pros::delay(500);
     toggle_loader_piston();
     chassis.waitUntilDone();
-    pros::delay(1300);
+    chassis.move(-30);
+    pros::delay(600);
+    chassis.move(0);
+    pros::delay(800);
     chassis.move(-20);
-    pros::delay(300);
+    pros::delay(200);
     arm.score(70);
 
     while ((overallStopwatch.get() / 1000.0) < 14.5) {

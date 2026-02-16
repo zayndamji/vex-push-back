@@ -41,9 +41,9 @@ void auton::four_wing() {
   pros::delay(100);
   chassis.turnToHeading(270, {.voltMax = 80, .timeout = 800}).waitUntilDone();
   if (side == RIGHT) {
-    distanceResetLeft(chassis.getOdometry(), leftDistance);
+    // distanceResetLeft(chassis.getOdometry(), leftDistance);
   } else {
-    distanceResetRight(chassis.getOdometry(), rightDistance);
+    // distanceResetRight(chassis.getOdometry(), rightDistance);
   }
 
   // drive back to goal
@@ -56,9 +56,9 @@ void auton::four_wing() {
   pros::delay(600);
 
   if (side == RIGHT) {
-    distanceResetLeft(chassis.getOdometry(), leftDistance);
+    // distanceResetLeft(chassis.getOdometry(), leftDistance);
   } else {
-    distanceResetRight(chassis.getOdometry(), rightDistance);
+    // distanceResetRight(chassis.getOdometry(), rightDistance);
   }
 
   // get ready to wing
@@ -72,8 +72,8 @@ void auton::four_wing() {
     toggle_wing_piston();
   } else {
     chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.turnToPoint(-31, 38.75, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
-    chassis.moveToPoint(-31, 38.75, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-31, 37.75, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
+    chassis.moveToPoint(-31, 37.75, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.move(0);
     pros::delay(100);
     chassis.turnToHeading(270, {.timeout = 600}).waitUntilDone();
