@@ -37,7 +37,7 @@ void initialize() {
   intake.run();
   arm.runTask();
 
-  arm.setGoalScorePosition(MIDDLE_GOAL);
+  arm.setArmTargetGoal(MIDDLE_GOAL);
 
   lvgl_screen_init();
 
@@ -115,7 +115,7 @@ void autonomous() {
   arm.setTaskEnabled(true);
 
   arm.setTargetPosition(DOWN);
-  arm.setGoalScorePosition(LONG_GOAL);
+  arm.setArmTargetGoal(LONG_GOAL);
 
   // testing distance reset
   // chassis.getOdometry().setPose({-30, 48, 270}, false);
@@ -247,7 +247,7 @@ void opcontrol() {
   arm.setTaskEnabled(false);
 
   arm.setTargetPosition(DOWN);
-  arm.setGoalScorePosition(LONG_GOAL);
+  arm.setArmTargetGoal(LONG_GOAL);
 
   // leftDistanceOdometry.setEnabled(true);
   // rightDistanceOdometry.setEnabled(true);
@@ -311,12 +311,12 @@ void opcontrol() {
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
-      GoalScorePosition goalScorePosition = arm.getGoalScorePosition();
+      GoalScorePosition goalScorePosition = arm.getArmTargetGoal();
 
       if (goalScorePosition == LONG_GOAL) {
-        arm.setGoalScorePosition(MIDDLE_GOAL);
+        arm.setArmTargetGoal(MIDDLE_GOAL);
       } else if (goalScorePosition == MIDDLE_GOAL) {
-        arm.setGoalScorePosition(LONG_GOAL);
+        arm.setArmTargetGoal(LONG_GOAL);
       }
     }
 

@@ -336,7 +336,7 @@ void auton::skills() {
 
   // move to center goal
   chassis.turnToPoint(-12, 12, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
-  arm.setGoalScorePosition(barc::MIDDLE_GOAL);
+  arm.setArmTargetGoal(barc::MIDDLE_GOAL);
   chassis.moveToPoint(-12, 12, {.forwards = false, .voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
   chassis.move(-20);
   pros::delay(100);

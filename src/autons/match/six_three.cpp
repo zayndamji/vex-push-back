@@ -23,7 +23,7 @@ void auton::six_three() {
   }
 
   toggle_wing_piston();
-  arm.setGoalScorePosition(LONG_GOAL);
+  arm.setArmTargetGoal(LONG_GOAL);
 
   // intake 3-block cluster
   intake.setDirection(INTAKE);
@@ -174,7 +174,7 @@ void auton::six_three() {
     // drive to upper center goal
     chassis.move(-30);
     pros::delay(300);
-    arm.setGoalScorePosition(barc::MIDDLE_GOAL);
+    arm.setArmTargetGoal(barc::MIDDLE_GOAL);
     chassis.moveToPoint(-14.75, 14, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
     pros::delay(500);
     toggle_loader_piston();
@@ -191,7 +191,7 @@ void auton::six_three() {
       pros::delay(10);
     }
 
-    arm.setGoalScorePosition(LONG_GOAL);
+    arm.setArmTargetGoal(LONG_GOAL);
     arm.score();
 
     // drive forward at auton end

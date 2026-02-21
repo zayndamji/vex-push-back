@@ -20,7 +20,7 @@ void auton::four_wing() {
                                   false);
   }
 
-  arm.setGoalScorePosition(LONG_GOAL);
+  arm.setArmTargetGoal(LONG_GOAL);
   toggle_wing_piston();
 
   // intake 3-block cluster

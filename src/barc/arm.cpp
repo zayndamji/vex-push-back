@@ -23,20 +23,6 @@ Arm::Arm(pros::Motor &motor, pros::Rotation &rotation, barc::Intake &intake)
   rotation.set_position(0);
 }
 
-void Arm::setGoalScorePosition(GoalScorePosition goalScorePosition) {
-  this->goalScorePosition = goalScorePosition;
-
-  if (goalScorePosition == LONG_GOAL) {
-    toggle_scoring_piston(true);
-  } else if (goalScorePosition == MIDDLE_GOAL) {
-    toggle_scoring_piston(false);
-  }
-
-  logMessage(DEBUG, "Set goal score position to %d\n", goalScorePosition);
-}
-
-GoalScorePosition Arm::getGoalScorePosition() { return goalScorePosition; }
-
 void Arm::score() {
   if (goalScorePosition == LONG_GOAL)
     score(110);
@@ -81,7 +67,7 @@ void Arm::moveArmToPosition() {
     }
   } else if (goalScorePosition == MIDDLE_GOAL) {
     if (halfScoreEnabled && actualRotation > armPositions[HALF_MIDDLE] - 3) {
-      setGoalScorePosition(LONG_GOAL);
+      setArmTargetGoal(LONG_GOAL);
       setTargetPosition(DOWN);
     } else if (!halfScoreEnabled && actualRotation > armPositions[MIDDLE] - 3) {
       setTargetPosition(DOWN);
@@ -154,6 +140,20 @@ void Arm::moveArmWithVoltage() { motor.move(armVoltage); }
 /*
 CONFIGURATION
 */
+
+void Arm::setArmTargetGoal(GoalScorePosition goalScorePosition) {
+  this->goalScorePosition = goalScorePosition;
+
+  if (goalScorePosition == LONG_GOAL) {
+    toggle_scoring_piston(true);
+  } else if (goalScorePosition == MIDDLE_GOAL) {
+    toggle_scoring_piston(false);
+  }
+
+  logMessage(DEBUG, "Set goal score position to %d\n", goalScorePosition);
+}
+
+GoalScorePosition Arm::getArmTargetGoal() { return goalScorePosition; }
 
 void Arm::setArmVoltage(int armVoltage) { this->armVoltage = armVoltage; }
 

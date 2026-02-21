@@ -20,9 +20,6 @@ public:
   ArmPosition getTargetPosition();
   double getActualRotation();
 
-  void setGoalScorePosition(GoalScorePosition position);
-  GoalScorePosition getGoalScorePosition();
-
   void setTargetPosition(ArmPosition position);
 
   void moveArmToPosition();
@@ -35,6 +32,9 @@ public:
 
   void setArmVoltage(int armVoltage);
   int getArmVoltage();
+
+  void setArmTargetGoal(GoalScorePosition position);
+  GoalScorePosition getArmTargetGoal();
 
   void setArmHalfScoreEnabled(bool halfScoreEnabled);
   bool getArmHalfScoreEnabled();

@@ -19,7 +19,7 @@ void auton::solo_awp() {
 
   // wing up
   toggle_wing_piston();
-  arm.setGoalScorePosition(LONG_GOAL);
+  arm.setArmTargetGoal(LONG_GOAL);
 
   // move to loader
   chassis.moveToPoint(chassis.getOdometry().getPose().x, -45, {.voltMax = 70, .voltMin = 10, .exitRange = 1})
@@ -101,7 +101,7 @@ void auton::solo_awp() {
 
   // score middle goal
   chassis.turnToPoint(-14, 14, {.forwards = false, .timeout = 700}).waitUntilDone();
-  arm.setGoalScorePosition(MIDDLE_GOAL);
+  arm.setArmTargetGoal(MIDDLE_GOAL);
   chassis.moveToPoint(-14, 14, {.forwards = false, .exitRange = 1, .timeout = 1000}).waitUntilDone();
   chassis.move(-20);
   pros::delay(200);
@@ -112,7 +112,7 @@ void auton::solo_awp() {
   // drive to loader
   arm.setArmHalfScoreEnabled(false);
   arm.setTargetPosition(DOWN);
-  arm.setGoalScorePosition(LONG_GOAL);
+  arm.setArmTargetGoal(LONG_GOAL);
   chassis.moveToPoint(-39, 36, {.voltMax = 80, .voltMin = 40, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-49.5, 48, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   intake.setDirection(INTAKE);
