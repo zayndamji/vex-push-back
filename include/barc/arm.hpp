@@ -17,10 +17,7 @@ class Arm {
 public:
   Arm(pros::Motor &motor, pros::Rotation &rotation, Intake &intake);
 
-  ArmPosition getTargetPosition();
-  double getActualRotation();
-
-  void setTargetPosition(ArmPosition position);
+  // arm control
 
   void moveArmToPosition();
   void moveArmWithVoltage();
@@ -29,6 +26,10 @@ public:
   void score(int armSpeed);
 
   // configuration
+
+  ArmPosition getTargetPosition();
+  void setTargetPosition(ArmPosition position);
+  double getActualRotation();
 
   void setArmVoltage(int armVoltage);
   int getArmVoltage();

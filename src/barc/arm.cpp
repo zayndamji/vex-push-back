@@ -23,33 +23,9 @@ Arm::Arm(pros::Motor &motor, pros::Rotation &rotation, barc::Intake &intake)
   rotation.set_position(0);
 }
 
-void Arm::score() {
-  if (goalScorePosition == LONG_GOAL)
-    score(110);
-  else
-    score(60);
-}
-
-void Arm::score(int armVoltage) {
-  if (goalScorePosition == LONG_GOAL) {
-    setTargetPosition(halfScoreEnabled ? HALF_LONG : LONG);
-    setArmVoltage(armVoltage);
-  } else if (goalScorePosition == MIDDLE_GOAL) {
-    setTargetPosition(halfScoreEnabled ? HALF_MIDDLE : MIDDLE);
-    setArmVoltage(armVoltage);
-  }
-}
-
-void Arm::setTargetPosition(ArmPosition armPosition) {
-  logMessage(TRACE, "%d, %d, %f, %f\n", this->armPosition, armPosition, armPositions[armPosition],
-             armPositions[this->armPosition]);
-
-  this->armPosition = armPosition;
-}
-
-ArmPosition Arm::getTargetPosition() { return armPosition; }
-
-double Arm::getActualRotation() { return rotation.get_position() / 100.0; }
+/*
+ARM CONTROL
+*/
 
 void Arm::moveArmToPosition() {
   if (!armAutomaticControlEnabled)
@@ -137,9 +113,37 @@ void Arm::moveArmToPosition() {
 
 void Arm::moveArmWithVoltage() { motor.move(armVoltage); }
 
+void Arm::score() {
+  if (goalScorePosition == LONG_GOAL)
+    score(110);
+  else
+    score(60);
+}
+
+void Arm::score(int armVoltage) {
+  if (goalScorePosition == LONG_GOAL) {
+    setTargetPosition(halfScoreEnabled ? HALF_LONG : LONG);
+    setArmVoltage(armVoltage);
+  } else if (goalScorePosition == MIDDLE_GOAL) {
+    setTargetPosition(halfScoreEnabled ? HALF_MIDDLE : MIDDLE);
+    setArmVoltage(armVoltage);
+  }
+}
+
 /*
 CONFIGURATION
 */
+
+void Arm::setTargetPosition(ArmPosition armPosition) {
+  logMessage(TRACE, "%d, %d, %f, %f\n", this->armPosition, armPosition, armPositions[armPosition],
+             armPositions[this->armPosition]);
+
+  this->armPosition = armPosition;
+}
+
+ArmPosition Arm::getTargetPosition() { return armPosition; }
+
+double Arm::getActualRotation() { return rotation.get_position() / 100.0; }
 
 void Arm::setArmTargetGoal(GoalScorePosition goalScorePosition) {
   this->goalScorePosition = goalScorePosition;
