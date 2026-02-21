@@ -114,7 +114,7 @@ void autonomous() {
   arm.setArmAutomaticControlEnabled(true);
   arm.setTaskEnabled(true);
 
-  arm.setTargetPosition(DOWN);
+  arm.setArmTargetPosition(DOWN);
   arm.setArmTargetGoal(LONG_GOAL);
 
   // testing distance reset
@@ -211,7 +211,7 @@ void autonomous() {
 
   chassis.move(0);
   intake.setDirection(OFF);
-  arm.setTargetPosition(DOWN);
+  arm.setArmTargetPosition(DOWN);
 
   logMessage(INFO, "Autonomous Duration: %.3lf seconds.\n", (overallStopwatch.get() / 1000.0));
 }
@@ -246,7 +246,7 @@ void opcontrol() {
   arm.setArmAutomaticControlEnabled(true);
   arm.setTaskEnabled(false);
 
-  arm.setTargetPosition(DOWN);
+  arm.setArmTargetPosition(DOWN);
   arm.setArmTargetGoal(LONG_GOAL);
 
   // leftDistanceOdometry.setEnabled(true);
@@ -271,8 +271,8 @@ void opcontrol() {
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
       toggle_hood_piston(true);
       arm.setArmAutomaticControlEnabled(false);
-      arm.setTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
-                                   // essentially readies the arm to go down when R1 is released
+      arm.setArmTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
+                                      // essentially readies the arm to go down when R1 is released
 
       if (autonType == SKILLS) {
         arm.setArmVoltage(60);
@@ -281,7 +281,7 @@ void opcontrol() {
       }
       arm.moveArmWithVoltage();
 
-      if (arm.getActualRotation() < armPositions[INTAKE_STOP]) {
+      if (arm.getArmActualRotation() < armPositions[INTAKE_STOP]) {
         intake.setDirection(INTAKE);
       }
     }
@@ -289,8 +289,8 @@ void opcontrol() {
     else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
       toggle_hood_piston(true);
       arm.setArmAutomaticControlEnabled(false);
-      arm.setTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
-                                   // essentially readies the arm to go down when R1 is released
+      arm.setArmTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
+                                      // essentially readies the arm to go down when R1 is released
 
       if (autonType == SKILLS) {
         arm.setArmVoltage(40);
@@ -299,7 +299,7 @@ void opcontrol() {
       }
       arm.moveArmWithVoltage();
 
-      if (arm.getActualRotation() < armPositions[INTAKE_STOP]) {
+      if (arm.getArmActualRotation() < armPositions[INTAKE_STOP]) {
         intake.setDirection(INTAKE);
       }
     }

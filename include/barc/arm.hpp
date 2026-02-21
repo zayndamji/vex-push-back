@@ -27,9 +27,9 @@ public:
 
   // configuration
 
-  ArmPosition getTargetPosition();
-  void setTargetPosition(ArmPosition position);
-  double getActualRotation();
+  ArmPosition getArmTargetPosition();
+  void setArmTargetPosition(ArmPosition position);
+  double getArmActualRotation();
 
   void setArmVoltage(int armVoltage);
   int getArmVoltage();

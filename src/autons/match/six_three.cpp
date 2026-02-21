@@ -94,7 +94,7 @@ void auton::six_three() {
   } else {
     chassis.moveToPoint(-46, 48.5, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
-  arm.setTargetPosition(DOWN);
+  arm.setArmTargetPosition(DOWN);
   // pros::delay(100);
   if ((reduce_negative_180_to_180(chassis.getOdometry().getPose(false).theta) - (-90)) > 1)
     chassis.turnToHeading(270, {.timeout = 500}).waitUntilDone();

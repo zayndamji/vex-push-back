@@ -33,20 +33,20 @@ void Arm::moveArmToPosition() {
 
   // step 1: check if arm should come back down
 
-  double actualRotation = getActualRotation();
+  double actualRotation = getArmActualRotation();
 
   if (goalScorePosition == LONG_GOAL) {
     if (halfScoreEnabled && actualRotation > armPositions[HALF_LONG] - 3) {
-      setTargetPosition(DOWN);
+      setArmTargetPosition(DOWN);
     } else if (!halfScoreEnabled && actualRotation > armPositions[LONG] - 3) {
-      setTargetPosition(DOWN);
+      setArmTargetPosition(DOWN);
     }
   } else if (goalScorePosition == MIDDLE_GOAL) {
     if (halfScoreEnabled && actualRotation > armPositions[HALF_MIDDLE] - 3) {
       setArmTargetGoal(LONG_GOAL);
-      setTargetPosition(DOWN);
+      setArmTargetPosition(DOWN);
     } else if (!halfScoreEnabled && actualRotation > armPositions[MIDDLE] - 3) {
-      setTargetPosition(DOWN);
+      setArmTargetPosition(DOWN);
     }
   }
 
@@ -122,10 +122,10 @@ void Arm::score() {
 
 void Arm::score(int armVoltage) {
   if (goalScorePosition == LONG_GOAL) {
-    setTargetPosition(halfScoreEnabled ? HALF_LONG : LONG);
+    setArmTargetPosition(halfScoreEnabled ? HALF_LONG : LONG);
     setArmVoltage(armVoltage);
   } else if (goalScorePosition == MIDDLE_GOAL) {
-    setTargetPosition(halfScoreEnabled ? HALF_MIDDLE : MIDDLE);
+    setArmTargetPosition(halfScoreEnabled ? HALF_MIDDLE : MIDDLE);
     setArmVoltage(armVoltage);
   }
 }
@@ -134,16 +134,16 @@ void Arm::score(int armVoltage) {
 CONFIGURATION
 */
 
-void Arm::setTargetPosition(ArmPosition armPosition) {
+void Arm::setArmTargetPosition(ArmPosition armPosition) {
   logMessage(TRACE, "%d, %d, %f, %f\n", this->armPosition, armPosition, armPositions[armPosition],
              armPositions[this->armPosition]);
 
   this->armPosition = armPosition;
 }
 
-ArmPosition Arm::getTargetPosition() { return armPosition; }
+ArmPosition Arm::getArmTargetPosition() { return armPosition; }
 
-double Arm::getActualRotation() { return rotation.get_position() / 100.0; }
+double Arm::getArmActualRotation() { return rotation.get_position() / 100.0; }
 
 void Arm::setArmTargetGoal(GoalScorePosition goalScorePosition) {
   this->goalScorePosition = goalScorePosition;

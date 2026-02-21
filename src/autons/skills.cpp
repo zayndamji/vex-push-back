@@ -92,7 +92,7 @@ void auton::skills() {
   arm.score(75);
   chassis.move(-15);
   pros::delay(1200);
-  arm.setTargetPosition(DOWN);
+  arm.setArmTargetPosition(DOWN);
   pros::delay(500);
   arm.score(110);
   pros::delay(600);
@@ -114,7 +114,7 @@ void auton::skills() {
   //
 
   // move to loader
-  arm.setTargetPosition(DOWN);
+  arm.setArmTargetPosition(DOWN);
   intake.move(INTAKE);
   chassis.moveToPoint(45, 47.5, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(90).waitUntilDone();
@@ -143,7 +143,7 @@ void auton::skills() {
   arm.score(55);
   chassis.move(-15);
   pros::delay(1200);
-  arm.setTargetPosition(DOWN);
+  arm.setArmTargetPosition(DOWN);
   pros::delay(500);
   arm.score(127);
   pros::delay(500);
@@ -165,7 +165,7 @@ void auton::skills() {
   //
 
   // drive to third loader
-  arm.setTargetPosition(DOWN);
+  arm.setArmTargetPosition(DOWN);
   intake.setDirection(OUTTAKE);
   chassis.moveDistance(12, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   // intake.setDirection(INTAKE);
@@ -248,7 +248,7 @@ void auton::skills() {
   arm.score(70);
   chassis.move(-15);
   pros::delay(1100);
-  arm.setTargetPosition(DOWN);
+  arm.setArmTargetPosition(DOWN);
   pros::delay(500);
   arm.score(110);
   pros::delay(600);
@@ -270,7 +270,7 @@ void auton::skills() {
   //
 
   // move to loader
-  arm.setTargetPosition(DOWN);
+  arm.setArmTargetPosition(DOWN);
   intake.move(INTAKE);
   chassis.moveToPoint(-47, -47.75, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(270).waitUntilDone();
@@ -301,7 +301,7 @@ void auton::skills() {
   arm.score(55);
   chassis.move(-15);
   pros::delay(1200);
-  arm.setTargetPosition(DOWN);
+  arm.setArmTargetPosition(DOWN);
   pros::delay(500);
   arm.score(127);
   pros::delay(500);
@@ -323,7 +323,7 @@ void auton::skills() {
   //
 
   // move and intake first middle cluster
-  arm.setTargetPosition(DOWN);
+  arm.setArmTargetPosition(DOWN);
   chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   intake.setVoltage(127);
   intake.setDirection(INTAKE);
