@@ -65,12 +65,8 @@ ArmPosition Arm::getTargetPosition() { return armPosition; }
 
 double Arm::getActualRotation() { return rotation.get_position() / 100.0; }
 
-void Arm::setAutoArmEnabled(bool autoArmEnabled) { this->autoArmEnabled = autoArmEnabled; }
-
-bool Arm::getAutoArmEnabled() { return autoArmEnabled; }
-
 void Arm::moveArmToPosition() {
-  if (!autoArmEnabled)
+  if (!armAutomaticControlEnabled)
     return;
 
   // step 1: check if arm should come back down
@@ -166,6 +162,12 @@ bool Arm::getArmHalfScoreEnabled() { return halfScoreEnabled; }
 void Arm::setArmVoltage(int armVoltage) { this->armVoltage = armVoltage; }
 
 int Arm::getArmVoltage() { return armVoltage; }
+
+void Arm::setArmAutomaticControlEnabled(bool armAutomaticControlEnabled) {
+  this->armAutomaticControlEnabled = armAutomaticControlEnabled;
+}
+
+bool Arm::getArmAutomaticControlEnabled() { return armAutomaticControlEnabled; }
 
 /*
 TASK

@@ -111,7 +111,7 @@ void autonomous() {
   intake.setVoltage(127);
   intake.setTaskEnabled(true);
 
-  arm.setAutoArmEnabled(true);
+  arm.setArmAutomaticControlEnabled(true);
   arm.setTaskEnabled(true);
 
   arm.setTargetPosition(DOWN);
@@ -243,7 +243,7 @@ void opcontrol() {
   intake.setVoltage(127);
   intake.setTaskEnabled(false);
 
-  arm.setAutoArmEnabled(true);
+  arm.setArmAutomaticControlEnabled(true);
   arm.setTaskEnabled(false);
 
   arm.setTargetPosition(DOWN);
@@ -270,7 +270,7 @@ void opcontrol() {
 
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
       toggle_hood_piston(true);
-      arm.setAutoArmEnabled(false);
+      arm.setArmAutomaticControlEnabled(false);
       arm.setTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
                                    // essentially readies the arm to go down when R1 is released
 
@@ -288,7 +288,7 @@ void opcontrol() {
 
     else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
       toggle_hood_piston(true);
-      arm.setAutoArmEnabled(false);
+      arm.setArmAutomaticControlEnabled(false);
       arm.setTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
                                    // essentially readies the arm to go down when R1 is released
 
@@ -307,7 +307,7 @@ void opcontrol() {
     else {
       arm.setArmVoltage(127);
       arm.moveArmWithVoltage();
-      arm.setAutoArmEnabled(true);
+      arm.setArmAutomaticControlEnabled(true);
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {

@@ -28,9 +28,6 @@ public:
   void moveArmToPosition();
   void moveArmWithVoltage();
 
-  void setAutoArmEnabled(bool enabled);
-  bool getAutoArmEnabled();
-
   void score();
   void score(int armSpeed);
 
@@ -42,6 +39,9 @@ public:
   void setArmVoltage(int armVoltage);
   int getArmVoltage();
 
+  void setArmAutomaticControlEnabled(bool enabled);
+  bool getArmAutomaticControlEnabled();
+
   // task
 
   void setTaskEnabled(bool taskEnabled);
@@ -50,19 +50,22 @@ public:
   void runTask();
 
 private:
+  // devices
   pros::Motor &motor;
   pros::Rotation &rotation;
   barc::Intake &intake;
 
-  bool halfScoreEnabled = false;
   GoalScorePosition goalScorePosition = LONG_GOAL;
   ArmPosition armPosition = DOWN;
-  int armVoltage = 127;
 
+  // configuration
+  volatile bool halfScoreEnabled = false;
+  volatile int armVoltage = 127;
+  volatile bool armAutomaticControlEnabled = false;
+
+  // task
   volatile bool taskEnabled = false;
   pros::Task *armTask = nullptr;
-
-  volatile bool autoArmEnabled = false;
 };
 
 } // namespace barc
