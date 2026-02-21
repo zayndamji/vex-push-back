@@ -51,7 +51,7 @@ void auton::solo_awp() {
   arm.score(100);
   pros::delay(600);
   intake.setDirection(OUTTAKE);
-  arm.setHalfScore(true);
+  arm.setArmHalfScoreEnabled(true);
   arm.score();
 
   // reset position
@@ -70,7 +70,7 @@ void auton::solo_awp() {
 
   // intake 3-block cluster
   chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  arm.setHalfScore(false);
+  arm.setArmHalfScoreEnabled(false);
   arm.setTargetPosition(DOWN);
   // chassis.turnToHeading(0).waitUntilDone();
   // return;
@@ -105,12 +105,12 @@ void auton::solo_awp() {
   chassis.moveToPoint(-14, 14, {.forwards = false, .exitRange = 1, .timeout = 1000}).waitUntilDone();
   chassis.move(-20);
   pros::delay(200);
-  arm.setHalfScore(true);
+  arm.setArmHalfScoreEnabled(true);
   arm.score();
   pros::delay(500);
 
   // drive to loader
-  arm.setHalfScore(false);
+  arm.setArmHalfScoreEnabled(false);
   arm.setTargetPosition(DOWN);
   arm.setGoalScorePosition(LONG_GOAL);
   chassis.moveToPoint(-39, 36, {.voltMax = 80, .voltMin = 40, .exitRange = 1}).waitUntilDone();
