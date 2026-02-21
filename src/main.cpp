@@ -275,9 +275,9 @@ void opcontrol() {
                                    // essentially readies the arm to go down when R1 is released
 
       if (autonType == SKILLS) {
-        arm.setArmSpeed(60);
+        arm.setArmVoltage(60);
       } else {
-        arm.setArmSpeed(127);
+        arm.setArmVoltage(127);
       }
       arm.moveArmWithVoltage();
 
@@ -293,9 +293,9 @@ void opcontrol() {
                                    // essentially readies the arm to go down when R1 is released
 
       if (autonType == SKILLS) {
-        arm.setArmSpeed(40);
+        arm.setArmVoltage(40);
       } else {
-        arm.setArmSpeed(60);
+        arm.setArmVoltage(60);
       }
       arm.moveArmWithVoltage();
 
@@ -305,7 +305,7 @@ void opcontrol() {
     }
 
     else {
-      arm.setArmSpeed(127);
+      arm.setArmVoltage(127);
       arm.moveArmWithVoltage();
       arm.setAutoArmEnabled(true);
     }

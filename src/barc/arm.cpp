@@ -44,13 +44,13 @@ void Arm::score() {
     score(60);
 }
 
-void Arm::score(int armSpeed) {
+void Arm::score(int armVoltage) {
   if (goalScorePosition == LONG_GOAL) {
     setTargetPosition(halfScoreEnabled ? HALF_LONG : LONG);
-    setArmSpeed(armSpeed);
+    setArmVoltage(armVoltage);
   } else if (goalScorePosition == MIDDLE_GOAL) {
     setTargetPosition(halfScoreEnabled ? HALF_MIDDLE : MIDDLE);
-    setArmSpeed(armSpeed);
+    setArmVoltage(armVoltage);
   }
 }
 
@@ -134,7 +134,7 @@ void Arm::moveArmToPosition() {
   double currentPosition = rotation.get_position() / 100.0;
   double aimedPosition = armPositions[armPosition];
 
-  double speed = armSpeed;
+  double speed = armVoltage;
   double diff = currentPosition - aimedPosition;
 
   if (armPosition == DOWN) {
@@ -145,25 +145,27 @@ void Arm::moveArmToPosition() {
 
   double exitRange = 1;
   if (std::abs(diff) > exitRange) {
-    setArmSpeed(speed);
+    setArmVoltage(speed);
     moveArmWithVoltage();
   } else {
-    setArmSpeed(0);
+    setArmVoltage(0);
     moveArmWithVoltage();
   }
 }
 
-void Arm::setArmSpeed(int armSpeed) { this->armSpeed = armSpeed; }
-
-void Arm::moveArmWithVoltage() { motor.move(armSpeed); }
+void Arm::moveArmWithVoltage() { motor.move(armVoltage); }
 
 /*
-GETTERS & SETTERS
+CONFIGURATION
 */
 
 void Arm::setArmHalfScoreEnabled(bool halfScoreEnabled) { this->halfScoreEnabled = halfScoreEnabled; }
 
 bool Arm::getArmHalfScoreEnabled() { return halfScoreEnabled; }
+
+void Arm::setArmVoltage(int armVoltage) { this->armVoltage = armVoltage; }
+
+int Arm::getArmVoltage() { return armVoltage; }
 
 /*
 TASK

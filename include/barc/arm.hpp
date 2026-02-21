@@ -26,7 +26,6 @@ public:
   void setTargetPosition(ArmPosition position);
 
   void moveArmToPosition();
-  void setArmSpeed(int armSpeed);
   void moveArmWithVoltage();
 
   void setAutoArmEnabled(bool enabled);
@@ -35,10 +34,13 @@ public:
   void score();
   void score(int armSpeed);
 
-  // getters and setters
+  // configuration
 
   void setArmHalfScoreEnabled(bool halfScoreEnabled);
   bool getArmHalfScoreEnabled();
+
+  void setArmVoltage(int armVoltage);
+  int getArmVoltage();
 
   // task
 
@@ -55,7 +57,7 @@ private:
   bool halfScoreEnabled = false;
   GoalScorePosition goalScorePosition = LONG_GOAL;
   ArmPosition armPosition = DOWN;
-  int armSpeed = 127;
+  int armVoltage = 127;
 
   volatile bool taskEnabled = false;
   pros::Task *armTask = nullptr;
