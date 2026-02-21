@@ -35,7 +35,7 @@ void initialize() {
   chassis.getOdometry().run();
   chassis.run();
   intake.run();
-  arm.run();
+  arm.runTask();
 
   arm.setGoalScorePosition(MIDDLE_GOAL);
 

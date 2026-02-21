@@ -29,10 +29,6 @@ public:
   void setArmSpeed(int armSpeed);
   void moveArmWithVoltage();
 
-  void setTaskEnabled(bool taskEnabled);
-  bool getTaskEnabled();
-  void run();
-
   void setAutoArmEnabled(bool enabled);
   bool getAutoArmEnabled();
 
@@ -46,6 +42,13 @@ public:
 
   void setArmHalfScoreEnabled(bool halfScoreEnabled);
   bool getArmHalfScoreEnabled();
+
+  // task
+
+  void setTaskEnabled(bool taskEnabled);
+  bool getTaskEnabled();
+
+  void runTask();
 
 private:
   pros::Motor &motor;

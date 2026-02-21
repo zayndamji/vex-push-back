@@ -69,10 +69,6 @@ void Arm::setAutoArmEnabled(bool autoArmEnabled) { this->autoArmEnabled = autoAr
 
 bool Arm::getAutoArmEnabled() { return autoArmEnabled; }
 
-void Arm::setTaskEnabled(bool taskEnabled) { this->taskEnabled = taskEnabled; }
-
-bool Arm::getTaskEnabled() { return taskEnabled; }
-
 void Arm::moveArmToPosition() {
   if (!autoArmEnabled)
     return;
@@ -161,11 +157,23 @@ void Arm::setAutoOuttake(bool enabled) { this->autoOuttake = enabled; }
 
 bool Arm::getAutoOuttake() { return this->autoOuttake; }
 
+/*
+GETTERS & SETTERS
+*/
+
 void Arm::setArmHalfScoreEnabled(bool halfScoreEnabled) { this->halfScoreEnabled = halfScoreEnabled; }
 
 bool Arm::getArmHalfScoreEnabled() { return halfScoreEnabled; }
 
-void Arm::run() {
+/*
+TASK
+*/
+
+void Arm::setTaskEnabled(bool taskEnabled) { this->taskEnabled = taskEnabled; }
+
+bool Arm::getTaskEnabled() { return taskEnabled; }
+
+void Arm::runTask() {
   if (armTask == nullptr) {
     armTask = new pros::Task{[&] {
       uint32_t last = pros::c::millis();
