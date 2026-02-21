@@ -23,10 +23,6 @@ Arm::Arm(pros::Motor &motor, pros::Rotation &rotation, barc::Intake &intake)
   rotation.set_position(0);
 }
 
-void Arm::setHalfScore(bool halfScore) { this->halfScore = halfScore; }
-
-bool Arm::getHalfScore() { return halfScore; }
-
 void Arm::setGoalScorePosition(GoalScorePosition goalScorePosition) {
   this->goalScorePosition = goalScorePosition;
 
@@ -50,10 +46,10 @@ void Arm::score() {
 
 void Arm::score(int armSpeed) {
   if (goalScorePosition == LONG_GOAL) {
-    setTargetPosition(halfScore ? HALF_LONG : LONG);
+    setTargetPosition(halfScoreEnabled ? HALF_LONG : LONG);
     setArmSpeed(armSpeed);
   } else if (goalScorePosition == MIDDLE_GOAL) {
-    setTargetPosition(halfScore ? HALF_MIDDLE : MIDDLE);
+    setTargetPosition(halfScoreEnabled ? HALF_MIDDLE : MIDDLE);
     setArmSpeed(armSpeed);
   }
 }
@@ -86,16 +82,16 @@ void Arm::moveArmToPosition() {
   double actualRotation = getActualRotation();
 
   if (goalScorePosition == LONG_GOAL) {
-    if (halfScore && actualRotation > armPositions[HALF_LONG] - 3) {
+    if (halfScoreEnabled && actualRotation > armPositions[HALF_LONG] - 3) {
       setTargetPosition(DOWN);
-    } else if (!halfScore && actualRotation > armPositions[LONG] - 3) {
+    } else if (!halfScoreEnabled && actualRotation > armPositions[LONG] - 3) {
       setTargetPosition(DOWN);
     }
   } else if (goalScorePosition == MIDDLE_GOAL) {
-    if (halfScore && actualRotation > armPositions[HALF_MIDDLE] - 3) {
+    if (halfScoreEnabled && actualRotation > armPositions[HALF_MIDDLE] - 3) {
       setGoalScorePosition(LONG_GOAL);
       setTargetPosition(DOWN);
-    } else if (!halfScore && actualRotation > armPositions[MIDDLE] - 3) {
+    } else if (!halfScoreEnabled && actualRotation > armPositions[MIDDLE] - 3) {
       setTargetPosition(DOWN);
     }
   }
@@ -164,6 +160,10 @@ void Arm::moveArmWithVoltage() { motor.move(armSpeed); }
 void Arm::setAutoOuttake(bool enabled) { this->autoOuttake = enabled; }
 
 bool Arm::getAutoOuttake() { return this->autoOuttake; }
+
+void Arm::setArmHalfScoreEnabled(bool halfScoreEnabled) { this->halfScoreEnabled = halfScoreEnabled; }
+
+bool Arm::getArmHalfScoreEnabled() { return halfScoreEnabled; }
 
 void Arm::run() {
   if (armTask == nullptr) {

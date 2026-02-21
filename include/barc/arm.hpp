@@ -20,9 +20,6 @@ public:
   ArmPosition getTargetPosition();
   double getActualRotation();
 
-  void setHalfScore(bool halfScore);
-  bool getHalfScore();
-
   void setGoalScorePosition(GoalScorePosition position);
   GoalScorePosition getGoalScorePosition();
 
@@ -45,12 +42,17 @@ public:
   void score();
   void score(int armSpeed);
 
+  // getters and setters
+
+  void setArmHalfScoreEnabled(bool halfScoreEnabled);
+  bool getArmHalfScoreEnabled();
+
 private:
   pros::Motor &motor;
   pros::Rotation &rotation;
   barc::Intake &intake;
 
-  bool halfScore = false;
+  bool halfScoreEnabled = false;
   GoalScorePosition goalScorePosition = LONG_GOAL;
   ArmPosition armPosition = DOWN;
   int armSpeed = 127;
