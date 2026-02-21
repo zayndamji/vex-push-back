@@ -33,11 +33,11 @@ public:
 
   // configuration
 
-  void setArmHalfScoreEnabled(bool halfScoreEnabled);
-  bool getArmHalfScoreEnabled();
-
   void setArmVoltage(int armVoltage);
   int getArmVoltage();
+
+  void setArmHalfScoreEnabled(bool halfScoreEnabled);
+  bool getArmHalfScoreEnabled();
 
   void setArmAutomaticControlEnabled(bool enabled);
   bool getArmAutomaticControlEnabled();
@@ -59,8 +59,8 @@ private:
   ArmPosition armPosition = DOWN;
 
   // configuration
-  volatile bool halfScoreEnabled = false;
   volatile int armVoltage = 127;
+  volatile bool halfScoreEnabled = false;
   volatile bool armAutomaticControlEnabled = false;
 
   // task

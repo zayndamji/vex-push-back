@@ -155,13 +155,13 @@ void Arm::moveArmWithVoltage() { motor.move(armVoltage); }
 CONFIGURATION
 */
 
-void Arm::setArmHalfScoreEnabled(bool halfScoreEnabled) { this->halfScoreEnabled = halfScoreEnabled; }
-
-bool Arm::getArmHalfScoreEnabled() { return halfScoreEnabled; }
-
 void Arm::setArmVoltage(int armVoltage) { this->armVoltage = armVoltage; }
 
 int Arm::getArmVoltage() { return armVoltage; }
+
+void Arm::setArmHalfScoreEnabled(bool halfScoreEnabled) { this->halfScoreEnabled = halfScoreEnabled; }
+
+bool Arm::getArmHalfScoreEnabled() { return halfScoreEnabled; }
 
 void Arm::setArmAutomaticControlEnabled(bool armAutomaticControlEnabled) {
   this->armAutomaticControlEnabled = armAutomaticControlEnabled;
