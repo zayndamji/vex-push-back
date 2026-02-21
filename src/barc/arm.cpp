@@ -107,15 +107,19 @@ void Arm::moveArmToPosition() {
     intake.setDirection(INTAKE);
   }
 
-  // step 4: outtake if arm is above INTAKE_STOP position
+  /* OLD CODE
 
-  if (actualRotation > armPositions[INTAKE_STOP]) {
-    intake.setDirection(OUTTAKE);
-  } else if (actualRotation <= armPositions[INTAKE_STOP]) {
-    if (autoOuttake) {
-      intake.setDirection(INTAKE);
+    // step 4: outtake if arm is above INTAKE_STOP position
+
+    if (actualRotation > armPositions[INTAKE_STOP]) {
+      intake.setDirection(OUTTAKE);
+    } else if (actualRotation <= armPositions[INTAKE_STOP]) {
+      if (autoOuttake) {
+        intake.setDirection(INTAKE);
+      }
     }
-  }
+
+  */
 
   // step 5: bring arm to DOWN if it is stuck
 
@@ -152,10 +156,6 @@ void Arm::moveArmToPosition() {
 void Arm::setArmSpeed(int armSpeed) { this->armSpeed = armSpeed; }
 
 void Arm::moveArmWithVoltage() { motor.move(armSpeed); }
-
-void Arm::setAutoOuttake(bool enabled) { this->autoOuttake = enabled; }
-
-bool Arm::getAutoOuttake() { return this->autoOuttake; }
 
 /*
 GETTERS & SETTERS

@@ -133,7 +133,7 @@ void auton::six_three() {
     chassis.moveToPoint(-16.5, 15.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
 
     // score into goal
-    arm.setAutoOuttake(false);
+    // arm.setAutoOuttake(false);
     intake.setVoltage(50);
     intake.setDirection(OUTTAKE);
     chassis.turnToHeading(135, {.timeout = 500}).waitUntilDone();

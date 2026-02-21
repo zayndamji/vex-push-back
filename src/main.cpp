@@ -117,8 +117,6 @@ void autonomous() {
   arm.setTargetPosition(DOWN);
   arm.setGoalScorePosition(LONG_GOAL);
 
-  arm.setAutoOuttake(true);
-
   // testing distance reset
   // chassis.getOdometry().setPose({-30, 48, 270}, false);
   // distanceResetRight(chassis.getOdometry(), rightDistance);
@@ -250,8 +248,6 @@ void opcontrol() {
 
   arm.setTargetPosition(DOWN);
   arm.setGoalScorePosition(LONG_GOAL);
-
-  arm.setAutoOuttake(false);
 
   // leftDistanceOdometry.setEnabled(true);
   // rightDistanceOdometry.setEnabled(true);
