@@ -72,11 +72,11 @@ void Scorer::moveArmToPosition() {
   }
 
   double exitRange = 1;
-  if (std::abs(diff) > exitRange) {
-    setVoltage(speed);
+  if (std::abs(diff) < exitRange || (armTargetPosition == DOWN && currentPosition < armTargetPositions[DOWN])) {
+    setVoltage(0);
     moveArmWithVoltage();
   } else {
-    setVoltage(0);
+    setVoltage(speed);
     moveArmWithVoltage();
   }
 }
@@ -109,6 +109,7 @@ void Scorer::score() {
 }
 
 void Scorer::score(int armVoltage) {
+  scorer.setPTOEnabled(true);
   if (armTargetGoal == LONG_GOAL) {
     setArmTargetPosition(armHalfScoreEnabled ? HALF_LONG : LONG);
     setVoltage(armVoltage);
@@ -157,7 +158,10 @@ void Scorer::setArmAutomaticControlEnabled(bool armAutomaticControlEnabled) {
 
 bool Scorer::getArmAutomaticControlEnabled() { return armAutomaticControlEnabled; }
 
-void Scorer::setIntakeDirection(IntakeDirection intakeDirection) { this->intakeDirection = intakeDirection; }
+void Scorer::setIntakeDirection(IntakeDirection intakeDirection) {
+  setPTOEnabled(false);
+  this->intakeDirection = intakeDirection;
+}
 
 IntakeDirection Scorer::getIntakeDirection() { return this->intakeDirection; }
 

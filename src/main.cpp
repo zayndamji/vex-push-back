@@ -114,6 +114,11 @@ void autonomous() {
   scorer.setArmTargetPosition(DOWN);
   scorer.setArmTargetGoal(LONG_GOAL);
 
+  scorer.score();
+  pros::delay(3000);
+
+  return;
+
   // testing distance reset
   // chassis.getOdometry().setPose({-30, 48, 270}, false);
   // distanceResetRight(chassis.getOdometry(), rightDistance);
@@ -207,7 +212,6 @@ void autonomous() {
   }
 
   chassis.move(0);
-  scorer.setIntakeDirection(OFF);
   scorer.setArmTargetPosition(DOWN);
 
   logMessage(INFO, "Autonomous Duration: %.3lf seconds.\n", (overallStopwatch.get() / 1000.0));
@@ -254,11 +258,9 @@ void opcontrol() {
   uint32_t last = pros::c::millis();
   while (true) {
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-      scorer.setPTOEnabled(false);
       scorer.setVoltage(127);
       scorer.setIntakeDirection(INTAKE);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-      scorer.setPTOEnabled(false);
       scorer.setVoltage(70);
       scorer.setIntakeDirection(OUTTAKE);
     } else {
