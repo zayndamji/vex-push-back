@@ -26,7 +26,7 @@ ARM CONTROL
 */
 
 void Arm::moveArmToPosition() {
-  if (!armAutomaticControlEnabled)
+  if (!armAutomaticControlEnabled || !ptoEnabled)
     return;
 
   // step 1: check if arm should come back down
@@ -41,7 +41,6 @@ void Arm::moveArmToPosition() {
     }
   } else if (goalScorePosition == MIDDLE_GOAL) {
     if (halfScoreEnabled && actualRotation > armPositions[HALF_MIDDLE] - 3) {
-      setArmTargetGoal(LONG_GOAL);
       setArmTargetPosition(DOWN);
     } else if (!halfScoreEnabled && actualRotation > armPositions[MIDDLE] - 3) {
       setArmTargetPosition(DOWN);
@@ -51,41 +50,12 @@ void Arm::moveArmToPosition() {
   // step 2: bring hood up if arm is moving to score
 
   if (armPosition != DOWN || actualRotation > armPositions[DOWN] + 4) {
-    // printf("h %d\n", overallStopwatch.get());
     toggle_hood_piston(true);
   } else {
     toggle_hood_piston(false);
   }
 
-  // step 3: run intake if aiming for position above DOWN and is below the INTAKE_STOP position
-
-  if (armPosition != DOWN && actualRotation < armPositions[INTAKE_STOP]) {
-    setIntakeDirection(INTAKE);
-  }
-
-  /* OLD CODE
-
-    // step 4: outtake if arm is above INTAKE_STOP position
-
-    if (actualRotation > armPositions[INTAKE_STOP]) {
-      intake.setDirection(OUTTAKE);
-    } else if (actualRotation <= armPositions[INTAKE_STOP]) {
-      if (autoOuttake) {
-        intake.setDirection(INTAKE);
-      }
-    }
-
-  */
-
-  // step 5: bring arm to DOWN if it is stuck
-
-  // if (armPosition != DOWN && actualRotation > armPositions[INTAKE_STOP] && intake.getVelocity() < 5) {
-  //   printf("Warning, intake stuck at %lf velocity, bringing arm down from %lf deg\n", intake.getVelocity(),
-  //          actualRotation);
-  //   armPosition = DOWN;
-  // }
-
-  // step 6: physically move arm to target position
+  // step 4: physically move arm to target position
 
   double currentPosition = rotation.get_position() / 100.0;
   double aimedPosition = armPositions[armPosition];
@@ -110,6 +80,11 @@ void Arm::moveArmToPosition() {
 }
 
 void Arm::moveIntake() {
+  if (ptoEnabled)
+    return;
+
+  toggle_hood_piston(false);
+
   if (intakeDirection == INTAKE) {
     setVoltage(127);
     moveArmWithVoltage();
