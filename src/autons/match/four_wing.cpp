@@ -1,5 +1,4 @@
 #include "autons.h"
-#include "barc/intake.hpp"
 #include "config.hpp"
 #include "pros/device.hpp"
 #include "pros/motors.h"
@@ -24,7 +23,7 @@ void auton::four_wing() {
   toggle_wing_piston();
 
   // intake 3-block cluster
-  intake.setDirection(INTAKE);
+  arm.setIntakeDirection(INTAKE);
   chassis.moveToPoint(-20.5, 23, {.voltMax = 80, .voltMin = 25, .exitRange = 14}).waitUntilDone();
   toggle_loader_piston();
   chassis.moveToPoint(-20.5, 23, {.voltMax = 25, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -107,7 +106,7 @@ void auton::four_wing() {
     pros::delay(10);
   }
 
-  intake.move(OFF);
+  arm.setIntakeDirection(OFF);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
   chassis.move(0);
 }

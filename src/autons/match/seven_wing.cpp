@@ -1,5 +1,4 @@
 #include "autons.h"
-#include "barc/intake.hpp"
 #include "barc/stopwatch.h"
 #include "config.hpp"
 #include "pros/rtos.hpp"
@@ -23,7 +22,7 @@ void auton::seven_wing() {
   toggle_wing_piston();
 
   // intake 3-block cluster
-  intake.setDirection(INTAKE);
+  arm.setIntakeDirection(INTAKE);
   chassis.moveToPoint(-20.5, 23, {.voltMax = 80, .voltMin = 25, .exitRange = 14}).waitUntilDone();
   toggle_loader_piston();
   chassis.moveToPoint(-20.5, 23, {.voltMax = 25, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -47,7 +46,7 @@ void auton::seven_wing() {
   }
 
   // intake from loader
-  intake.setDirection(INTAKE);
+  arm.setIntakeDirection(INTAKE);
   chassis.move(60);
   pros::delay(625);
   chassis.move(15);
@@ -136,6 +135,6 @@ void auton::seven_wing() {
   chassis.move(30);
   pros::delay(100);
 
-  intake.move(OFF);
+  arm.setIntakeDirection(OFF);
   chassis.move(0);
 }

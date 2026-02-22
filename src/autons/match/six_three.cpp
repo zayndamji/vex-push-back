@@ -26,7 +26,7 @@ void auton::six_three() {
   arm.setArmTargetGoal(LONG_GOAL);
 
   // intake 3-block cluster
-  intake.setDirection(INTAKE);
+  arm.setIntakeDirection(INTAKE);
   chassis.moveToPoint(-20.5, 23.5, {.voltMax = 70, .voltMin = 25, .exitRange = 14}).waitUntilDone();
   toggle_loader_piston();
   chassis.moveToPoint(-20.5, 23.5, {.voltMax = 25, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -53,10 +53,10 @@ void auton::six_three() {
   } else {
     chassis.moveToPoint(-24, 34, {.forwards = false, .voltMin = 10, .exitRange = 1});
   }
-  intake.setVoltage(80);
+  arm.setVoltage(80);
   chassis.waitUntilDistance(10);
-  intake.setDirection(OFF);
-  intake.setVoltage(127);
+  arm.setIntakeDirection(OFF);
+  arm.setVoltage(127);
   chassis.waitUntilDone();
   pros::delay(100);
   if (side == LEFT) {
@@ -102,7 +102,7 @@ void auton::six_three() {
   pros::delay(200);
 
   // intake from loader
-  intake.setDirection(INTAKE);
+  arm.setIntakeDirection(INTAKE);
   chassis.move(60);
   pros::delay(600);
   chassis.move(15);
@@ -125,7 +125,7 @@ void auton::six_three() {
     chassis.moveDistance(-8, {.forwards = false, .voltMin = 10, .exitRange = 2}).waitUntilDone();
     // distanceResetLeft(chassis.getOdometry(), leftDistance);
     // distanceResetFront(chassis.getOdometry(), frontDistance);
-    intake.setDirection(INTAKE);
+    arm.setIntakeDirection(INTAKE);
     toggle_loader_piston();
 
     // score 4 blocks in middle goal
@@ -134,14 +134,14 @@ void auton::six_three() {
 
     // score into goal
     // arm.setAutoOuttake(false);
-    intake.setVoltage(50);
-    intake.setDirection(OUTTAKE);
+    arm.setVoltage(50);
+    arm.setIntakeDirection(OUTTAKE);
     chassis.turnToHeading(135, {.timeout = 500}).waitUntilDone();
 
     chassis.move(0);
     pros::delay(400);
 
-    // intake.setVoltage(60);
+    // arm.setVoltage(60);
     chassis.move(-10);
     pros::delay(700);
 
@@ -168,7 +168,7 @@ void auton::six_three() {
       pros::delay(10);
     }
 
-    intake.move(OFF);
+    arm.setIntakeDirection(OFF);
     chassis.move(0);
   } else {
     // drive to upper center goal
@@ -202,7 +202,7 @@ void auton::six_three() {
     chassis.move(40);
     pros::delay(200);
 
-    intake.move(OFF);
+    arm.setIntakeDirection(OFF);
     chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
     chassis.move(0);
   }

@@ -1,7 +1,6 @@
 #include "barc/arm.hpp"
 #include "api.hpp"
 #include "config.hpp"
-#include "intake.hpp"
 #include "pros/motors.h"
 
 using namespace barc;
@@ -15,8 +14,7 @@ std::vector<float> armPositions = {
     145  // MIDDLE
 };
 
-Arm::Arm(pros::Motor &motor, pros::Rotation &rotation, barc::Intake &intake)
-    : motor(motor), rotation(rotation), intake(intake) {
+Arm::Arm(pros::Motor &motor, pros::Rotation &rotation) : motor(motor), rotation(rotation) {
   motor.set_brake_mode_all(pros::E_MOTOR_BRAKE_BRAKE);
 
   rotation.set_data_rate(10);
@@ -62,7 +60,7 @@ void Arm::moveArmToPosition() {
   // step 3: run intake if aiming for position above DOWN and is below the INTAKE_STOP position
 
   if (armPosition != DOWN && actualRotation < armPositions[INTAKE_STOP]) {
-    intake.setDirection(INTAKE);
+    setIntakeDirection(INTAKE);
   }
 
   /* OLD CODE
@@ -92,7 +90,7 @@ void Arm::moveArmToPosition() {
   double currentPosition = rotation.get_position() / 100.0;
   double aimedPosition = armPositions[armPosition];
 
-  double speed = armVoltage;
+  double speed = voltage;
   double diff = currentPosition - aimedPosition;
 
   if (armPosition == DOWN) {
@@ -103,15 +101,15 @@ void Arm::moveArmToPosition() {
 
   double exitRange = 1;
   if (std::abs(diff) > exitRange) {
-    setArmVoltage(speed);
+    setVoltage(speed);
     moveArmWithVoltage();
   } else {
-    setArmVoltage(0);
+    setVoltage(0);
     moveArmWithVoltage();
   }
 }
 
-void Arm::moveArmWithVoltage() { motor.move(armVoltage); }
+void Arm::moveArmWithVoltage() { motor.move(voltage); }
 
 void Arm::score() {
   if (goalScorePosition == LONG_GOAL)
@@ -123,10 +121,10 @@ void Arm::score() {
 void Arm::score(int armVoltage) {
   if (goalScorePosition == LONG_GOAL) {
     setArmTargetPosition(halfScoreEnabled ? HALF_LONG : LONG);
-    setArmVoltage(armVoltage);
+    setVoltage(armVoltage);
   } else if (goalScorePosition == MIDDLE_GOAL) {
     setArmTargetPosition(halfScoreEnabled ? HALF_MIDDLE : MIDDLE);
-    setArmVoltage(armVoltage);
+    setVoltage(armVoltage);
   }
 }
 
@@ -159,10 +157,6 @@ void Arm::setArmTargetGoal(GoalScorePosition goalScorePosition) {
 
 GoalScorePosition Arm::getArmTargetGoal() { return goalScorePosition; }
 
-void Arm::setArmVoltage(int armVoltage) { this->armVoltage = armVoltage; }
-
-int Arm::getArmVoltage() { return armVoltage; }
-
 void Arm::setArmHalfScoreEnabled(bool halfScoreEnabled) { this->halfScoreEnabled = halfScoreEnabled; }
 
 bool Arm::getArmHalfScoreEnabled() { return halfScoreEnabled; }
@@ -172,6 +166,14 @@ void Arm::setArmAutomaticControlEnabled(bool armAutomaticControlEnabled) {
 }
 
 bool Arm::getArmAutomaticControlEnabled() { return armAutomaticControlEnabled; }
+
+void Arm::setIntakeDirection(IntakeDirection direction) { this->intakeDirection = intakeDirection; }
+
+IntakeDirection Arm::getIntakeDirection() { return this->intakeDirection; }
+
+void Arm::setVoltage(int voltage) { this->voltage = voltage; }
+
+int Arm::getVoltage() { return voltage; }
 
 /*
 TASK

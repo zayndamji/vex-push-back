@@ -1,5 +1,4 @@
 #include "autons.h"
-#include "barc/intake.hpp"
 #include "config.hpp"
 
 using namespace barc;
@@ -25,7 +24,8 @@ void auton::solo_awp() {
   chassis.moveToPoint(chassis.getOdometry().getPose().x, -45, {.voltMax = 70, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
   toggle_loader_piston();
-  intake.move(INTAKE);
+  arm.setIntakeDirection(INTAKE);
+  arm.moveArmWithVoltage();
   chassis.turnToHeading(270).waitUntilDone();
   // distanceResetLeft(chassis.getOdometry(), leftDistance);
 
@@ -50,7 +50,7 @@ void auton::solo_awp() {
   chassis.move(-15);
   arm.score(100);
   pros::delay(600);
-  intake.setDirection(OUTTAKE);
+  arm.setIntakeDirection(OUTTAKE);
   arm.setArmHalfScoreEnabled(true);
   arm.score();
 
@@ -75,9 +75,9 @@ void auton::solo_awp() {
   // chassis.turnToHeading(0).waitUntilDone();
   // return;
   chassis.turnToPoint(-25.25, -23).waitUntilDone();
-  intake.setDirection(INTAKE);
+  arm.setIntakeDirection(INTAKE);
   chassis.moveToPoint(-25.25, -23, {.voltMax = 90, .voltMin = 30, .exitRange = 12}).waitUntilDone();
-  intake.setDirection(INTAKE);
+  arm.setIntakeDirection(INTAKE);
   toggle_loader_piston();
   chassis.moveToPoint(-25.25, -23, {.voltMax = 30, .voltMin = 10, .exitRange = 3}).waitUntilDone();
   toggle_loader_piston();
@@ -115,14 +115,14 @@ void auton::solo_awp() {
   arm.setArmTargetGoal(LONG_GOAL);
   chassis.moveToPoint(-39, 36, {.voltMax = 80, .voltMin = 40, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-49.5, 48, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  intake.setDirection(INTAKE);
+  arm.setIntakeDirection(INTAKE);
   chassis.turnToHeading(270).waitUntilDone();
   // distanceResetRight(chassis.getOdometry(), rightDistance);
   toggle_loader_piston();
   pros::delay(200);
 
   // intake from loader
-  intake.setDirection(INTAKE);
+  arm.setIntakeDirection(INTAKE);
   chassis.move(65);
   pros::delay(700);
   chassis.move(15);
@@ -150,6 +150,7 @@ void auton::solo_awp() {
   pros::delay(100);
 
   arm.setArmTargetPosition(DOWN);
-  intake.move(OFF);
+  arm.setIntakeDirection(OFF);
+  arm.moveArmWithVoltage();
   chassis.move(0);
 }

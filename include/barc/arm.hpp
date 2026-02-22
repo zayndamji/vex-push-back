@@ -1,7 +1,6 @@
 #pragma once
 
 #include "api.hpp"
-#include "barc/intake.hpp"
 #include "pros/adi.hpp"
 #include "pros/motors.hpp"
 #include "pros/rotation.hpp"
@@ -12,10 +11,11 @@ namespace barc {
 
 enum GoalScorePosition { LONG_GOAL = 0, MIDDLE_GOAL };
 enum ArmPosition { DOWN = 0, INTAKE_STOP, HALF_LONG, HALF_MIDDLE, LONG, MIDDLE };
+enum IntakeDirection { INTAKE = 0, OUTTAKE, OFF };
 
 class Arm {
 public:
-  Arm(pros::Motor &motor, pros::Rotation &rotation, Intake &intake);
+  Arm(pros::Motor &motor, pros::Rotation &rotation);
 
   // arm control
 
@@ -31,9 +31,6 @@ public:
   void setArmTargetPosition(ArmPosition position);
   double getArmActualRotation();
 
-  void setArmVoltage(int armVoltage);
-  int getArmVoltage();
-
   void setArmTargetGoal(GoalScorePosition position);
   GoalScorePosition getArmTargetGoal();
 
@@ -42,6 +39,12 @@ public:
 
   void setArmAutomaticControlEnabled(bool enabled);
   bool getArmAutomaticControlEnabled();
+
+  void setIntakeDirection(IntakeDirection direction);
+  IntakeDirection getIntakeDirection();
+
+  void setVoltage(int voltage);
+  int getVoltage();
 
   // task
 
@@ -54,15 +57,15 @@ private:
   // devices
   pros::Motor &motor;
   pros::Rotation &rotation;
-  barc::Intake &intake;
 
   GoalScorePosition goalScorePosition = LONG_GOAL;
   ArmPosition armPosition = DOWN;
 
   // configuration
-  volatile int armVoltage = 127;
   volatile bool halfScoreEnabled = false;
   volatile bool armAutomaticControlEnabled = false;
+  volatile IntakeDirection intakeDirection = OFF;
+  volatile int voltage = 127;
 
   // task
   volatile bool taskEnabled = false;

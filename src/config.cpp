@@ -153,21 +153,13 @@ Chassis chassis{
     swingSmallExit,
     slew};
 
-#define INTAKE_MOTOR_LEFT 11
-#define INTAKE_MOTOR_RIGHT -12
-
-pros::Motor intakeMotorLeft{INTAKE_MOTOR_LEFT, pros::MotorGears::green, pros::MotorUnits::degrees};
-pros::Motor intakeMotorRight{INTAKE_MOTOR_RIGHT, pros::MotorGears::green, pros::MotorUnits::degrees};
-
-Intake intake{intakeMotorLeft, intakeMotorRight};
-
 #define ARM_MOTOR 20
 #define ARM_ROTATION -19
 
 pros::Motor armMotor{ARM_MOTOR, pros::MotorGears::red, pros::MotorUnits::degrees};
 pros::Rotation armRotation{ARM_ROTATION};
 
-Arm arm{armMotor, armRotation, intake};
+Arm arm{armMotor, armRotation};
 
 #define SCORING_PISTON_PORT 'A'
 

@@ -2,7 +2,6 @@
 #include "barc/arm.hpp"
 #include "barc/chassis.hpp"
 #include "barc/distanceReset.hpp"
-#include "barc/intake.hpp"
 #include "barc/log.hpp"
 #include "barc/test.hpp"
 #include "config.hpp"
@@ -34,7 +33,6 @@ void initialize() {
 
   chassis.getOdometry().run();
   chassis.run();
-  intake.run();
   arm.runTask();
 
   arm.setArmTargetGoal(MIDDLE_GOAL);
@@ -108,8 +106,7 @@ void autonomous() {
   chassis.setMovementsEnabled(true);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
-  intake.setVoltage(127);
-  intake.setTaskEnabled(true);
+  arm.setVoltage(127);
 
   arm.setArmAutomaticControlEnabled(true);
   arm.setTaskEnabled(true);
@@ -210,7 +207,7 @@ void autonomous() {
   }
 
   chassis.move(0);
-  intake.setDirection(OFF);
+  arm.setIntakeDirection(OFF);
   arm.setArmTargetPosition(DOWN);
 
   logMessage(INFO, "Autonomous Duration: %.3lf seconds.\n", (overallStopwatch.get() / 1000.0));
@@ -240,8 +237,7 @@ void opcontrol() {
   chassis.setMovementsEnabled(false);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
-  intake.setVoltage(127);
-  intake.setTaskEnabled(false);
+  arm.setVoltage(127);
 
   arm.setArmAutomaticControlEnabled(true);
   arm.setTaskEnabled(false);
@@ -258,14 +254,14 @@ void opcontrol() {
   uint32_t last = pros::c::millis();
   while (true) {
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-      intake.setVoltage(127);
-      intake.setDirection(INTAKE);
+      arm.setVoltage(127);
+      arm.setIntakeDirection(INTAKE);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-      intake.setVoltage(70);
-      intake.setDirection(OUTTAKE);
+      arm.setVoltage(70);
+      arm.setIntakeDirection(OUTTAKE);
     } else {
-      intake.setVoltage(127);
-      intake.setDirection(OFF);
+      arm.setVoltage(127);
+      arm.setIntakeDirection(OFF);
     }
 
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
@@ -275,14 +271,14 @@ void opcontrol() {
                                       // essentially readies the arm to go down when R1 is released
 
       if (autonType == SKILLS) {
-        arm.setArmVoltage(60);
+        arm.setVoltage(60);
       } else {
-        arm.setArmVoltage(127);
+        arm.setVoltage(127);
       }
       arm.moveArmWithVoltage();
 
       if (arm.getArmActualRotation() < armPositions[INTAKE_STOP]) {
-        intake.setDirection(INTAKE);
+        arm.setIntakeDirection(INTAKE);
       }
     }
 
@@ -293,19 +289,19 @@ void opcontrol() {
                                       // essentially readies the arm to go down when R1 is released
 
       if (autonType == SKILLS) {
-        arm.setArmVoltage(40);
+        arm.setVoltage(40);
       } else {
-        arm.setArmVoltage(60);
+        arm.setVoltage(60);
       }
       arm.moveArmWithVoltage();
 
       if (arm.getArmActualRotation() < armPositions[INTAKE_STOP]) {
-        intake.setDirection(INTAKE);
+        arm.setIntakeDirection(INTAKE);
       }
     }
 
     else {
-      arm.setArmVoltage(127);
+      arm.setVoltage(127);
       arm.moveArmWithVoltage();
       arm.setArmAutomaticControlEnabled(true);
     }
@@ -322,10 +318,6 @@ void opcontrol() {
 
     if (!arm.getTaskEnabled()) {
       arm.moveArmToPosition();
-    }
-
-    if (!intake.getTaskEnabled()) {
-      intake.move();
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
