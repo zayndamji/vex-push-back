@@ -21,25 +21,29 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
 // left side of drivetrain motors (negative means reversed)
 
-#define LEFT_MOTOR_PORT_F -8
-#define LEFT_MOTOR_PORT_M -9
-#define LEFT_MOTOR_PORT_B -10
+#define LEFT_MOTOR_PORT_F -13
+#define LEFT_MOTOR_PORT_M -12
+#define LEFT_MOTOR_PORT_B -11
+#define LEFT_MOTOR_PORT_5W 14
 
-pros::MotorGroup leftMotors{
-    {LEFT_MOTOR_PORT_F, LEFT_MOTOR_PORT_M, LEFT_MOTOR_PORT_B}, pros::MotorGears::blue, pros::MotorUnits::degrees};
+pros::MotorGroup leftMotors{{LEFT_MOTOR_PORT_F, LEFT_MOTOR_PORT_M, LEFT_MOTOR_PORT_B, LEFT_MOTOR_PORT_5W},
+                            pros::MotorGears::blue,
+                            pros::MotorUnits::degrees};
 
 // right side of drivetrain motors
 
-#define RIGHT_MOTOR_PORT_F 1
-#define RIGHT_MOTOR_PORT_M 2
-#define RIGHT_MOTOR_PORT_B 3
+#define RIGHT_MOTOR_PORT_F 20
+#define RIGHT_MOTOR_PORT_M 19
+#define RIGHT_MOTOR_PORT_B 18
+#define RIGHT_MOTOR_PORT_5W -17
 
-pros::MotorGroup rightMotors{
-    {RIGHT_MOTOR_PORT_F, RIGHT_MOTOR_PORT_M, RIGHT_MOTOR_PORT_B}, pros::MotorGears::blue, pros::MotorUnits::degrees};
+pros::MotorGroup rightMotors{{RIGHT_MOTOR_PORT_F, RIGHT_MOTOR_PORT_M, RIGHT_MOTOR_PORT_B, RIGHT_MOTOR_PORT_5W},
+                             pros::MotorGears::blue,
+                             pros::MotorUnits::degrees};
 
 // vertical odometry wheel port, diameter, and distance
 
-#define VERTICAL_PORT 6
+#define VERTICAL_PORT 21
 #define VERTICAL_WHEEL_DIAMETER 2
 #define VERTICAL_DISTANCE 0.25
 
@@ -48,7 +52,7 @@ TrackingWheel verticalWheel{&vertical, VERTICAL_WHEEL_DIAMETER, VERTICAL_DISTANC
 
 // horizontal odometry wheel port, diameter, and distance
 
-#define HORIZONTAL_PORT -5
+#define HORIZONTAL_PORT -21
 #define HORIZONTAL_WHEEL_DIAMETER 2
 #define HORIZONTAL_DISTANCE -2.375
 
@@ -57,7 +61,7 @@ TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL
 
 // inertial sensor (IMU_SCALE is how much the imu reports when the robot spins 360 deg)
 
-#define IMU_PORT 18
+#define IMU_PORT 21
 // #define IMU_SCALE 359.802 // old
 // #define IMU_SCALE 360.398 // intermediate
 #define IMU_SCALE 360.29288 // new
@@ -153,17 +157,15 @@ Chassis chassis{
     swingSmallExit,
     slew};
 
-#define ARM_MOTOR 20
-#define ARM_ROTATION -19
-
-pros::Motor armMotor{ARM_MOTOR, pros::MotorGears::red, pros::MotorUnits::degrees};
-pros::Rotation armRotation{ARM_ROTATION};
-
+#define SCORER_MOTOR -5
+#define ARM_ROTATION -7
 #define PTO_PISTON_PORT 'G'
 
+pros::Motor scorerMotor{SCORER_MOTOR, pros::MotorGears::red, pros::MotorUnits::degrees};
+pros::Rotation armRotation{ARM_ROTATION};
 pros::adi::Pneumatics ptoPiston{PTO_PISTON_PORT, false};
 
-Scorer scorer{armMotor, armRotation, ptoPiston};
+Scorer scorer{scorerMotor, armRotation, ptoPiston};
 
 #define SCORING_PISTON_PORT 'A'
 
@@ -183,7 +185,7 @@ void toggle_scoring_piston(bool enabled) {
   logMessage(barc::DEBUG, "Scoring piston set to %d.\n", enabled);
 }
 
-#define LOADER_PISTON_PORT 'B'
+#define LOADER_PISTON_PORT 'H'
 
 pros::adi::Pneumatics loaderPiston{LOADER_PISTON_PORT, false};
 
@@ -222,7 +224,7 @@ void toggle_wing_piston(bool enabled) {
   logMessage(barc::DEBUG, "Wing piston set to %d.\n", enabled);
 }
 
-#define HOOD_PISTON_PORT 'D'
+#define HOOD_PISTON_PORT 'B'
 
 pros::adi::Pneumatics hoodPiston{HOOD_PISTON_PORT, false};
 
@@ -240,6 +242,6 @@ void toggle_hood_piston(bool enabled) {
   logMessage(barc::DEBUG, "Hood piston set to %d.\n", enabled);
 }
 
-pros::Distance frontDistance{17};
-pros::Distance leftDistance{15};
-pros::Distance rightDistance{16};
+pros::Distance frontDistance{21};
+pros::Distance leftDistance{21};
+pros::Distance rightDistance{21};

@@ -254,17 +254,23 @@ void opcontrol() {
   uint32_t last = pros::c::millis();
   while (true) {
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+      scorer.setPTOEnabled(false);
       scorer.setVoltage(127);
       scorer.setIntakeDirection(INTAKE);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
+      scorer.setPTOEnabled(false);
       scorer.setVoltage(70);
       scorer.setIntakeDirection(OUTTAKE);
     } else {
-      scorer.setVoltage(127);
-      scorer.setIntakeDirection(OFF);
+      if (!scorer.getPTOEnabled()) {
+        scorer.setVoltage(127);
+        scorer.setIntakeDirection(OFF);
+      }
     }
 
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+      scorer.setPTOEnabled(true);
+
       toggle_hood_piston(true);
       scorer.setArmAutomaticControlEnabled(false);
       scorer.setArmTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
@@ -276,13 +282,11 @@ void opcontrol() {
         scorer.setVoltage(127);
       }
       scorer.moveArmWithVoltage();
-
-      if (scorer.getArmActualRotation() < armPositions[INTAKE_STOP]) {
-        scorer.setIntakeDirection(INTAKE);
-      }
     }
 
     else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+      scorer.setPTOEnabled(true);
+
       toggle_hood_piston(true);
       scorer.setArmAutomaticControlEnabled(false);
       scorer.setArmTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
@@ -294,16 +298,17 @@ void opcontrol() {
         scorer.setVoltage(60);
       }
       scorer.moveArmWithVoltage();
-
-      if (scorer.getArmActualRotation() < armPositions[INTAKE_STOP]) {
-        scorer.setIntakeDirection(INTAKE);
-      }
     }
 
     else {
-      scorer.setVoltage(127);
-      scorer.moveArmWithVoltage();
-      scorer.setArmAutomaticControlEnabled(true);
+      if (scorer.getPTOEnabled() && scorer.getArmActualRotation() > armPositions[ABOVE_DOWN]) {
+        scorer.setVoltage(127);
+        scorer.setArmAutomaticControlEnabled(true);
+      }
+
+      else if (scorer.getArmActualRotation() <= armPositions[ABOVE_DOWN]) {
+        scorer.setPTOEnabled(false);
+      }
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
@@ -317,7 +322,15 @@ void opcontrol() {
     }
 
     if (!scorer.getTaskEnabled()) {
-      scorer.moveArmToPosition();
+      if (!scorer.getPTOEnabled()) {
+        scorer.moveIntake();
+      } else {
+        if (scorer.getArmAutomaticControlEnabled()) {
+          scorer.moveArmToPosition();
+        } else {
+          scorer.moveArmWithVoltage();
+        }
+      }
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {

@@ -8,7 +8,7 @@ using namespace barc;
 
 std::vector<float> armPositions = {
     0,   // DOWN
-    40,  // INTAKE_STOP
+    4,   // ABOVE_DOWN
     70,  // HALF_LONG
     70,  // HALF_MIDDLE
     140, // LONG
@@ -51,13 +51,13 @@ void Scorer::moveArmToPosition() {
 
   // step 2: bring hood up if arm is moving to score
 
-  if (armPosition != DOWN || actualRotation > armPositions[DOWN] + 4) {
+  if (armPosition != DOWN || actualRotation > armPositions[ABOVE_DOWN]) {
     toggle_hood_piston(true);
   } else {
     toggle_hood_piston(false);
   }
 
-  // step 4: physically move arm to target position
+  // step 3: physically move arm to target position
 
   double currentPosition = rotation.get_position() / 100.0;
   double aimedPosition = armPositions[armPosition];
