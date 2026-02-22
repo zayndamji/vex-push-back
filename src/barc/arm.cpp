@@ -109,6 +109,19 @@ void Arm::moveArmToPosition() {
   }
 }
 
+void Arm::moveIntake() {
+  if (intakeDirection == INTAKE) {
+    setVoltage(127);
+    moveArmWithVoltage();
+  } else if (intakeDirection == OUTTAKE) {
+    setVoltage(-127);
+    moveArmWithVoltage();
+  } else {
+    setVoltage(0);
+    moveArmWithVoltage();
+  }
+}
+
 void Arm::moveArmWithVoltage() { motor.move(voltage); }
 
 void Arm::score() {
@@ -175,6 +188,10 @@ void Arm::setVoltage(int voltage) { this->voltage = voltage; }
 
 int Arm::getVoltage() { return voltage; }
 
+void Arm::setPTOEnabled(bool ptoEnabled) { this->ptoEnabled = ptoEnabled; }
+
+bool Arm::getPTOEnabled() { return ptoEnabled; }
+
 /*
 TASK
 */
@@ -189,7 +206,11 @@ void Arm::runTask() {
       uint32_t last = pros::c::millis();
       while (true) {
         if (taskEnabled) {
-          moveArmToPosition();
+          if (!ptoEnabled) {
+            moveIntake();
+          } else {
+            moveArmToPosition();
+          }
         }
 
         pros::c::task_delay_until(&last, 10);

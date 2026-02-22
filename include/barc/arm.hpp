@@ -20,6 +20,8 @@ public:
   // arm control
 
   void moveArmToPosition();
+  void moveIntake();
+
   void moveArmWithVoltage();
 
   void score();
@@ -46,6 +48,9 @@ public:
   void setVoltage(int voltage);
   int getVoltage();
 
+  void setPTOEnabled(bool ptoEnabled);
+  bool getPTOEnabled();
+
   // task
 
   void setTaskEnabled(bool taskEnabled);
@@ -66,6 +71,7 @@ private:
   volatile bool armAutomaticControlEnabled = false;
   volatile IntakeDirection intakeDirection = OFF;
   volatile int voltage = 127;
+  volatile bool ptoEnabled = false;
 
   // task
   volatile bool taskEnabled = false;
