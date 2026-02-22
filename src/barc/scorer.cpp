@@ -1,6 +1,7 @@
 #include "barc/scorer.hpp"
 #include "api.hpp"
 #include "config.hpp"
+#include "pros/adi.hpp"
 #include "pros/motors.h"
 
 using namespace barc;
@@ -14,7 +15,8 @@ std::vector<float> armPositions = {
     145  // MIDDLE
 };
 
-Scorer::Scorer(pros::Motor &motor, pros::Rotation &rotation) : motor(motor), rotation(rotation) {
+Scorer::Scorer(pros::Motor &motor, pros::Rotation &rotation, pros::adi::Pneumatics &pto)
+    : motor(motor), rotation(rotation), pto(pto) {
   motor.set_brake_mode_all(pros::E_MOTOR_BRAKE_BRAKE);
 
   rotation.set_data_rate(10);
@@ -155,7 +157,7 @@ void Scorer::setArmAutomaticControlEnabled(bool armAutomaticControlEnabled) {
 
 bool Scorer::getArmAutomaticControlEnabled() { return armAutomaticControlEnabled; }
 
-void Scorer::setIntakeDirection(IntakeDirection direction) { this->intakeDirection = intakeDirection; }
+void Scorer::setIntakeDirection(IntakeDirection intakeDirection) { this->intakeDirection = intakeDirection; }
 
 IntakeDirection Scorer::getIntakeDirection() { return this->intakeDirection; }
 
@@ -163,7 +165,10 @@ void Scorer::setVoltage(int voltage) { this->voltage = voltage; }
 
 int Scorer::getVoltage() { return voltage; }
 
-void Scorer::setPTOEnabled(bool ptoEnabled) { this->ptoEnabled = ptoEnabled; }
+void Scorer::setPTOEnabled(bool ptoEnabled) {
+  pto.set_value(ptoEnabled);
+  this->ptoEnabled = ptoEnabled;
+}
 
 bool Scorer::getPTOEnabled() { return ptoEnabled; }
 

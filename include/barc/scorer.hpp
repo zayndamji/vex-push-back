@@ -15,7 +15,7 @@ enum IntakeDirection { INTAKE = 0, OUTTAKE, OFF };
 
 class Scorer {
 public:
-  Scorer(pros::Motor &motor, pros::Rotation &rotation);
+  Scorer(pros::Motor &motor, pros::Rotation &rotation, pros::adi::Pneumatics &pto);
 
   // arm control
 
@@ -42,7 +42,7 @@ public:
   void setArmAutomaticControlEnabled(bool enabled);
   bool getArmAutomaticControlEnabled();
 
-  void setIntakeDirection(IntakeDirection direction);
+  void setIntakeDirection(IntakeDirection intakeDirection);
   IntakeDirection getIntakeDirection();
 
   void setVoltage(int voltage);
@@ -62,6 +62,7 @@ private:
   // devices
   pros::Motor &motor;
   pros::Rotation &rotation;
+  pros::adi::Pneumatics &pto;
 
   GoalScorePosition goalScorePosition = LONG_GOAL;
   ArmPosition armPosition = DOWN;
