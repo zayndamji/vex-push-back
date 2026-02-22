@@ -6,7 +6,7 @@
 
 using namespace barc;
 
-std::vector<float> armPositions = {
+std::vector<float> armTargetPositions = {
     0,   // DOWN
     4,   // ABOVE_DOWN
     70,  // HALF_LONG
@@ -35,23 +35,23 @@ void Scorer::moveArmToPosition() {
 
   double actualRotation = getArmActualRotation();
 
-  if (goalScorePosition == LONG_GOAL) {
-    if (halfScoreEnabled && actualRotation > armPositions[HALF_LONG] - 3) {
+  if (armTargetGoal == LONG_GOAL) {
+    if (armHalfScoreEnabled && actualRotation > armTargetPositions[HALF_LONG] - 3) {
       setArmTargetPosition(DOWN);
-    } else if (!halfScoreEnabled && actualRotation > armPositions[LONG] - 3) {
+    } else if (!armHalfScoreEnabled && actualRotation > armTargetPositions[LONG] - 3) {
       setArmTargetPosition(DOWN);
     }
-  } else if (goalScorePosition == MIDDLE_GOAL) {
-    if (halfScoreEnabled && actualRotation > armPositions[HALF_MIDDLE] - 3) {
+  } else if (armTargetGoal == MIDDLE_GOAL) {
+    if (armHalfScoreEnabled && actualRotation > armTargetPositions[HALF_MIDDLE] - 3) {
       setArmTargetPosition(DOWN);
-    } else if (!halfScoreEnabled && actualRotation > armPositions[MIDDLE] - 3) {
+    } else if (!armHalfScoreEnabled && actualRotation > armTargetPositions[MIDDLE] - 3) {
       setArmTargetPosition(DOWN);
     }
   }
 
   // step 2: bring hood up if arm is moving to score
 
-  if (armPosition != DOWN || actualRotation > armPositions[ABOVE_DOWN]) {
+  if (armTargetPosition != DOWN || actualRotation > armTargetPositions[ABOVE_DOWN]) {
     toggle_hood_piston(true);
   } else {
     toggle_hood_piston(false);
@@ -60,12 +60,12 @@ void Scorer::moveArmToPosition() {
   // step 3: physically move arm to target position
 
   double currentPosition = rotation.get_position() / 100.0;
-  double aimedPosition = armPositions[armPosition];
+  double aimedPosition = armTargetPositions[armTargetPosition];
 
   double speed = voltage;
   double diff = currentPosition - aimedPosition;
 
-  if (armPosition == DOWN) {
+  if (armTargetPosition == DOWN) {
     double diffToStartPLoop = 70.0;
     int maxVoltage = 127;
     speed = -((diff / diffToStartPLoop) * maxVoltage); // P loop
@@ -102,18 +102,18 @@ void Scorer::moveIntake() {
 void Scorer::moveArmWithVoltage() { motor.move(voltage); }
 
 void Scorer::score() {
-  if (goalScorePosition == LONG_GOAL)
-    score(110);
+  if (armTargetGoal == LONG_GOAL)
+    score(127);
   else
     score(60);
 }
 
 void Scorer::score(int armVoltage) {
-  if (goalScorePosition == LONG_GOAL) {
-    setArmTargetPosition(halfScoreEnabled ? HALF_LONG : LONG);
+  if (armTargetGoal == LONG_GOAL) {
+    setArmTargetPosition(armHalfScoreEnabled ? HALF_LONG : LONG);
     setVoltage(armVoltage);
-  } else if (goalScorePosition == MIDDLE_GOAL) {
-    setArmTargetPosition(halfScoreEnabled ? HALF_MIDDLE : MIDDLE);
+  } else if (armTargetGoal == MIDDLE_GOAL) {
+    setArmTargetPosition(armHalfScoreEnabled ? HALF_MIDDLE : MIDDLE);
     setVoltage(armVoltage);
   }
 }
@@ -122,34 +122,34 @@ void Scorer::score(int armVoltage) {
 CONFIGURATION
 */
 
-void Scorer::setArmTargetPosition(ArmPosition armPosition) {
-  logMessage(TRACE, "%d, %d, %f, %f\n", this->armPosition, armPosition, armPositions[armPosition],
-             armPositions[this->armPosition]);
+void Scorer::setArmTargetPosition(ArmTargetPosition armTargetPosition) {
+  logMessage(TRACE, "%d, %d, %f, %f\n", this->armTargetPosition, armTargetPosition,
+             armTargetPositions[armTargetPosition], armTargetPositions[this->armTargetPosition]);
 
-  this->armPosition = armPosition;
+  this->armTargetPosition = armTargetPosition;
 }
 
-ArmPosition Scorer::getArmTargetPosition() { return armPosition; }
+ArmTargetPosition Scorer::getArmTargetPosition() { return armTargetPosition; }
 
 double Scorer::getArmActualRotation() { return rotation.get_position() / 100.0; }
 
-void Scorer::setArmTargetGoal(GoalScorePosition goalScorePosition) {
-  this->goalScorePosition = goalScorePosition;
+void Scorer::setArmTargetGoal(ArmTargetGoal armTargetGoal) {
+  this->armTargetGoal = armTargetGoal;
 
-  if (goalScorePosition == LONG_GOAL) {
+  if (armTargetGoal == LONG_GOAL) {
     toggle_scoring_piston(true);
-  } else if (goalScorePosition == MIDDLE_GOAL) {
+  } else if (armTargetGoal == MIDDLE_GOAL) {
     toggle_scoring_piston(false);
   }
 
-  logMessage(DEBUG, "Set goal score position to %d\n", goalScorePosition);
+  logMessage(DEBUG, "Set arm target goal to %d\n", armTargetGoal);
 }
 
-GoalScorePosition Scorer::getArmTargetGoal() { return goalScorePosition; }
+ArmTargetGoal Scorer::getArmTargetGoal() { return armTargetGoal; }
 
-void Scorer::setArmHalfScoreEnabled(bool halfScoreEnabled) { this->halfScoreEnabled = halfScoreEnabled; }
+void Scorer::setArmHalfScoreEnabled(bool armHalfScoreEnabled) { this->armHalfScoreEnabled = armHalfScoreEnabled; }
 
-bool Scorer::getArmHalfScoreEnabled() { return halfScoreEnabled; }
+bool Scorer::getArmHalfScoreEnabled() { return armHalfScoreEnabled; }
 
 void Scorer::setArmAutomaticControlEnabled(bool armAutomaticControlEnabled) {
   this->armAutomaticControlEnabled = armAutomaticControlEnabled;
@@ -181,8 +181,8 @@ void Scorer::setTaskEnabled(bool taskEnabled) { this->taskEnabled = taskEnabled;
 bool Scorer::getTaskEnabled() { return taskEnabled; }
 
 void Scorer::runTask() {
-  if (armTask == nullptr) {
-    armTask = new pros::Task{[&] {
+  if (task == nullptr) {
+    task = new pros::Task{[&] {
       uint32_t last = pros::c::millis();
       while (true) {
         if (taskEnabled) {

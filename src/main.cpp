@@ -301,22 +301,22 @@ void opcontrol() {
     }
 
     else {
-      if (scorer.getPTOEnabled() && scorer.getArmActualRotation() > armPositions[ABOVE_DOWN]) {
+      if (scorer.getPTOEnabled() && scorer.getArmActualRotation() > armTargetPositions[ABOVE_DOWN]) {
         scorer.setVoltage(127);
         scorer.setArmAutomaticControlEnabled(true);
       }
 
-      else if (scorer.getArmActualRotation() <= armPositions[ABOVE_DOWN]) {
+      else if (scorer.getArmActualRotation() <= armTargetPositions[ABOVE_DOWN]) {
         scorer.setPTOEnabled(false);
       }
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
-      GoalScorePosition goalScorePosition = scorer.getArmTargetGoal();
+      ArmTargetGoal armTargetGoal = scorer.getArmTargetGoal();
 
-      if (goalScorePosition == LONG_GOAL) {
+      if (armTargetGoal == LONG_GOAL) {
         scorer.setArmTargetGoal(MIDDLE_GOAL);
-      } else if (goalScorePosition == MIDDLE_GOAL) {
+      } else if (armTargetGoal == MIDDLE_GOAL) {
         scorer.setArmTargetGoal(LONG_GOAL);
       }
     }

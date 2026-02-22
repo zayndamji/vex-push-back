@@ -5,12 +5,12 @@
 #include "pros/motors.hpp"
 #include "pros/rotation.hpp"
 
-extern std::vector<float> armPositions;
+extern std::vector<float> armTargetPositions;
 
 namespace barc {
 
-enum GoalScorePosition { LONG_GOAL = 0, MIDDLE_GOAL };
-enum ArmPosition { DOWN = 0, ABOVE_DOWN, HALF_LONG, HALF_MIDDLE, LONG, MIDDLE };
+enum ArmTargetGoal { LONG_GOAL = 0, MIDDLE_GOAL };
+enum ArmTargetPosition { DOWN = 0, ABOVE_DOWN, HALF_LONG, HALF_MIDDLE, LONG, MIDDLE };
 enum IntakeDirection { INTAKE = 0, OUTTAKE, OFF };
 
 class Scorer {
@@ -29,17 +29,17 @@ public:
 
   // configuration
 
-  ArmPosition getArmTargetPosition();
-  void setArmTargetPosition(ArmPosition position);
+  ArmTargetPosition getArmTargetPosition();
+  void setArmTargetPosition(ArmTargetPosition armTargetPosition);
   double getArmActualRotation();
 
-  void setArmTargetGoal(GoalScorePosition position);
-  GoalScorePosition getArmTargetGoal();
+  void setArmTargetGoal(ArmTargetGoal armTargetGoal);
+  ArmTargetGoal getArmTargetGoal();
 
-  void setArmHalfScoreEnabled(bool halfScoreEnabled);
+  void setArmHalfScoreEnabled(bool armHalfScoreEnabled);
   bool getArmHalfScoreEnabled();
 
-  void setArmAutomaticControlEnabled(bool enabled);
+  void setArmAutomaticControlEnabled(bool armAutomaticControlEnabled);
   bool getArmAutomaticControlEnabled();
 
   void setIntakeDirection(IntakeDirection intakeDirection);
@@ -64,11 +64,10 @@ private:
   pros::Rotation &rotation;
   pros::adi::Pneumatics &pto;
 
-  GoalScorePosition goalScorePosition = LONG_GOAL;
-  ArmPosition armPosition = DOWN;
-
   // configuration
-  volatile bool halfScoreEnabled = false;
+  ArmTargetPosition armTargetPosition = DOWN;
+  ArmTargetGoal armTargetGoal = LONG_GOAL;
+  volatile bool armHalfScoreEnabled = false;
   volatile bool armAutomaticControlEnabled = false;
   volatile IntakeDirection intakeDirection = OFF;
   volatile int voltage = 127;
@@ -76,7 +75,7 @@ private:
 
   // task
   volatile bool taskEnabled = false;
-  pros::Task *armTask = nullptr;
+  pros::Task *task = nullptr;
 };
 
 } // namespace barc
