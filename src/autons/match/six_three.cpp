@@ -1,6 +1,6 @@
 #include "autons.h"
-#include "barc/arm.hpp"
 #include "barc/distanceReset.hpp"
+#include "barc/scorer.hpp"
 #include "barc/util.hpp"
 #include "config.hpp"
 #include "pros/motors.h"
@@ -23,10 +23,10 @@ void auton::six_three() {
   }
 
   toggle_wing_piston();
-  arm.setArmTargetGoal(LONG_GOAL);
+  scorer.setArmTargetGoal(LONG_GOAL);
 
   // intake 3-block cluster
-  arm.setIntakeDirection(INTAKE);
+  scorer.setIntakeDirection(INTAKE);
   chassis.moveToPoint(-20.5, 23.5, {.voltMax = 70, .voltMin = 25, .exitRange = 14}).waitUntilDone();
   toggle_loader_piston();
   chassis.moveToPoint(-20.5, 23.5, {.voltMax = 25, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -53,10 +53,10 @@ void auton::six_three() {
   } else {
     chassis.moveToPoint(-24, 34, {.forwards = false, .voltMin = 10, .exitRange = 1});
   }
-  arm.setVoltage(80);
+  scorer.setVoltage(80);
   chassis.waitUntilDistance(10);
-  arm.setIntakeDirection(OFF);
-  arm.setVoltage(127);
+  scorer.setIntakeDirection(OFF);
+  scorer.setVoltage(127);
   chassis.waitUntilDone();
   pros::delay(100);
   if (side == LEFT) {
@@ -79,7 +79,7 @@ void auton::six_three() {
 
   // score blocks in the goal
   chassis.move(-20);
-  arm.score(127);
+  scorer.score(127);
   pros::delay(600);
 
   if (side == RIGHT) {
@@ -94,7 +94,7 @@ void auton::six_three() {
   } else {
     chassis.moveToPoint(-46, 48.5, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
-  arm.setArmTargetPosition(DOWN);
+  scorer.setArmTargetPosition(DOWN);
   // pros::delay(100);
   if ((reduce_negative_180_to_180(chassis.getOdometry().getPose(false).theta) - (-90)) > 1)
     chassis.turnToHeading(270, {.timeout = 500}).waitUntilDone();
@@ -102,7 +102,7 @@ void auton::six_three() {
   pros::delay(200);
 
   // intake from loader
-  arm.setIntakeDirection(INTAKE);
+  scorer.setIntakeDirection(INTAKE);
   chassis.move(60);
   pros::delay(600);
   chassis.move(15);
@@ -125,7 +125,7 @@ void auton::six_three() {
     chassis.moveDistance(-8, {.forwards = false, .voltMin = 10, .exitRange = 2}).waitUntilDone();
     // distanceResetLeft(chassis.getOdometry(), leftDistance);
     // distanceResetFront(chassis.getOdometry(), frontDistance);
-    arm.setIntakeDirection(INTAKE);
+    scorer.setIntakeDirection(INTAKE);
     toggle_loader_piston();
 
     // score 4 blocks in middle goal
@@ -133,15 +133,15 @@ void auton::six_three() {
     chassis.moveToPoint(-16.5, 15.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
 
     // score into goal
-    // arm.setAutoOuttake(false);
-    arm.setVoltage(50);
-    arm.setIntakeDirection(OUTTAKE);
+    // scorer.setAutoOuttake(false);
+    scorer.setVoltage(50);
+    scorer.setIntakeDirection(OUTTAKE);
     chassis.turnToHeading(135, {.timeout = 500}).waitUntilDone();
 
     chassis.move(0);
     pros::delay(400);
 
-    // arm.setVoltage(60);
+    // scorer.setVoltage(60);
     chassis.move(-10);
     pros::delay(700);
 
@@ -168,13 +168,13 @@ void auton::six_three() {
       pros::delay(10);
     }
 
-    arm.setIntakeDirection(OFF);
+    scorer.setIntakeDirection(OFF);
     chassis.move(0);
   } else {
     // drive to upper center goal
     chassis.move(-30);
     pros::delay(300);
-    arm.setArmTargetGoal(barc::MIDDLE_GOAL);
+    scorer.setArmTargetGoal(barc::MIDDLE_GOAL);
     chassis.moveToPoint(-14.75, 14, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
     pros::delay(500);
     toggle_loader_piston();
@@ -185,14 +185,14 @@ void auton::six_three() {
     pros::delay(800);
     chassis.move(-20);
     pros::delay(200);
-    arm.score(70);
+    scorer.score(70);
 
     while ((overallStopwatch.get() / 1000.0) < 14.5) {
       pros::delay(10);
     }
 
-    arm.setArmTargetGoal(LONG_GOAL);
-    arm.score();
+    scorer.setArmTargetGoal(LONG_GOAL);
+    scorer.score();
 
     // drive forward at auton end
     while ((overallStopwatch.get() / 1000.0) < 14.8) {
@@ -202,7 +202,7 @@ void auton::six_three() {
     chassis.move(40);
     pros::delay(200);
 
-    arm.setIntakeDirection(OFF);
+    scorer.setIntakeDirection(OFF);
     chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
     chassis.move(0);
   }

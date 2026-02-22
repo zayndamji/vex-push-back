@@ -1,8 +1,8 @@
 #include "main.h"
-#include "barc/arm.hpp"
 #include "barc/chassis.hpp"
 #include "barc/distanceReset.hpp"
 #include "barc/log.hpp"
+#include "barc/scorer.hpp"
 #include "barc/test.hpp"
 #include "config.hpp"
 #include "pros/misc.h"
@@ -33,9 +33,9 @@ void initialize() {
 
   chassis.getOdometry().run();
   chassis.run();
-  arm.runTask();
+  scorer.runTask();
 
-  arm.setArmTargetGoal(MIDDLE_GOAL);
+  scorer.setArmTargetGoal(MIDDLE_GOAL);
 
   lvgl_screen_init();
 
@@ -106,13 +106,13 @@ void autonomous() {
   chassis.setMovementsEnabled(true);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
-  arm.setVoltage(127);
+  scorer.setVoltage(127);
 
-  arm.setArmAutomaticControlEnabled(true);
-  arm.setTaskEnabled(true);
+  scorer.setArmAutomaticControlEnabled(true);
+  scorer.setTaskEnabled(true);
 
-  arm.setArmTargetPosition(DOWN);
-  arm.setArmTargetGoal(LONG_GOAL);
+  scorer.setArmTargetPosition(DOWN);
+  scorer.setArmTargetGoal(LONG_GOAL);
 
   // testing distance reset
   // chassis.getOdometry().setPose({-30, 48, 270}, false);
@@ -120,7 +120,7 @@ void autonomous() {
   // return;
 
   // printf("%d\n", overallStopwatch.get());
-  // arm.score();
+  // scorer.score();
   // return;
 
   // testing functions (un-comment functions to test various autonomous functions)
@@ -163,7 +163,7 @@ void autonomous() {
 
   // return;
 
-  // arm.setState(barc::SCORING_NEUTRAL);
+  // scorer.setState(barc::SCORING_NEUTRAL);
   // pros::delay(700);
   // chassis.move(-127);
   // pros::delay(400);
@@ -171,7 +171,7 @@ void autonomous() {
   // while (fabs(imu.get_roll()) < 16) {
   //   pros::delay(10);
   // }
-  // arm.setState(barc::IDLE_DOWN);
+  // scorer.setState(barc::IDLE_DOWN);
   // pros::delay(200);
   // chassis.move(127);
   // pros::delay(150);
@@ -207,8 +207,8 @@ void autonomous() {
   }
 
   chassis.move(0);
-  arm.setIntakeDirection(OFF);
-  arm.setArmTargetPosition(DOWN);
+  scorer.setIntakeDirection(OFF);
+  scorer.setArmTargetPosition(DOWN);
 
   logMessage(INFO, "Autonomous Duration: %.3lf seconds.\n", (overallStopwatch.get() / 1000.0));
 }
@@ -237,13 +237,13 @@ void opcontrol() {
   chassis.setMovementsEnabled(false);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
-  arm.setVoltage(127);
+  scorer.setVoltage(127);
 
-  arm.setArmAutomaticControlEnabled(true);
-  arm.setTaskEnabled(false);
+  scorer.setArmAutomaticControlEnabled(true);
+  scorer.setTaskEnabled(false);
 
-  arm.setArmTargetPosition(DOWN);
-  arm.setArmTargetGoal(LONG_GOAL);
+  scorer.setArmTargetPosition(DOWN);
+  scorer.setArmTargetGoal(LONG_GOAL);
 
   // leftDistanceOdometry.setEnabled(true);
   // rightDistanceOdometry.setEnabled(true);
@@ -254,70 +254,70 @@ void opcontrol() {
   uint32_t last = pros::c::millis();
   while (true) {
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-      arm.setVoltage(127);
-      arm.setIntakeDirection(INTAKE);
+      scorer.setVoltage(127);
+      scorer.setIntakeDirection(INTAKE);
     } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-      arm.setVoltage(70);
-      arm.setIntakeDirection(OUTTAKE);
+      scorer.setVoltage(70);
+      scorer.setIntakeDirection(OUTTAKE);
     } else {
-      arm.setVoltage(127);
-      arm.setIntakeDirection(OFF);
+      scorer.setVoltage(127);
+      scorer.setIntakeDirection(OFF);
     }
 
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
       toggle_hood_piston(true);
-      arm.setArmAutomaticControlEnabled(false);
-      arm.setArmTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
-                                      // essentially readies the arm to go down when R1 is released
+      scorer.setArmAutomaticControlEnabled(false);
+      scorer.setArmTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
+                                         // essentially readies the arm to go down when R1 is released
 
       if (autonType == SKILLS) {
-        arm.setVoltage(60);
+        scorer.setVoltage(60);
       } else {
-        arm.setVoltage(127);
+        scorer.setVoltage(127);
       }
-      arm.moveArmWithVoltage();
+      scorer.moveArmWithVoltage();
 
-      if (arm.getArmActualRotation() < armPositions[INTAKE_STOP]) {
-        arm.setIntakeDirection(INTAKE);
+      if (scorer.getArmActualRotation() < armPositions[INTAKE_STOP]) {
+        scorer.setIntakeDirection(INTAKE);
       }
     }
 
     else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
       toggle_hood_piston(true);
-      arm.setArmAutomaticControlEnabled(false);
-      arm.setArmTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
-                                      // essentially readies the arm to go down when R1 is released
+      scorer.setArmAutomaticControlEnabled(false);
+      scorer.setArmTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
+                                         // essentially readies the arm to go down when R1 is released
 
       if (autonType == SKILLS) {
-        arm.setVoltage(40);
+        scorer.setVoltage(40);
       } else {
-        arm.setVoltage(60);
+        scorer.setVoltage(60);
       }
-      arm.moveArmWithVoltage();
+      scorer.moveArmWithVoltage();
 
-      if (arm.getArmActualRotation() < armPositions[INTAKE_STOP]) {
-        arm.setIntakeDirection(INTAKE);
+      if (scorer.getArmActualRotation() < armPositions[INTAKE_STOP]) {
+        scorer.setIntakeDirection(INTAKE);
       }
     }
 
     else {
-      arm.setVoltage(127);
-      arm.moveArmWithVoltage();
-      arm.setArmAutomaticControlEnabled(true);
+      scorer.setVoltage(127);
+      scorer.moveArmWithVoltage();
+      scorer.setArmAutomaticControlEnabled(true);
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
-      GoalScorePosition goalScorePosition = arm.getArmTargetGoal();
+      GoalScorePosition goalScorePosition = scorer.getArmTargetGoal();
 
       if (goalScorePosition == LONG_GOAL) {
-        arm.setArmTargetGoal(MIDDLE_GOAL);
+        scorer.setArmTargetGoal(MIDDLE_GOAL);
       } else if (goalScorePosition == MIDDLE_GOAL) {
-        arm.setArmTargetGoal(LONG_GOAL);
+        scorer.setArmTargetGoal(LONG_GOAL);
       }
     }
 
-    if (!arm.getTaskEnabled()) {
-      arm.moveArmToPosition();
+    if (!scorer.getTaskEnabled()) {
+      scorer.moveArmToPosition();
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {

@@ -13,9 +13,9 @@ enum GoalScorePosition { LONG_GOAL = 0, MIDDLE_GOAL };
 enum ArmPosition { DOWN = 0, INTAKE_STOP, HALF_LONG, HALF_MIDDLE, LONG, MIDDLE };
 enum IntakeDirection { INTAKE = 0, OUTTAKE, OFF };
 
-class Arm {
+class Scorer {
 public:
-  Arm(pros::Motor &motor, pros::Rotation &rotation);
+  Scorer(pros::Motor &motor, pros::Rotation &rotation);
 
   // arm control
 

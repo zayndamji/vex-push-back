@@ -18,14 +18,14 @@ void auton::solo_awp() {
 
   // wing up
   toggle_wing_piston();
-  arm.setArmTargetGoal(LONG_GOAL);
+  scorer.setArmTargetGoal(LONG_GOAL);
 
   // move to loader
   chassis.moveToPoint(chassis.getOdometry().getPose().x, -45, {.voltMax = 70, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
   toggle_loader_piston();
-  arm.setIntakeDirection(INTAKE);
-  arm.moveArmWithVoltage();
+  scorer.setIntakeDirection(INTAKE);
+  scorer.moveArmWithVoltage();
   chassis.turnToHeading(270).waitUntilDone();
   // distanceResetLeft(chassis.getOdometry(), leftDistance);
 
@@ -48,11 +48,11 @@ void auton::solo_awp() {
   chassis.move(-60);
   pros::delay(400);
   chassis.move(-15);
-  arm.score(100);
+  scorer.score(100);
   pros::delay(600);
-  arm.setIntakeDirection(OUTTAKE);
-  arm.setArmHalfScoreEnabled(true);
-  arm.score();
+  scorer.setIntakeDirection(OUTTAKE);
+  scorer.setArmHalfScoreEnabled(true);
+  scorer.score();
 
   // reset position
   // chassis.move(0);
@@ -70,14 +70,14 @@ void auton::solo_awp() {
 
   // intake 3-block cluster
   chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  arm.setArmHalfScoreEnabled(false);
-  arm.setArmTargetPosition(DOWN);
+  scorer.setArmHalfScoreEnabled(false);
+  scorer.setArmTargetPosition(DOWN);
   // chassis.turnToHeading(0).waitUntilDone();
   // return;
   chassis.turnToPoint(-25.25, -23).waitUntilDone();
-  arm.setIntakeDirection(INTAKE);
+  scorer.setIntakeDirection(INTAKE);
   chassis.moveToPoint(-25.25, -23, {.voltMax = 90, .voltMin = 30, .exitRange = 12}).waitUntilDone();
-  arm.setIntakeDirection(INTAKE);
+  scorer.setIntakeDirection(INTAKE);
   toggle_loader_piston();
   chassis.moveToPoint(-25.25, -23, {.voltMax = 30, .voltMin = 10, .exitRange = 3}).waitUntilDone();
   toggle_loader_piston();
@@ -101,28 +101,28 @@ void auton::solo_awp() {
 
   // score middle goal
   chassis.turnToPoint(-14, 14, {.forwards = false, .timeout = 700}).waitUntilDone();
-  arm.setArmTargetGoal(MIDDLE_GOAL);
+  scorer.setArmTargetGoal(MIDDLE_GOAL);
   chassis.moveToPoint(-14, 14, {.forwards = false, .exitRange = 1, .timeout = 1000}).waitUntilDone();
   chassis.move(-20);
   pros::delay(200);
-  arm.setArmHalfScoreEnabled(true);
-  arm.score();
+  scorer.setArmHalfScoreEnabled(true);
+  scorer.score();
   pros::delay(500);
 
   // drive to loader
-  arm.setArmHalfScoreEnabled(false);
-  arm.setArmTargetPosition(DOWN);
-  arm.setArmTargetGoal(LONG_GOAL);
+  scorer.setArmHalfScoreEnabled(false);
+  scorer.setArmTargetPosition(DOWN);
+  scorer.setArmTargetGoal(LONG_GOAL);
   chassis.moveToPoint(-39, 36, {.voltMax = 80, .voltMin = 40, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-49.5, 48, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  arm.setIntakeDirection(INTAKE);
+  scorer.setIntakeDirection(INTAKE);
   chassis.turnToHeading(270).waitUntilDone();
   // distanceResetRight(chassis.getOdometry(), rightDistance);
   toggle_loader_piston();
   pros::delay(200);
 
   // intake from loader
-  arm.setIntakeDirection(INTAKE);
+  scorer.setIntakeDirection(INTAKE);
   chassis.move(65);
   pros::delay(700);
   chassis.move(15);
@@ -139,7 +139,7 @@ void auton::solo_awp() {
   chassis.move(-60);
   pros::delay(400);
   chassis.move(-15);
-  arm.score(100);
+  scorer.score(100);
 
   while ((overallStopwatch.get() / 1000.0) < 14.9) {
     pros::delay(10);
@@ -149,8 +149,8 @@ void auton::solo_awp() {
   chassis.move(40);
   pros::delay(100);
 
-  arm.setArmTargetPosition(DOWN);
-  arm.setIntakeDirection(OFF);
-  arm.moveArmWithVoltage();
+  scorer.setArmTargetPosition(DOWN);
+  scorer.setIntakeDirection(OFF);
+  scorer.moveArmWithVoltage();
   chassis.move(0);
 }

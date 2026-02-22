@@ -1,7 +1,6 @@
 #pragma once
 
 #include "allianceColor.hpp"
-#include "arm.hpp"
 #include "chassis.hpp"
 #include "distanceReset.hpp"
 #include "exitCondition.hpp"
@@ -10,6 +9,7 @@
 #include "odom.hpp"
 #include "pid.hpp"
 #include "pose.hpp"
+#include "scorer.hpp"
 #include "stopwatch.h"
 #include "test.hpp"
 #include "timer.hpp"

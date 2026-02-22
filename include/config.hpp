@@ -31,7 +31,7 @@ extern pros::Rotation vertical;
 extern barc::TrackingWheel horizontalWheel;
 extern barc::TrackingWheel verticalWheel;
 
-extern barc::Arm arm;
+extern barc::Scorer scorer;
 
 extern pros::adi::Pneumatics scoringPiston;
 void toggle_scoring_piston();

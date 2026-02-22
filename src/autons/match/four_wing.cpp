@@ -19,11 +19,11 @@ void auton::four_wing() {
                                   false);
   }
 
-  arm.setArmTargetGoal(LONG_GOAL);
+  scorer.setArmTargetGoal(LONG_GOAL);
   toggle_wing_piston();
 
   // intake 3-block cluster
-  arm.setIntakeDirection(INTAKE);
+  scorer.setIntakeDirection(INTAKE);
   chassis.moveToPoint(-20.5, 23, {.voltMax = 80, .voltMin = 25, .exitRange = 14}).waitUntilDone();
   toggle_loader_piston();
   chassis.moveToPoint(-20.5, 23, {.voltMax = 25, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -51,7 +51,7 @@ void auton::four_wing() {
 
   // score blocks in the goal
   chassis.move(-20);
-  arm.score();
+  scorer.score();
   pros::delay(600);
 
   if (side == RIGHT) {
@@ -106,7 +106,7 @@ void auton::four_wing() {
     pros::delay(10);
   }
 
-  arm.setIntakeDirection(OFF);
+  scorer.setIntakeDirection(OFF);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
   chassis.move(0);
 }

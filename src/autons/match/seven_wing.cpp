@@ -18,11 +18,11 @@ void auton::seven_wing() {
                                   false);
   }
 
-  arm.setArmTargetGoal(LONG_GOAL);
+  scorer.setArmTargetGoal(LONG_GOAL);
   toggle_wing_piston();
 
   // intake 3-block cluster
-  arm.setIntakeDirection(INTAKE);
+  scorer.setIntakeDirection(INTAKE);
   chassis.moveToPoint(-20.5, 23, {.voltMax = 80, .voltMin = 25, .exitRange = 14}).waitUntilDone();
   toggle_loader_piston();
   chassis.moveToPoint(-20.5, 23, {.voltMax = 25, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -46,7 +46,7 @@ void auton::seven_wing() {
   }
 
   // intake from loader
-  arm.setIntakeDirection(INTAKE);
+  scorer.setIntakeDirection(INTAKE);
   chassis.move(60);
   pros::delay(625);
   chassis.move(15);
@@ -83,7 +83,7 @@ void auton::seven_wing() {
   chassis.move(-60);
   pros::delay(600);
   chassis.move(-15);
-  arm.score();
+  scorer.score();
   pros::delay(600);
   if (side == RIGHT) {
     // distanceResetLeft(chassis.getOdometry(), leftDistance);
@@ -111,7 +111,7 @@ void auton::seven_wing() {
 
   // outtake extra blocks
   // intake.setDirection(OUTTAKE);
-  // arm.score();
+  // scorer.score();
 
   // wing blocks
   chassis.move(-80);
@@ -135,6 +135,6 @@ void auton::seven_wing() {
   chassis.move(30);
   pros::delay(100);
 
-  arm.setIntakeDirection(OFF);
+  scorer.setIntakeDirection(OFF);
   chassis.move(0);
 }

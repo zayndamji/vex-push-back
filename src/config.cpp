@@ -159,7 +159,7 @@ Chassis chassis{
 pros::Motor armMotor{ARM_MOTOR, pros::MotorGears::red, pros::MotorUnits::degrees};
 pros::Rotation armRotation{ARM_ROTATION};
 
-Arm arm{armMotor, armRotation};
+Scorer scorer{armMotor, armRotation};
 
 #define SCORING_PISTON_PORT 'A'
 

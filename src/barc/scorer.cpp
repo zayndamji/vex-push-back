@@ -1,4 +1,4 @@
-#include "barc/arm.hpp"
+#include "barc/scorer.hpp"
 #include "api.hpp"
 #include "config.hpp"
 #include "pros/motors.h"
@@ -14,7 +14,7 @@ std::vector<float> armPositions = {
     145  // MIDDLE
 };
 
-Arm::Arm(pros::Motor &motor, pros::Rotation &rotation) : motor(motor), rotation(rotation) {
+Scorer::Scorer(pros::Motor &motor, pros::Rotation &rotation) : motor(motor), rotation(rotation) {
   motor.set_brake_mode_all(pros::E_MOTOR_BRAKE_BRAKE);
 
   rotation.set_data_rate(10);
@@ -25,7 +25,7 @@ Arm::Arm(pros::Motor &motor, pros::Rotation &rotation) : motor(motor), rotation(
 ARM CONTROL
 */
 
-void Arm::moveArmToPosition() {
+void Scorer::moveArmToPosition() {
   if (!armAutomaticControlEnabled || !ptoEnabled)
     return;
 
@@ -79,7 +79,7 @@ void Arm::moveArmToPosition() {
   }
 }
 
-void Arm::moveIntake() {
+void Scorer::moveIntake() {
   if (ptoEnabled)
     return;
 
@@ -97,16 +97,16 @@ void Arm::moveIntake() {
   }
 }
 
-void Arm::moveArmWithVoltage() { motor.move(voltage); }
+void Scorer::moveArmWithVoltage() { motor.move(voltage); }
 
-void Arm::score() {
+void Scorer::score() {
   if (goalScorePosition == LONG_GOAL)
     score(110);
   else
     score(60);
 }
 
-void Arm::score(int armVoltage) {
+void Scorer::score(int armVoltage) {
   if (goalScorePosition == LONG_GOAL) {
     setArmTargetPosition(halfScoreEnabled ? HALF_LONG : LONG);
     setVoltage(armVoltage);
@@ -120,18 +120,18 @@ void Arm::score(int armVoltage) {
 CONFIGURATION
 */
 
-void Arm::setArmTargetPosition(ArmPosition armPosition) {
+void Scorer::setArmTargetPosition(ArmPosition armPosition) {
   logMessage(TRACE, "%d, %d, %f, %f\n", this->armPosition, armPosition, armPositions[armPosition],
              armPositions[this->armPosition]);
 
   this->armPosition = armPosition;
 }
 
-ArmPosition Arm::getArmTargetPosition() { return armPosition; }
+ArmPosition Scorer::getArmTargetPosition() { return armPosition; }
 
-double Arm::getArmActualRotation() { return rotation.get_position() / 100.0; }
+double Scorer::getArmActualRotation() { return rotation.get_position() / 100.0; }
 
-void Arm::setArmTargetGoal(GoalScorePosition goalScorePosition) {
+void Scorer::setArmTargetGoal(GoalScorePosition goalScorePosition) {
   this->goalScorePosition = goalScorePosition;
 
   if (goalScorePosition == LONG_GOAL) {
@@ -143,39 +143,39 @@ void Arm::setArmTargetGoal(GoalScorePosition goalScorePosition) {
   logMessage(DEBUG, "Set goal score position to %d\n", goalScorePosition);
 }
 
-GoalScorePosition Arm::getArmTargetGoal() { return goalScorePosition; }
+GoalScorePosition Scorer::getArmTargetGoal() { return goalScorePosition; }
 
-void Arm::setArmHalfScoreEnabled(bool halfScoreEnabled) { this->halfScoreEnabled = halfScoreEnabled; }
+void Scorer::setArmHalfScoreEnabled(bool halfScoreEnabled) { this->halfScoreEnabled = halfScoreEnabled; }
 
-bool Arm::getArmHalfScoreEnabled() { return halfScoreEnabled; }
+bool Scorer::getArmHalfScoreEnabled() { return halfScoreEnabled; }
 
-void Arm::setArmAutomaticControlEnabled(bool armAutomaticControlEnabled) {
+void Scorer::setArmAutomaticControlEnabled(bool armAutomaticControlEnabled) {
   this->armAutomaticControlEnabled = armAutomaticControlEnabled;
 }
 
-bool Arm::getArmAutomaticControlEnabled() { return armAutomaticControlEnabled; }
+bool Scorer::getArmAutomaticControlEnabled() { return armAutomaticControlEnabled; }
 
-void Arm::setIntakeDirection(IntakeDirection direction) { this->intakeDirection = intakeDirection; }
+void Scorer::setIntakeDirection(IntakeDirection direction) { this->intakeDirection = intakeDirection; }
 
-IntakeDirection Arm::getIntakeDirection() { return this->intakeDirection; }
+IntakeDirection Scorer::getIntakeDirection() { return this->intakeDirection; }
 
-void Arm::setVoltage(int voltage) { this->voltage = voltage; }
+void Scorer::setVoltage(int voltage) { this->voltage = voltage; }
 
-int Arm::getVoltage() { return voltage; }
+int Scorer::getVoltage() { return voltage; }
 
-void Arm::setPTOEnabled(bool ptoEnabled) { this->ptoEnabled = ptoEnabled; }
+void Scorer::setPTOEnabled(bool ptoEnabled) { this->ptoEnabled = ptoEnabled; }
 
-bool Arm::getPTOEnabled() { return ptoEnabled; }
+bool Scorer::getPTOEnabled() { return ptoEnabled; }
 
 /*
 TASK
 */
 
-void Arm::setTaskEnabled(bool taskEnabled) { this->taskEnabled = taskEnabled; }
+void Scorer::setTaskEnabled(bool taskEnabled) { this->taskEnabled = taskEnabled; }
 
-bool Arm::getTaskEnabled() { return taskEnabled; }
+bool Scorer::getTaskEnabled() { return taskEnabled; }
 
-void Arm::runTask() {
+void Scorer::runTask() {
   if (armTask == nullptr) {
     armTask = new pros::Task{[&] {
       uint32_t last = pros::c::millis();
