@@ -243,5 +243,3 @@ void toggle_hood_piston(bool enabled) {
 }
 
 pros::Distance frontDistance{21};
-pros::Distance leftDistance{21};
-pros::Distance rightDistance{21};

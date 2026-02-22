@@ -55,5 +55,3 @@ void toggle_hood_piston(bool enabled);
 extern bool hood_piston_enabled;
 
 extern pros::Distance frontDistance;
-extern pros::Distance leftDistance;
-extern pros::Distance rightDistance;

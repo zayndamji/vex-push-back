@@ -51,8 +51,8 @@ void refresh_all_buttons() {
   }
 
   else if (autonType == barc::SKILLS) {
-    lv_style_set_border_color(button_map.at(13).style, lv_color_hex(0x39FF14));
-    lv_style_set_text_color(button_map.at(13).style, lv_color_hex(0x39FF14));
+    lv_style_set_border_color(button_map.at(10).style, lv_color_hex(0x39FF14));
+    lv_style_set_text_color(button_map.at(10).style, lv_color_hex(0x39FF14));
   }
 
   for (int i = 0; i < button_map.size(); i++) {
@@ -102,16 +102,10 @@ static void event_handler(lv_event_t *e) {
       autonType = PLACEHOLDER_2;
       break;
     case 10:
-      distanceResetLeft(chassis.getOdometry(), leftDistance);
+      autonType = SKILLS;
       break;
     case 11:
-      distanceResetRight(chassis.getOdometry(), rightDistance);
-      break;
-    case 12:
       distanceResetFront(chassis.getOdometry(), frontDistance);
-      break;
-    case 13:
-      autonType = SKILLS;
       break;
     }
 
@@ -178,11 +172,9 @@ void lvgl_screen_init() {
   create_button("X", 120, 35, 300, 95);
   create_button("X", 120, 35, 300, 140);
 
-  create_button("L", 33, 35, 300, 185);
-  create_button("R", 33, 35, 343, 185);
-  create_button("F", 33, 35, 386, 185);
-
   create_button("Skills", 250, 35, 5, 185);
+
+  create_button("F", 33, 35, 386, 185);
 
   stats_label = lv_label_create(lv_scr_act());
   lv_label_set_text(stats_label, "Position is loading...");
