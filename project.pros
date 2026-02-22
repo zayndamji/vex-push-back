@@ -1,7 +1,7 @@
 {
   "py/object": "pros.conductor.project.Project",
   "py/state": {
-    "project_name": "Robot3",
+    "project_name": "Robot4",
     "target": "v5",
     "templates": {
       "kernel": {
@@ -255,7 +255,7 @@
       }
     },
     "upload_options": {
-      "description": "11101B Barcbots Getting There library for Robot 3.0.",
+      "description": "11101B Barcbots Getting There library for Robot 4.0.",
       "icon": "pros",
       "slot": 1
     },
