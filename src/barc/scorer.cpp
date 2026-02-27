@@ -1,6 +1,7 @@
 #include "barc/scorer.hpp"
 #include "api.hpp"
 #include "config.hpp"
+#include "log.hpp"
 #include "pros/adi.hpp"
 #include "pros/motors.h"
 
@@ -35,31 +36,40 @@ void Scorer::moveArmToPosition() {
 
   double actualRotation = getArmActualRotation();
 
-  if (armTargetGoal == LONG_GOAL) {
-    if (armHalfScoreEnabled && actualRotation > armTargetPositions[HALF_LONG] - 3) {
-      setArmTargetPosition(DOWN);
-    } else if (!armHalfScoreEnabled && actualRotation > armTargetPositions[LONG] - 3) {
-      setArmTargetPosition(DOWN);
-    }
-  } else if (armTargetGoal == MIDDLE_GOAL) {
-    if (armHalfScoreEnabled && actualRotation > armTargetPositions[HALF_MIDDLE] - 3) {
-      setArmTargetPosition(DOWN);
-    } else if (!armHalfScoreEnabled && actualRotation > armTargetPositions[MIDDLE] - 3) {
-      setArmTargetPosition(DOWN);
+  if (armTargetPosition != DOWN) {
+    if (armTargetGoal == LONG_GOAL) {
+      if (armHalfScoreEnabled && actualRotation > armTargetPositions[HALF_LONG] - 3) {
+        logMessage(DEBUG, "Arm reached half long position, bringing down\n");
+        setArmTargetPosition(DOWN);
+      } else if (!armHalfScoreEnabled && actualRotation > armTargetPositions[LONG] - 3) {
+        logMessage(DEBUG, "Arm reached long position, bringing down\n");
+        setArmTargetPosition(DOWN);
+      }
+    } else if (armTargetGoal == MIDDLE_GOAL) {
+      if (armHalfScoreEnabled && actualRotation > armTargetPositions[HALF_MIDDLE] - 3) {
+        logMessage(DEBUG, "Arm reached half middle position, bringing down\n");
+        setArmTargetPosition(DOWN);
+      } else if (!armHalfScoreEnabled && actualRotation > armTargetPositions[MIDDLE] - 3) {
+        logMessage(DEBUG, "Arm reached middle position, bringing down\n");
+        setArmTargetPosition(DOWN);
+      }
     }
   }
 
   // step 2: shut off pto if arm is fully down
 
   if (armTargetPosition == DOWN && actualRotation < armTargetPositions[ABOVE_DOWN]) {
+    logMessage(DEBUG, "Arm has reached down position, PTO off: %lf\n", actualRotation);
     setPTOEnabled(false);
   }
 
   // step 3: bring hood up if arm is moving to score
 
   if (armTargetPosition != DOWN || actualRotation > armTargetPositions[ABOVE_DOWN]) {
+    logMessage(DEBUG, "Hood turned on: %lfdeg, pos %d\n", actualRotation, armTargetPosition);
     hoodPiston.setValue(true);
   } else {
+    logMessage(DEBUG, "Hood turned off: %lfdeg, pos %d\n", actualRotation, armTargetPosition);
     hoodPiston.setValue(false);
   }
 
