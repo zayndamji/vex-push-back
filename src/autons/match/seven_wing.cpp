@@ -19,14 +19,14 @@ void auton::seven_wing() {
   }
 
   scorer.setArmTargetGoal(LONG_GOAL);
-  toggle_wing_piston();
+  wingPiston.setValue(true);
 
   // intake 3-block cluster
   scorer.setIntakeDirection(INTAKE);
   chassis.moveToPoint(-20.5, 23, {.voltMax = 80, .voltMin = 25, .exitRange = 14}).waitUntilDone();
-  toggle_loader_piston();
+  loaderPiston.setValue(true);
   chassis.moveToPoint(-20.5, 23, {.voltMax = 25, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  toggle_loader_piston();
+  loaderPiston.setValue(false);
 
   // drive to loader
   if (side == LEFT) {
@@ -35,7 +35,7 @@ void auton::seven_wing() {
     chassis.moveToPoint(-50, 46, {.voltMax = 80, .voltMin = 10, .exitRange = 1});
   }
   chassis.waitUntilDistance(19);
-  toggle_loader_piston();
+  loaderPiston.setValue(true);
   chassis.waitUntilDone();
   chassis.move(0);
   chassis.turnToHeading(270, {.timeout = 600}).waitUntilDone();
@@ -69,7 +69,7 @@ void auton::seven_wing() {
   } else {
     chassis.moveToPoint(-34, 47.5, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   }
-  toggle_loader_piston();
+  loaderPiston.setValue(false);
   if (side == RIGHT) {
     // distanceResetLeft(chassis.getOdometry(), leftDistance);
   } else {
@@ -99,14 +99,14 @@ void auton::seven_wing() {
     chassis.move(0);
     pros::delay(100);
     chassis.turnToHeading(265, {.timeout = 600}).waitUntilDone();
-    toggle_wing_piston();
+    wingPiston.setValue(true);
   } else {
     chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.turnToPoint(-31, 38.5, {.forwards = false}).waitUntilDone();
     chassis.moveToPoint(-31, 38.5, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.move(0);
     chassis.turnToHeading(270, {.timeout = 600}).waitUntilDone();
-    toggle_wing_piston();
+    wingPiston.setValue(true);
   }
 
   // outtake extra blocks

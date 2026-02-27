@@ -22,15 +22,15 @@ void auton::six_three() {
                                   false);
   }
 
-  toggle_wing_piston();
+  wingPiston.setValue(true);
   scorer.setArmTargetGoal(LONG_GOAL);
 
   // intake 3-block cluster
   scorer.setIntakeDirection(INTAKE);
   chassis.moveToPoint(-20.5, 23.5, {.voltMax = 70, .voltMin = 25, .exitRange = 14}).waitUntilDone();
-  toggle_loader_piston();
+  loaderPiston.setValue(true);
   chassis.moveToPoint(-20.5, 23.5, {.voltMax = 25, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  toggle_loader_piston();
+  loaderPiston.setValue(false);
 
   // intake 2 center blocks
   if (side == LEFT) {
@@ -98,7 +98,7 @@ void auton::six_three() {
   // pros::delay(100);
   if ((reduce_negative_180_to_180(chassis.getOdometry().getPose(false).theta) - (-90)) > 1)
     chassis.turnToHeading(270, {.timeout = 500}).waitUntilDone();
-  toggle_loader_piston();
+  loaderPiston.setValue(true);
   pros::delay(200);
 
   // intake from loader
@@ -126,7 +126,7 @@ void auton::six_three() {
     // distanceResetLeft(chassis.getOdometry(), leftDistance);
     // distanceResetFront(chassis.getOdometry(), frontDistance);
     scorer.setIntakeDirection(INTAKE);
-    toggle_loader_piston();
+    loaderPiston.setValue(false);
 
     // score 4 blocks in middle goal
     chassis.turnToPoint(-16.5, 15.5).waitUntilDone();
@@ -147,7 +147,7 @@ void auton::six_three() {
 
     chassis.moveToPoint(-35.5, 35.5, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.turnToHeading(270).waitUntilDone();
-    toggle_wing_piston();
+    wingPiston.setValue(true);
 
     // wing blocks
     chassis.move(-60);
@@ -177,7 +177,7 @@ void auton::six_three() {
     scorer.setArmTargetGoal(barc::MIDDLE_GOAL);
     chassis.moveToPoint(-14.75, 14, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1});
     pros::delay(500);
-    toggle_loader_piston();
+    loaderPiston.setValue(false);
     chassis.waitUntilDone();
     chassis.move(-30);
     pros::delay(600);

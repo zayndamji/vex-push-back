@@ -1,3 +1,4 @@
+#include "config.hpp"
 #include "barc/allianceColor.hpp"
 #include "barc/log.hpp"
 #include "barc/odom.hpp"
@@ -163,83 +164,25 @@ Chassis chassis{
 
 pros::Motor scorerMotor{SCORER_MOTOR, pros::MotorGears::red, pros::MotorUnits::degrees};
 pros::Rotation armRotation{ARM_ROTATION};
-pros::adi::Pneumatics ptoPiston{PTO_PISTON_PORT, false};
+Piston ptoPiston{{PTO_PISTON_PORT}};
 
 Scorer scorer{scorerMotor, armRotation, ptoPiston};
 
 #define SCORING_PISTON_PORT 'A'
 
-pros::adi::Pneumatics scoringPiston{SCORING_PISTON_PORT, false};
-
-bool scoring_piston_enabled = false;
-
-void toggle_scoring_piston() { toggle_scoring_piston(!scoring_piston_enabled); }
-
-void toggle_scoring_piston(bool enabled) {
-  if (scoring_piston_enabled == enabled) {
-    return;
-  }
-
-  scoring_piston_enabled = enabled;
-  scoringPiston.set_value(enabled);
-  logMessage(barc::DEBUG, "Scoring piston set to %d.\n", enabled);
-}
+Piston scoringPiston{{SCORING_PISTON_PORT}};
 
 #define LOADER_PISTON_PORT 'H'
 
-pros::adi::Pneumatics loaderPiston{LOADER_PISTON_PORT, false};
-
-bool loader_piston_enabled = false;
-
-void toggle_loader_piston() { toggle_loader_piston(!loader_piston_enabled); }
-
-void toggle_loader_piston(bool enabled) {
-  if (loader_piston_enabled == enabled) {
-    return;
-  }
-
-  loader_piston_enabled = enabled;
-  loaderPiston.set_value(enabled);
-  logMessage(barc::DEBUG, "Loader piston set to %d.\n", enabled);
-}
+Piston loaderPiston{{LOADER_PISTON_PORT}};
 
 #define WING_PISTON_PORT_1 'C'
 #define WING_PISTON_PORT_2 'E'
 
-pros::adi::Pneumatics wingPiston1{WING_PISTON_PORT_1, false};
-pros::adi::Pneumatics wingPiston2{WING_PISTON_PORT_2, false};
-
-bool wing_piston_enabled = false;
-
-void toggle_wing_piston() { toggle_wing_piston(!wing_piston_enabled); }
-
-void toggle_wing_piston(bool enabled) {
-  if (wing_piston_enabled == enabled) {
-    return;
-  }
-
-  wing_piston_enabled = enabled;
-  wingPiston1.set_value(enabled);
-  wingPiston2.set_value(enabled);
-  logMessage(barc::DEBUG, "Wing piston set to %d.\n", enabled);
-}
+Piston wingPiston{{WING_PISTON_PORT_1, WING_PISTON_PORT_2}};
 
 #define HOOD_PISTON_PORT 'B'
 
-pros::adi::Pneumatics hoodPiston{HOOD_PISTON_PORT, false};
-
-bool hood_piston_enabled = false;
-
-void toggle_hood_piston() { toggle_hood_piston(!hood_piston_enabled); }
-
-void toggle_hood_piston(bool enabled) {
-  if (hood_piston_enabled == enabled) {
-    return;
-  }
-
-  hood_piston_enabled = enabled;
-  hoodPiston.set_value(enabled);
-  logMessage(barc::DEBUG, "Hood piston set to %d.\n", enabled);
-}
+Piston hoodPiston{{HOOD_PISTON_PORT}};
 
 pros::Distance frontDistance{21};

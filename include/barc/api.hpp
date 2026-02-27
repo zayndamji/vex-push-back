@@ -8,6 +8,7 @@
 #include "log.hpp"
 #include "odom.hpp"
 #include "pid.hpp"
+#include "piston.hpp"
 #include "pose.hpp"
 #include "scorer.hpp"
 #include "stopwatch.h"

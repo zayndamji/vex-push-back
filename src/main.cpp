@@ -273,7 +273,7 @@ void opcontrol() {
     if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
       scorer.setPTOEnabled(true);
 
-      toggle_hood_piston(true);
+      hoodPiston.setValue(true);
       scorer.setArmAutomaticControlEnabled(false);
       scorer.setArmTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
                                          // essentially readies the arm to go down when R1 is released
@@ -289,7 +289,7 @@ void opcontrol() {
     else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
       scorer.setPTOEnabled(true);
 
-      toggle_hood_piston(true);
+      hoodPiston.setValue(true);
       scorer.setArmAutomaticControlEnabled(false);
       scorer.setArmTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
                                          // essentially readies the arm to go down when R1 is released
@@ -331,11 +331,11 @@ void opcontrol() {
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
-      toggle_loader_piston();
+      loaderPiston.toggle();
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
-      toggle_wing_piston();
+      wingPiston.toggle();
     }
 
     int leftY = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);

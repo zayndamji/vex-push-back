@@ -25,7 +25,7 @@ void auton::skills() {
                                  90 + twoWheelOdometry.getPose().theta},
                                 false);
 
-  toggle_wing_piston();
+  wingPiston.setValue(true);
 
   //
   // PART A: LOADER 1
@@ -35,7 +35,7 @@ void auton::skills() {
   chassis.moveToPoint(chassis.getOdometry().getPose().x, 45, {.voltMax = 70, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
   chassis.turnToHeading(270).waitUntilDone();
-  toggle_loader_piston();
+  loaderPiston.setValue(true);
   scorer.setIntakeDirection(INTAKE);
   scorer.moveArmWithVoltage();
   pros::delay(200);
@@ -52,7 +52,7 @@ void auton::skills() {
 
   // get ready to go to other side
   chassis.moveDistance(-12, {.forwards = false, .voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  toggle_loader_piston();
+  loaderPiston.setValue(false);
   scorer.setVoltage(80);
   pros::delay(600);
   scorer.setIntakeDirection(OFF);
@@ -121,7 +121,7 @@ void auton::skills() {
   scorer.moveArmWithVoltage();
   chassis.moveToPoint(45, 47.5, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(90).waitUntilDone();
-  toggle_loader_piston();
+  loaderPiston.setValue(true);
   pros::delay(200);
 
   // intake blocks from loader
@@ -136,7 +136,7 @@ void auton::skills() {
 
   // drive back to goal
   chassis.moveToPoint(36, 47.75, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  toggle_loader_piston();
+  loaderPiston.setValue(false);
   pros::delay(200);
   chassis.turnToHeading(90).waitUntilDone();
 
@@ -196,7 +196,7 @@ void auton::skills() {
   // turn to loader and intake
   pros::delay(100);
   chassis.turnToHeading(90).waitUntilDone();
-  toggle_loader_piston();
+  loaderPiston.setValue(true);
   pros::delay(200);
 
   // intake blocks from loader
@@ -211,7 +211,7 @@ void auton::skills() {
 
   // get ready to go to other side
   chassis.moveDistance(-12, {.forwards = false, .voltMax = 50}).waitUntilDone();
-  toggle_loader_piston();
+  loaderPiston.setValue(false);
   scorer.setVoltage(60);
   pros::delay(600);
   scorer.setIntakeDirection(OFF);
@@ -280,7 +280,7 @@ void auton::skills() {
   scorer.moveArmWithVoltage();
   chassis.moveToPoint(-47, -47.75, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(270).waitUntilDone();
-  toggle_loader_piston();
+  loaderPiston.setValue(true);
   pros::delay(200);
 
   // intake blocks from loader
@@ -296,7 +296,7 @@ void auton::skills() {
   // drive back to goal
   chassis.moveToPoint(-36, -47.5, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   scorer.setVoltage(60);
-  toggle_loader_piston();
+  loaderPiston.setValue(false);
   pros::delay(600);
   // scorer.setIntakeDirection(OFF);
   chassis.turnToHeading(270, {.exitRange = 1}).waitUntilDone();

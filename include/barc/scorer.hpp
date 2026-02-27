@@ -15,7 +15,7 @@ enum IntakeDirection { INTAKE = 0, OUTTAKE, OFF };
 
 class Scorer {
 public:
-  Scorer(pros::Motor &motor, pros::Rotation &rotation, pros::adi::Pneumatics &pto);
+  Scorer(pros::Motor &motor, pros::Rotation &rotation, barc::Piston &pto);
 
   // arm control
 
@@ -62,7 +62,7 @@ private:
   // devices
   pros::Motor &motor;
   pros::Rotation &rotation;
-  pros::adi::Pneumatics &pto;
+  barc::Piston &pto;
 
   // configuration
   ArmTargetPosition armTargetPosition = DOWN;

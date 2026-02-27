@@ -15,7 +15,7 @@ std::vector<float> armTargetPositions = {
     145  // MIDDLE
 };
 
-Scorer::Scorer(pros::Motor &motor, pros::Rotation &rotation, pros::adi::Pneumatics &pto)
+Scorer::Scorer(pros::Motor &motor, pros::Rotation &rotation, barc::Piston &pto)
     : motor(motor), rotation(rotation), pto(pto) {
   motor.set_brake_mode_all(pros::E_MOTOR_BRAKE_BRAKE);
 
@@ -58,9 +58,9 @@ void Scorer::moveArmToPosition() {
   // step 3: bring hood up if arm is moving to score
 
   if (armTargetPosition != DOWN || actualRotation > armTargetPositions[ABOVE_DOWN]) {
-    toggle_hood_piston(true);
+    hoodPiston.setValue(true);
   } else {
-    toggle_hood_piston(false);
+    hoodPiston.setValue(false);
   }
 
   // step 4: physically move arm to target position
@@ -91,7 +91,7 @@ void Scorer::moveIntake() {
   if (ptoEnabled)
     return;
 
-  toggle_hood_piston(false);
+  hoodPiston.setValue(false);
 
   if (intakeDirection == INTAKE) {
     setVoltage(127);
@@ -144,9 +144,9 @@ void Scorer::setArmTargetGoal(ArmTargetGoal armTargetGoal) {
   this->armTargetGoal = armTargetGoal;
 
   if (armTargetGoal == LONG_GOAL) {
-    toggle_scoring_piston(true);
+    scoringPiston.setValue(true);
   } else if (armTargetGoal == MIDDLE_GOAL) {
-    toggle_scoring_piston(false);
+    scoringPiston.setValue(false);
   }
 
   logMessage(DEBUG, "Set arm target goal to %d\n", armTargetGoal);
@@ -176,7 +176,7 @@ void Scorer::setVoltage(int voltage) { this->voltage = voltage; }
 int Scorer::getVoltage() { return voltage; }
 
 void Scorer::setPTOEnabled(bool ptoEnabled) {
-  pto.set_value(ptoEnabled);
+  pto.setValue(ptoEnabled);
   this->ptoEnabled = ptoEnabled;
 }
 
