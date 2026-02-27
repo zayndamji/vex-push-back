@@ -11,13 +11,13 @@ using namespace barc;
 
 void auton::six_three() {
   if (side == LEFT) {
-    chassis.getOdometry().setPose({-48 - 7.00f + chassis.getOdometry().getPose().y,
-                                   24 - 6.25f - chassis.getOdometry().getPose().x,
+    chassis.getOdometry().setPose({-48 - 7.25f + chassis.getOdometry().getPose().y,
+                                   24 - 6.375f - chassis.getOdometry().getPose().x,
                                    90 + chassis.getOdometry().getPose().theta},
                                   false);
   } else {
-    chassis.getOdometry().setPose({-48 - 7.00f + chassis.getOdometry().getPose().y,
-                                   -24 + 6.25f - chassis.getOdometry().getPose().x,
+    chassis.getOdometry().setPose({-48 - 7.25f + chassis.getOdometry().getPose().y,
+                                   -24 + 6.375f - chassis.getOdometry().getPose().x,
                                    90 + chassis.getOdometry().getPose().theta},
                                   false);
   }

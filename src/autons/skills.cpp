@@ -21,7 +21,7 @@ void auton::skills() {
   float mmDistanceBeforeTurnToLoader = 520.0;
   float mmDistanceBeforePark = 210.0;
 
-  chassis.getOdometry().setPose({-48 + 7.00f + twoWheelOdometry.getPose().y, 48 - 6.25f - twoWheelOdometry.getPose().x,
+  chassis.getOdometry().setPose({-48 + 7.25f + twoWheelOdometry.getPose().y, 48 - 6.375f - twoWheelOdometry.getPose().x,
                                  90 + twoWheelOdometry.getPose().theta},
                                 false);
 
