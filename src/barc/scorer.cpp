@@ -66,10 +66,10 @@ void Scorer::moveArmToPosition() {
   // step 3: bring hood up if arm is moving to score
 
   if (armTargetPosition != DOWN || actualRotation > armTargetPositions[ABOVE_DOWN]) {
-    logMessage(DEBUG, "Hood turned on: %lfdeg, pos %d\n", actualRotation, armTargetPosition);
+    // logMessage(DEBUG, "Hood turned on: %lfdeg, pos %d\n", actualRotation, armTargetPosition);
     hoodPiston.setValue(true);
   } else {
-    logMessage(DEBUG, "Hood turned off: %lfdeg, pos %d\n", actualRotation, armTargetPosition);
+    // logMessage(DEBUG, "Hood turned off: %lfdeg, pos %d\n", actualRotation, armTargetPosition);
     hoodPiston.setValue(false);
   }
 
