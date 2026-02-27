@@ -65,7 +65,9 @@ TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL
 #define IMU_PORT 3
 // #define IMU_SCALE 359.802 // v1
 // #define IMU_SCALE 360.398 // v2
-#define IMU_SCALE 360.29288 // v3
+// #define IMU_SCALE 360.29288 // v3
+#define IMU_SCALE 359.4386 // v4
+// #define IMU_SCALE 360.0   // testing
 
 Inertial imu{IMU_PORT, IMU_SCALE};
 
