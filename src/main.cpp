@@ -114,11 +114,6 @@ void autonomous() {
   scorer.setArmTargetPosition(DOWN);
   scorer.setArmTargetGoal(LONG_GOAL);
 
-  scorer.score();
-  pros::delay(3000);
-
-  return;
-
   // testing distance reset
   // chassis.getOdometry().setPose({-30, 48, 270}, false);
   // distanceResetRight(chassis.getOdometry(), rightDistance);
