@@ -179,7 +179,7 @@ Piston scoringPiston{{SCORING_PISTON_PORT}};
 Piston loaderPiston{{LOADER_PISTON_PORT}};
 
 #define WING_PISTON_PORT_1 'C'
-#define WING_PISTON_PORT_2 'E'
+#define WING_PISTON_PORT_2 'F'
 
 Piston wingPiston{{WING_PISTON_PORT_1, WING_PISTON_PORT_2}};
 
