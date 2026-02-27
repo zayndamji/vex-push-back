@@ -49,7 +49,13 @@ void Scorer::moveArmToPosition() {
     }
   }
 
-  // step 2: bring hood up if arm is moving to score
+  // step 2: shut off pto if arm is fully down
+
+  if (armTargetPosition == DOWN && actualRotation < armTargetPositions[ABOVE_DOWN]) {
+    setPTOEnabled(false);
+  }
+
+  // step 3: bring hood up if arm is moving to score
 
   if (armTargetPosition != DOWN || actualRotation > armTargetPositions[ABOVE_DOWN]) {
     toggle_hood_piston(true);
@@ -57,7 +63,7 @@ void Scorer::moveArmToPosition() {
     toggle_hood_piston(false);
   }
 
-  // step 3: physically move arm to target position
+  // step 4: physically move arm to target position
 
   double currentPosition = rotation.get_position() / 100.0;
   double aimedPosition = armTargetPositions[armTargetPosition];

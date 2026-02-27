@@ -257,14 +257,14 @@ void opcontrol() {
 
   uint32_t last = pros::c::millis();
   while (true) {
-    if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-      scorer.setVoltage(127);
-      scorer.setIntakeDirection(INTAKE);
-    } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-      scorer.setVoltage(70);
-      scorer.setIntakeDirection(OUTTAKE);
-    } else {
-      if (!scorer.getPTOEnabled()) {
+    if (!scorer.getPTOEnabled()) {
+      if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+        scorer.setVoltage(127);
+        scorer.setIntakeDirection(INTAKE);
+      } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
+        scorer.setVoltage(70);
+        scorer.setIntakeDirection(OUTTAKE);
+      } else {
         scorer.setVoltage(127);
         scorer.setIntakeDirection(OFF);
       }
@@ -303,14 +303,9 @@ void opcontrol() {
     }
 
     else {
-      if (scorer.getPTOEnabled() && scorer.getArmActualRotation() > armTargetPositions[ABOVE_DOWN]) {
-        scorer.setVoltage(127);
-        scorer.setArmAutomaticControlEnabled(true);
-      }
-
-      else if (scorer.getArmActualRotation() <= armTargetPositions[ABOVE_DOWN]) {
-        scorer.setPTOEnabled(false);
-      }
+      scorer.setArmTargetPosition(DOWN);
+      scorer.setVoltage(127);
+      scorer.setArmAutomaticControlEnabled(true);
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
