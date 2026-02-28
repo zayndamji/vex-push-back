@@ -13,7 +13,7 @@
 AllianceColor color = barc::RED;
 
 // side of field to run auton (can be changed on brain)
-AutonSide side = barc::RIGHT;
+AutonSide side = barc::LEFT;
 
 // auton program to run by default (can be changed on brain)
 AutonType autonType = barc::FOUR_WING;
@@ -89,13 +89,13 @@ DynamicPID lateralPID{{9, 0, 50}};
 |  7.5  | 0 | 50  | 7    | 0.7 in               | 790 ms        |
 */
 
-DynamicPID angularPID_15{.pid = PID{2.8, 0, 2.5}, .minThreshold = 0, .maxThreshold = 23};
-DynamicPID angularPID_30{.pid = PID{1.75, 0, 3.0}, .minThreshold = 23, .maxThreshold = 37};
-DynamicPID angularPID_45{.pid = PID{1.5, 0, 5.25}, .minThreshold = 37, .maxThreshold = 55};
-DynamicPID angularPID_60{.pid = PID{1.45, 0, 7.25}, .minThreshold = 55, .maxThreshold = 75};
-DynamicPID angularPID_90{.pid = PID{1.5, 0, 9.0}, .minThreshold = 75, .maxThreshold = 110};
-DynamicPID angularPID_120{.pid = PID{1.6, 0, 11}, .minThreshold = 110, .maxThreshold = 140};
-DynamicPID angularPID_180{.pid = PID{1.6, 0, 11.5}, .minThreshold = 140, .maxThreshold = 360};
+DynamicPID angularPID_15{.pid = PID{2.3, 0, 2.5}, .minThreshold = 0, .maxThreshold = 23};
+DynamicPID angularPID_30{.pid = PID{1.55, 0, 2.75}, .minThreshold = 23, .maxThreshold = 37};
+DynamicPID angularPID_45{.pid = PID{1.55, 0, 5.5}, .minThreshold = 37, .maxThreshold = 55};
+DynamicPID angularPID_60{.pid = PID{1.65, 0, 7.5}, .minThreshold = 55, .maxThreshold = 75};
+DynamicPID angularPID_90{.pid = PID{1.72, 0, 9.0}, .minThreshold = 75, .maxThreshold = 110};
+DynamicPID angularPID_120{.pid = PID{1.82, 0, 11}, .minThreshold = 110, .maxThreshold = 140};
+DynamicPID angularPID_180{.pid = PID{1.8, 0, 12.5}, .minThreshold = 140, .maxThreshold = 360};
 
 PID curvePID{3, 0, 10};
 PID swingPID{1.9, 0, 10};
