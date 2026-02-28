@@ -125,7 +125,7 @@ void autonomous() {
 
   // testing functions (un-comment functions to test various autonomous functions)
   // test::driveSquare(chassis, chassis.getOdometry(), 96);
-  // test::driveForward(chassis, chassis.getOdometry(), 24, 3, false);
+  // test::driveForward(chassis, chassis.getOdometry(), 36, 2, false);
   // test::turnToHeading(chassis, chassis.getOdometry());
   // return;
 

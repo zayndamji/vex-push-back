@@ -79,15 +79,8 @@ Odometry twoWheelOdometry{&verticalWheel, &horizontalWheel, imu, barc::OdometryT
 // swingPID = swing movement
 
 // PID constants
-DynamicPID lateralPID{{9, 0, 50}};
-/*
-|  P    | I | D   | Slew | Drift After Stopping | Time for 24in |
-|-------|---|-----|------|----------------------|---------------|
-|  9.0  | 0 | 50  | 7    | 1.3 in               | 700 ms        |
-|  8.5  | 0 | 50  | 7    | 1.0 in               | 720 ms        |
-|  8.0  | 0 | 50  | 7    | 0.8 in               | 750 ms        |
-|  7.5  | 0 | 50  | 7    | 0.7 in               | 790 ms        |
-*/
+DynamicPID lateralPID_2ft{.pid = PID{10, 0, 60}, .minThreshold = 0, .maxThreshold = 30};
+DynamicPID lateralPID_4ft{.pid = PID{7, 0, 60}, .minThreshold = 30, .maxThreshold = 200};
 
 DynamicPID angularPID_15{.pid = PID{2.3, 0, 2.5}, .minThreshold = 0, .maxThreshold = 23};
 DynamicPID angularPID_30{.pid = PID{1.55, 0, 2.75}, .minThreshold = 23, .maxThreshold = 37};
@@ -132,7 +125,7 @@ ExitCondition swingLargeExit{5, 300};
 const float trackWidth = 11;
 const float wheelDiameter = 3.25;
 const float rpm = 450;
-const float slew = 7;
+const float slew = 10;
 
 TrackingWheel leftMotorsTracking{&leftMotors, wheelDiameter, trackWidth / 2, rpm};
 TrackingWheel rightMotorsTracking{&rightMotors, wheelDiameter, trackWidth / 2, rpm};
@@ -147,7 +140,7 @@ Chassis chassis{
     wheelDiameter,
     rpm,
     twoWheelOdometry,
-    {lateralPID},
+    {lateralPID_2ft, lateralPID_4ft},
     {angularPID_15, angularPID_30, angularPID_45, angularPID_60, angularPID_90, angularPID_120, angularPID_180},
     curvePID,
     swingPID,

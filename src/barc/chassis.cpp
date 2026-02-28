@@ -480,7 +480,8 @@ void Chassis::moveToPointInternal(Movement movement) {
       rightPower /= ratio;
     }
 
-    logMessage(TRACE, " | pow-%f, %f | dist-%f | pos-%f, %f\n", leftPower, rightPower, distTarget, pose.x, pose.y);
+    logMessage(DEBUG, "tar {%.2f, %.2f}, cur {%.2f, %.2f, %.2f}, %.2f, {%.1f, %.1f}, %d\n", movement.x, movement.y,
+               pose.x, pose.y, pose.theta, distTarget, leftPower, rightPower, timer.getTimePassed());
 
     // if (fabs(leftPower) < 1.5 && fabs(rightPower) < 1.5)
     //   break;
@@ -817,11 +818,7 @@ void Chassis::chooseLateralPID(Movement &movement) {
   if (movement.lateralPID == &placeholderPID) {
     movement.lateralPID = &lateralPIDList[0].pid; // default to the first lateral PID
 
-    // calculate target pose in standard form
-    Pose target(movement.x, movement.y, M_PI_2 - degToRad(movement.theta));
-    if (!movement.forwards)
-      target.theta = fmod(target.theta + M_PI, 2 * M_PI); // backwards movement
-
+    Pose target(movement.x, movement.y);
     Pose pose = odometry.getPose(true, true);
 
     float distToTarget = pose.distance(target);
