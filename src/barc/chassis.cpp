@@ -480,7 +480,7 @@ void Chassis::moveToPointInternal(Movement movement) {
       rightPower /= ratio;
     }
 
-    logMessage(DEBUG, "tar {%.2f, %.2f}, cur {%.2f, %.2f, %.2f}, %.2f, {%.1f, %.1f}, %d\n", movement.x, movement.y,
+    logMessage(TRACE, "tar {%.2f, %.2f}, cur {%.2f, %.2f, %.2f}, %.2f, {%.1f, %.1f}, %d\n", movement.x, movement.y,
                pose.x, pose.y, pose.theta, distTarget, leftPower, rightPower, timer.getTimePassed());
 
     // if (fabs(leftPower) < 1.5 && fabs(rightPower) < 1.5)
