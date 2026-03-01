@@ -114,6 +114,24 @@ void autonomous() {
   scorer.setArmTargetPosition(DOWN);
   scorer.setArmTargetGoal(LONG_GOAL);
 
+  // testing curve
+  // chassis.moveToPoint(-12, 24, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  // pros::delay(1000);
+  // chassis.getOdometry().printPose();
+  // chassis.moveToPoint(0, 48, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  // pros::delay(1000);
+  // chassis.getOdometry().printPose();
+  // return;
+
+  // testing curve around field
+  // chassis.moveToPoint(0, 60, {.voltMax = 100, .voltMin = 10, .exitRange = 4}).waitUntilDone();
+  // chassis.moveToPoint(-36, 76, {.voltMax = 100, .voltMin = 10, .exitRange = 4}).waitUntilDone();
+  // chassis.moveToPoint(-60, 60, {.voltMax = 100, .voltMin = 10, .exitRange = 4}).waitUntilDone();
+  // chassis.moveToPoint(-36, 36, {.voltMax = 100, .voltMin = 10, .exitRange = 4}).waitUntilDone();
+  // chassis.moveToPoint(0, 60, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  // chassis.turnToHeading(0).waitUntilDone();
+  // return;
+
   // testing distance reset
   // chassis.getOdometry().setPose({-30, 48, 270}, false);
   // distanceResetRight(chassis.getOdometry(), rightDistance);

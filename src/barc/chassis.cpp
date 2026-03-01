@@ -432,7 +432,7 @@ void Chassis::moveToPointInternal(Movement movement) {
     float angularOut = movement.curvePID->update(radToDeg(angularError));
     logMessage(TRACE, "out-%f, %f", lateralOut, angularOut);
 
-    if (distTarget < 10) {
+    if (distTarget < 6) {
       angularOut = 0;
     }
 
