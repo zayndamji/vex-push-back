@@ -10,7 +10,7 @@ extern std::vector<float> armTargetPositions;
 namespace barc {
 
 enum ArmTargetGoal { LONG_GOAL = 0, MIDDLE_GOAL };
-enum ArmTargetPosition { DOWN = 0, ABOVE_DOWN, HALF_LONG, HALF_MIDDLE, LONG, MIDDLE };
+enum ArmTargetPosition { DOWN = 0, ABOVE_DOWN, HALF_LONG, HALF_MIDDLE, LONG, MIDDLE, DISENGAGE_PTO };
 enum IntakeDirection { INTAKE = 0, OUTTAKE, OFF };
 
 class Scorer {

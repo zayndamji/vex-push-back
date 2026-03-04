@@ -13,7 +13,8 @@ std::vector<float> armTargetPositions = {
     70,  // HALF_LONG
     70,  // HALF_MIDDLE
     140, // LONG
-    145  // MIDDLE
+    145, // MIDDLE
+    30   // DISENGAGE_PTO
 };
 
 Scorer::Scorer(pros::Motor &motor, pros::Rotation &rotation, barc::Piston &pto)
@@ -29,38 +30,41 @@ ARM CONTROL
 */
 
 void Scorer::moveArmToPosition() {
-  if (!armAutomaticControlEnabled || !ptoEnabled)
+  if (!armAutomaticControlEnabled)
     return;
-
-  // step 1: check if arm should come back down
 
   double actualRotation = getArmActualRotation();
 
-  if (armTargetPosition != DOWN) {
-    if (armTargetGoal == LONG_GOAL) {
-      if (armHalfScoreEnabled && actualRotation > armTargetPositions[HALF_LONG] - 3) {
-        logMessage(DEBUG, "Arm reached half long position, bringing down\n");
-        setArmTargetPosition(DOWN);
-      } else if (!armHalfScoreEnabled && actualRotation > armTargetPositions[LONG] - 3) {
-        logMessage(DEBUG, "Arm reached long position, bringing down\n");
-        setArmTargetPosition(DOWN);
-      }
-    } else if (armTargetGoal == MIDDLE_GOAL) {
-      if (armHalfScoreEnabled && actualRotation > armTargetPositions[HALF_MIDDLE] - 3) {
-        logMessage(DEBUG, "Arm reached half middle position, bringing down\n");
-        setArmTargetPosition(DOWN);
-      } else if (!armHalfScoreEnabled && actualRotation > armTargetPositions[MIDDLE] - 3) {
-        logMessage(DEBUG, "Arm reached middle position, bringing down\n");
-        setArmTargetPosition(DOWN);
+  if (ptoEnabled) {
+    // step 1: check if arm should come back down
+
+    if (armTargetPosition != DOWN) {
+      if (armTargetGoal == LONG_GOAL) {
+        if (armHalfScoreEnabled && actualRotation > armTargetPositions[HALF_LONG] - 3) {
+          logMessage(DEBUG, "Arm reached half long position, bringing down\n");
+          setArmTargetPosition(DOWN);
+        } else if (!armHalfScoreEnabled && actualRotation > armTargetPositions[LONG] - 3) {
+          logMessage(DEBUG, "Arm reached long position, bringing down\n");
+          setArmTargetPosition(DOWN);
+        }
+      } else if (armTargetGoal == MIDDLE_GOAL) {
+        if (armHalfScoreEnabled && actualRotation > armTargetPositions[HALF_MIDDLE] - 3) {
+          logMessage(DEBUG, "Arm reached half middle position, bringing down\n");
+          setArmTargetPosition(DOWN);
+        } else if (!armHalfScoreEnabled && actualRotation > armTargetPositions[MIDDLE] - 3) {
+          logMessage(DEBUG, "Arm reached middle position, bringing down\n");
+          setArmTargetPosition(DOWN);
+        }
       }
     }
-  }
 
-  // step 2: shut off pto if arm is fully down
+    // step 2: shut off pto if arm is fully down
 
-  if (armTargetPosition == DOWN && actualRotation < armTargetPositions[ABOVE_DOWN]) {
-    logMessage(DEBUG, "Arm has reached down position, PTO off: %lf\n", actualRotation);
-    setPTOEnabled(false);
+    if (armTargetPosition == DOWN && actualRotation < armTargetPositions[DISENGAGE_PTO]) {
+      logMessage(DEBUG, "Arm has reached down position, PTO off: %lf\n", actualRotation);
+      setPTOEnabled(false);
+      setIntakeDirection(OFF);
+    }
   }
 
   // step 3: bring hood up if arm is moving to score
@@ -75,25 +79,27 @@ void Scorer::moveArmToPosition() {
 
   // step 4: physically move arm to target position
 
-  double currentPosition = rotation.get_position() / 100.0;
-  double aimedPosition = armTargetPositions[armTargetPosition];
+  if (ptoEnabled) { 
+    double currentPosition = rotation.get_position() / 100.0;
+    double aimedPosition = armTargetPositions[armTargetPosition];
 
-  double speed = voltage;
-  double diff = currentPosition - aimedPosition;
+    double speed = voltage;
+    double diff = currentPosition - aimedPosition;
 
-  if (armTargetPosition == DOWN) {
-    double diffToStartPLoop = 70.0;
-    int maxVoltage = 127;
-    speed = -((diff / diffToStartPLoop) * maxVoltage); // P loop
-  }
+    if (armTargetPosition == DOWN) {
+      double diffToStartPLoop = 70.0;
+      int maxVoltage = 127;
+      speed = -((diff / diffToStartPLoop) * maxVoltage); // P loop
+    }
 
-  double exitRange = 1;
-  if (std::abs(diff) < exitRange || (armTargetPosition == DOWN && currentPosition < armTargetPositions[DOWN])) {
-    setVoltage(0);
-    moveArmWithVoltage();
-  } else {
-    setVoltage(speed);
-    moveArmWithVoltage();
+    double exitRange = 1;
+    if (std::abs(diff) < exitRange || (armTargetPosition == DOWN && currentPosition < armTargetPositions[DOWN])) {
+      setVoltage(0);
+      moveArmWithVoltage();
+    } else {
+      setVoltage(speed);
+      moveArmWithVoltage();
+    }
   }
 }
 
