@@ -16,7 +16,7 @@ AllianceColor color = barc::RED;
 AutonSide side = barc::LEFT;
 
 // auton program to run by default (can be changed on brain)
-AutonType autonType = barc::FOUR_WING;
+AutonType autonType = barc::FOUR_THREE;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
@@ -171,7 +171,7 @@ Piston scoringPiston{{SCORING_PISTON_PORT}};
 
 Piston loaderPiston{{LOADER_PISTON_PORT}};
 
-#define WING_PISTON_PORT_1 'C'
+#define WING_PISTON_PORT_1 'E'
 #define WING_PISTON_PORT_2 'F'
 
 Piston wingPiston{{WING_PISTON_PORT_1, WING_PISTON_PORT_2}};

@@ -43,7 +43,7 @@ void auton::four_wing() {
 
   // score blocks in the goal
   chassis.move(-20);
-  scorer.score(90);
+  scorer.score(80);
   pros::delay(600);
 
   // get ready to wing

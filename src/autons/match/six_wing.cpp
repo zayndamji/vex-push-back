@@ -61,7 +61,7 @@ void auton::six_wing() {
   chassis.move(-40);
   pros::delay(600);
   chassis.move(-15);
-  scorer.score(85);
+  scorer.score(80);
   pros::delay(600);
 
   // get ready to wing
