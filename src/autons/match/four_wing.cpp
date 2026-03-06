@@ -36,11 +36,6 @@ void auton::four_wing() {
   chassis.moveToPoint(-39, 48.5, {.voltMin = 10, .exitRange = 2}).waitUntilDone();
   pros::delay(100);
   chassis.turnToHeading(272, {.exitRange = 3, .timeout = 800}).waitUntilDone();
-  if (side == RIGHT) {
-    // distanceResetLeft(chassis.getOdometry(), leftDistance);
-  } else {
-    // distanceResetRight(chassis.getOdometry(), rightDistance);
-  }
 
   // drive back to goal
   chassis.move(-60);
@@ -50,12 +45,6 @@ void auton::four_wing() {
   chassis.move(-20);
   scorer.score(90);
   pros::delay(600);
-
-  if (side == RIGHT) {
-    // distanceResetLeft(chassis.getOdometry(), leftDistance);
-  } else {
-    // distanceResetRight(chassis.getOdometry(), rightDistance);
-  }
 
   // get ready to wing
   if (side == LEFT) {
