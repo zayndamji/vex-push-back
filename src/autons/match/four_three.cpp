@@ -34,18 +34,18 @@ void auton::four_three() {
   chassis.turnToHeading(270, {.exitRange = 1}).waitUntilDone();
 
   // intake blocks from loader
-  chassis.move(70);
+  chassis.move(45);
   pros::delay(700);
   chassis.move(15);
-  pros::delay(400);
+  pros::delay(375);
 
   // drive back to goal
-  chassis.moveToPoint(-34, 47.5, {.forwards = false, .voltMin = 60, .exitRange = 1, .timeout = 1000}).waitUntilDone();
-  // if ((reduce_negative_180_to_180(chassis.getOdometry().getPose(false).theta) - (-90)) > 1)
-  //   chassis.turnToHeading(270, {.timeout = 500}).waitUntilDone();
+  chassis.moveToPoint(-34, 48, {.forwards = false, .voltMin = 40, .exitRange = 4, .timeout = 1000}).waitUntilDone();
+  if ((reduce_negative_180_to_180(chassis.getOdometry().getPose(false).theta) - (-90)) > 1)
+    chassis.turnToHeading(270, {.timeout = 500}).waitUntilDone();
 
   // score blocks in the goal
-  chassis.move(-60);
+  chassis.move(-40);
   pros::delay(300);
   chassis.move(0);
   pros::delay(300);
@@ -64,14 +64,14 @@ void auton::four_three() {
 
   if (side == RIGHT) {
     // score into goal
-    chassis.turnToPoint(-16, 14, {.exitRange = 3}).waitUntilDone();
-    chassis.moveToPoint(-16, 14, {.voltMin = 40, .exitRange = 3}).waitUntilDone();
-    scorer.setVoltage(30);
+    chassis.turnToPoint(-15, 14, {.exitRange = 3}).waitUntilDone();
+    chassis.moveToPoint(-15, 14, {.voltMin = 40, .exitRange = 3}).waitUntilDone();
+    scorer.setVoltage(22);
     scorer.setIntakeDirection(OUTTAKE);
     chassis.move(40);
     pros::delay(600);
 
-    chassis.moveToPoint(-34, 37, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-34, 36.5, {.forwards = false, .voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.turnToHeading(270, {.exitRange = 1}).waitUntilDone();
     wingPiston.setValue(false);
 
