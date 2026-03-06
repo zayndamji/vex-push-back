@@ -28,7 +28,7 @@ void refresh_all_buttons() {
     lv_style_set_text_color(button_map.at(3).style, lv_color_hex(0x39FF14));
   }
 
-  if (autonType == SEVEN_WING) {
+  if (autonType == SIX_WING) {
     lv_style_set_border_color(button_map.at(4).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(4).style, lv_color_hex(0x39FF14));
   } else if (autonType == barc::FOUR_WING) {
@@ -84,7 +84,7 @@ static void event_handler(lv_event_t *e) {
       side = RIGHT;
       break;
     case 4:
-      autonType = SEVEN_WING;
+      autonType = SIX_WING;
       break;
     case 5:
       autonType = FOUR_WING;
@@ -164,7 +164,7 @@ void lvgl_screen_init() {
   create_button("Left", 120, 35, 5, 50);
   create_button("Right", 120, 35, 135, 50);
 
-  create_button("7W", 120, 35, 5, 95);
+  create_button("6W", 120, 35, 5, 95);
   create_button("4W", 120, 35, 135, 95);
   create_button("4+3", 120, 35, 5, 140);
   create_button("SAWP", 120, 35, 135, 140);

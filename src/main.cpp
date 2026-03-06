@@ -94,8 +94,8 @@ void autonomous() {
                     ? "X"
                     : ((autonType == barc::PLACEHOLDER_2)
                            ? "X"
-                           : ((autonType == barc::SEVEN_WING)
-                                  ? "7 Wing"
+                           : ((autonType == barc::SIX_WING)
+                                  ? "6 Wing"
                                   : ((autonType == barc::FOUR_WING)
                                          ? "4 Wing"
                                          : ((autonType == barc::FOUR_THREE)
@@ -207,8 +207,8 @@ void autonomous() {
   // chassis.turnToHeading(180, {.voltMin = 10, .exitRange = 1, .direction = barc::AngularDirection::CW_CLOCKWISE})
   //     .waitUntilDone();
 
-  if (autonType == SEVEN_WING) {
-    auton::seven_wing();
+  if (autonType == SIX_WING) {
+    auton::six_wing();
   } else if (autonType == FOUR_WING) {
     auton::four_wing();
   } else if (autonType == FOUR_THREE) {

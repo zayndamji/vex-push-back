@@ -5,7 +5,7 @@
 
 using namespace barc;
 
-void auton::seven_wing() {
+void auton::six_wing() {
   if (side == LEFT) {
     chassis.getOdometry().setPose({-48 - 7.25f + chassis.getOdometry().getPose().y,
                                    24 - 6.375f - chassis.getOdometry().getPose().x,
