@@ -60,18 +60,20 @@ void auton::four_wing() {
   // get ready to wing
   if (side == LEFT) {
     chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.turnToPoint(-31, 38.75, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
+    chassis.turnToPoint(-30.5, 39, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
     wingPiston.setValue(false);
-    chassis.moveToPoint(-31, 38.75, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-15, 38.75, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-    wingPiston.setValue(false);
-  } else {
-    chassis.moveDistance(10, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.turnToPoint(-31.5, 38.25, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
-    wingPiston.setValue(false);
-    chassis.moveToPoint(-31.5, 38.25, {.forwards = false, .voltMax = 80, .voltMin = 60, .exitRange = 9})
+    chassis.moveToPoint(-30.5, 39, {.forwards = false, .voltMin = 10, .exitRange = 1})
         .waitUntilDone();
-    chassis.moveToPoint(-20, 38.25, {.forwards = false, .voltMax = 80, .voltMin = 40, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-20, 38.25, {.forwards = false, .voltMin = 15, .exitRange = 3}).waitUntilDone();
+    chassis.moveToPoint(-20, 38.25, {.forwards = false, .voltMin = 70, .exitRange = 4}).waitUntilDone();
+  } else {
+    chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.turnToPoint(-30.5, 39, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
+    wingPiston.setValue(false);
+    chassis.moveToPoint(-30.5, 39, {.forwards = false, .voltMin = 10, .exitRange = 1})
+        .waitUntilDone();
+    chassis.turnToPoint(-20, 38.25, {.forwards = false, .voltMin = 15, .exitRange = 3}).waitUntilDone();
+    chassis.moveToPoint(-20, 38.25, {.forwards = false, .voltMin = 70, .exitRange = 4}).waitUntilDone();
   }
 
   // wing blocks
@@ -87,17 +89,9 @@ void auton::four_wing() {
   } else {
     chassis.move(-20, 0);
   }
-  // chassis.move(0);
-  // pros::delay(300);
-
-  // // lock robot
-  // chassis.move(127, -30);
-  // pros::delay(500);
-  // chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
-  // chassis.move(0);
 
   // wait until almost end of auton
-  while ((overallStopwatch.get() / 1000.0) < 8) {
+  while ((overallStopwatch.get() / 1000.0) < 15) {
     pros::delay(10);
   }
 
