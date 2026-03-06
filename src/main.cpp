@@ -98,8 +98,8 @@ void autonomous() {
                                   ? "7 Wing"
                                   : ((autonType == barc::FOUR_WING)
                                          ? "4 Wing"
-                                         : ((autonType == barc::SIX_THREE)
-                                                ? "6+3"
+                                         : ((autonType == barc::FOUR_THREE)
+                                                ? "4+3"
                                                 : ((autonType == barc::SOLO_AWP) ? "Solo AWP" : "Unknown")))))));
   }
 
@@ -211,8 +211,8 @@ void autonomous() {
     auton::seven_wing();
   } else if (autonType == FOUR_WING) {
     auton::four_wing();
-  } else if (autonType == SIX_THREE) {
-    auton::six_three();
+  } else if (autonType == FOUR_THREE) {
+    auton::four_three();
   } else if (autonType == SOLO_AWP) {
     side = AutonSide::LEFT;
     auton::solo_awp();

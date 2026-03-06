@@ -34,7 +34,7 @@ void refresh_all_buttons() {
   } else if (autonType == barc::FOUR_WING) {
     lv_style_set_border_color(button_map.at(5).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(5).style, lv_color_hex(0x39FF14));
-  } else if (autonType == barc::SIX_THREE) {
+  } else if (autonType == barc::FOUR_THREE) {
     lv_style_set_border_color(button_map.at(6).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(6).style, lv_color_hex(0x39FF14));
   } else if (autonType == barc::SOLO_AWP) {
@@ -90,7 +90,7 @@ static void event_handler(lv_event_t *e) {
       autonType = FOUR_WING;
       break;
     case 6:
-      autonType = SIX_THREE;
+      autonType = FOUR_THREE;
       break;
     case 7:
       autonType = SOLO_AWP;
@@ -166,7 +166,7 @@ void lvgl_screen_init() {
 
   create_button("7W", 120, 35, 5, 95);
   create_button("4W", 120, 35, 135, 95);
-  create_button("6+3", 120, 35, 5, 140);
+  create_button("4+3", 120, 35, 5, 140);
   create_button("SAWP", 120, 35, 135, 140);
 
   create_button("X", 120, 35, 300, 95);
