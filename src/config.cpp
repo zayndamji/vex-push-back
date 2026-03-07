@@ -16,7 +16,7 @@ AllianceColor color = barc::RED;
 AutonSide side = barc::LEFT;
 
 // auton program to run by default (can be changed on brain)
-AutonType autonType = barc::SOLO_AWP;
+AutonType autonType = barc::SIX_WING;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
@@ -180,4 +180,4 @@ Piston wingPiston{{WING_PISTON_PORT_1, WING_PISTON_PORT_2}};
 
 Piston hoodPiston{{HOOD_PISTON_PORT}};
 
-pros::Distance frontDistance{21};
+pros::Distance frontDistance{8};
