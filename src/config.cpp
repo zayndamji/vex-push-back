@@ -106,8 +106,8 @@ ExitCondition angularLargeExit{
     50 // large error range timeout, in milliseconds
 };
 ExitCondition angularVeryLargeExit{
-    4,  // large error range, in degrees
-    200 // large error range timeout, in milliseconds
+    5,  // large error range, in degrees
+    250 // large error range timeout, in milliseconds
 };
 
 // when to exit in forward/backward/curve movements
