@@ -31,8 +31,13 @@ void auton::six_wing() {
   loaderPiston.setValue(false);
 
   // drive to loader
-  chassis.turnToPoint(-39, 48.5, {.exitRange = 3}).waitUntilDone();
-  chassis.moveToPoint(-50, 47, {.voltMax = 100, .voltMin = 10, .exitRange = 1.5}).waitUntilDone();
+  if (side == RIGHT)  {
+    chassis.turnToPoint(-39, 48.5, {.exitRange = 3}).waitUntilDone();
+    chassis.moveToPoint(-50, 47, {.voltMax = 100, .voltMin = 10, .exitRange = 1.5}).waitUntilDone();
+  } else {
+    chassis.turnToPoint(-39, 48.5, {.exitRange = 3}).waitUntilDone();
+    chassis.moveToPoint(-50, 48, {.voltMax = 100, .voltMin = 10, .exitRange = 1.5}).waitUntilDone();
+  }
   loaderPiston.setValue(true);
   chassis.turnToHeading(270, {.timeout = 800}).waitUntilDone();
 

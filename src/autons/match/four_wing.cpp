@@ -32,10 +32,10 @@ void auton::four_wing() {
   loaderPiston.setValue(false);
 
   // drive to loader
-  chassis.turnToPoint(-39, 48.5, {.exitRange = 3}).waitUntilDone();
-  chassis.moveToPoint(-39, 48.5, {.voltMin = 10, .exitRange = 2}).waitUntilDone();
+  chassis.turnToPoint(-38, 48.5, {.exitRange = 3}).waitUntilDone();
+  chassis.moveToPoint(-38, 48.5, {.voltMax = 100, .voltMin = 10, .exitRange = 2}).waitUntilDone();
   pros::delay(100);
-  chassis.turnToHeading(272, {.exitRange = 3, .timeout = 800}).waitUntilDone();
+  chassis.turnToHeading(270, {.exitRange = 3, .timeout = 800}).waitUntilDone();
 
   // drive back to goal
   chassis.move(-60);
@@ -49,9 +49,9 @@ void auton::four_wing() {
   // get ready to wing
   if (side == LEFT) {
     chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.turnToPoint(-30.5, 39, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
+    chassis.turnToPoint(-30.5, 38.5, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
     wingPiston.setValue(false);
-    chassis.moveToPoint(-30.5, 39, {.forwards = false, .voltMin = 10, .exitRange = 1})
+    chassis.moveToPoint(-30.5, 38.5, {.forwards = false, .voltMin = 10, .exitRange = 1})
         .waitUntilDone();
     chassis.turnToPoint(-20, 38.25, {.forwards = false, .voltMin = 15, .exitRange = 3}).waitUntilDone();
     chassis.moveToPoint(-20, 38.25, {.forwards = false, .voltMin = 70, .exitRange = 4}).waitUntilDone();
