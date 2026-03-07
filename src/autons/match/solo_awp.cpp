@@ -28,10 +28,10 @@ void auton::solo_awp() {
   chassis.turnToHeading(270).waitUntilDone();
 
   // intake blocks from loader
-  chassis.move(70);
+  chassis.move(45);
   pros::delay(700);
   chassis.move(15);
-  pros::delay(400);
+  pros::delay(300);
 
   // drive back to goal
   chassis.moveToPoint(-34, -47.5, {.forwards = false, .voltMin = 60, .exitRange = 1, .timeout = 1000}).waitUntilDone();
@@ -62,9 +62,9 @@ void auton::solo_awp() {
   chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.turnToPoint(-23.5, -23).waitUntilDone();
   scorer.setIntakeDirection(INTAKE);
-  chassis.moveToPoint(-23.5, -23, {.voltMax = 90, .voltMin = 30, .exitRange = 12}).waitUntilDone();
+  chassis.moveToPoint(-23.5, -23, {.voltMax = 60, .voltMin = 25, .exitRange = 15}).waitUntilDone();
   loaderPiston.setValue(true);
-  chassis.moveToPoint(-23.5, -23, {.voltMax = 30, .voltMin = 10, .exitRange = 3}).waitUntilDone();
+  chassis.moveToPoint(-23.5, -23, {.voltMax = 25, .voltMin = 10, .exitRange = 3}).waitUntilDone();
   loaderPiston.setValue(false);
 
   // intake 3-block cluster
@@ -82,7 +82,7 @@ void auton::solo_awp() {
 
   // score blocks in the goal
   chassis.move(-60);
-  pros::delay(400);
+  pros::delay(600);
   chassis.move(-15);
   scorer.score(78);
   pros::delay(600);
@@ -96,18 +96,17 @@ void auton::solo_awp() {
   chassis.move(40);
   pros::delay(600);
   chassis.move(15);
-  pros::delay(350);
+  pros::delay(300);
   
   // drive to upper center goal
-  chassis.move(-30);
+  chassis.move(-25);
   pros::delay(300);
   scorer.setArmTargetGoal(barc::MIDDLE_GOAL);
-  chassis.moveToPoint(-15.5, 14, {.forwards = false, .voltMax = 80, .voltMin = 30, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-15.5, 14, {.forwards = false, .voltMax = 80, .voltMin = 40, .exitRange = 2}).waitUntilDone();
   
-  chassis.move(-30);
+  chassis.move(-25);
   pros::delay(500);
-  scorer.score(45);
-  pros::delay(500);
+  scorer.score(47);
 
   // drive forward at auton end
   while ((overallStopwatch.get() / 1000.0) < 14.9) {
