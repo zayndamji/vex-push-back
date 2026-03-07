@@ -807,8 +807,12 @@ void Chassis::arcade(int throttle, int turn) {
 void Chassis::choosePID(Movement &movement) {
   chooseLateralPID(movement);
   chooseAngularPID(movement);
-  movement.curvePID = &curvePID;
-  movement.swingPID = &swingPID;
+  if (movement.curvePID == &placeholderPID) {
+    movement.curvePID = &curvePID;
+  }
+  if (movement.swingPID == &placeholderPID) {
+    movement.swingPID = &swingPID;
+  }
 
   logMessage(DEBUG, "PID Lateral: %s, Angular: %s\n", movement.lateralPID->toString().c_str(),
              movement.angularPID->toString().c_str());
