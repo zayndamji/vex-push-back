@@ -110,7 +110,10 @@ void auton::solo_awp() {
   
   chassis.move(-40);
   pros::delay(300);
-  scorer.score(50);
+  scorer.score(70);
+  pros::delay(100);
+  scorer.score(45);
+  pros::delay(100);
 
   // auton end
   while ((overallStopwatch.get() / 1000.0) < 15) {
