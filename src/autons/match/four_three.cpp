@@ -128,7 +128,7 @@ void auton::four_three() {
     chassis.moveToPoint(-14, 13, {.forwards = false, .voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
     chassis.move(-10);
     // pros::delay(1200); // quals only
-    pros::delay(200);
+    pros::delay(500);
     chassis.move(-40);
     scorer.score(70);
     pros::delay(100);
@@ -152,7 +152,7 @@ void auton::four_three() {
 
     // return; // quals only
 
-    chassis.moveToPoint(-30, 38.5, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-30, 38, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.turnToHeading(270).waitUntilDone();
     wingPiston.setValue(false);
 

@@ -23,7 +23,7 @@ void auton::six_wing() {
 
   // intake 3-block cluster
   scorer.setIntakeDirection(INTAKE);
-  chassis.moveToPoint(-36, 17.625, {.voltMin = 80, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-37, 17.625, {.voltMin = 80, .exitRange = 1}).waitUntilDone();
   chassis.moveToPoint(-24, 24, {.voltMax = 80, .voltMin = 10, .exitRange = 1});
   chassis.waitUntilDistance(3);
   loaderPiston.setValue(true);
@@ -72,20 +72,20 @@ void auton::six_wing() {
   // get ready to wing
   if (side == LEFT) {
     chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.turnToPoint(-30.5, 39, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
+    chassis.turnToPoint(-30.5, 38.25, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
     wingPiston.setValue(false);
-    chassis.moveToPoint(-30.5, 39, {.forwards = false, .voltMin = 10, .exitRange = 1})
+    chassis.moveToPoint(-30.5, 38.25, {.forwards = false, .voltMin = 10, .exitRange = 1})
         .waitUntilDone();
-    chassis.turnToPoint(-20, 38.25, {.forwards = false, .voltMin = 15, .exitRange = 3}).waitUntilDone();
-    chassis.moveToPoint(-20, 38.25, {.forwards = false, .voltMin = 70, .exitRange = 4}).waitUntilDone();
+    chassis.turnToPoint(-20, 37.75, {.forwards = false, .voltMin = 15, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-20, 37.75, {.forwards = false, .voltMin = 70, .exitRange = 4}).waitUntilDone();
   } else {
     chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.turnToPoint(-30.5, 39, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
+    chassis.turnToPoint(-30.5, 38.25, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
     wingPiston.setValue(false);
-    chassis.moveToPoint(-30.5, 39, {.forwards = false, .voltMin = 10, .exitRange = 1})
+    chassis.moveToPoint(-30.5, 38.25, {.forwards = false, .voltMin = 10, .exitRange = 1})
         .waitUntilDone();
-    chassis.turnToPoint(-20, 38.25, {.forwards = false, .voltMin = 15, .exitRange = 3}).waitUntilDone();
-    chassis.moveToPoint(-20, 38.25, {.forwards = false, .voltMin = 70, .exitRange = 4}).waitUntilDone();
+    chassis.turnToPoint(-20, 37.75, {.forwards = false, .voltMin = 15, .exitRange = 3}).waitUntilDone();
+    chassis.moveToPoint(-20, 37.75, {.forwards = false, .voltMin = 70, .exitRange = 4}).waitUntilDone();
   }
 
   // wing blocks
