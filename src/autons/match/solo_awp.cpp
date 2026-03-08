@@ -31,17 +31,17 @@ void auton::solo_awp() {
   chassis.move(45);
   pros::delay(700);
   chassis.move(15);
-  pros::delay(325);
+  pros::delay(375);
 
   // drive back to goal
-  chassis.moveToPoint(-34, -48, {.forwards = false, .voltMin = 60, .exitRange = 1, .timeout = 1000}).waitUntilDone();
+  chassis.moveToPoint(-34, -47.75, {.forwards = false, .voltMin = 60, .exitRange = 1, .timeout = 1000}).waitUntilDone();
   loaderPiston.setValue(false);
   // if ((reduce_negative_180_to_180(chassis.getOdometry().getPose(false).theta) - (-90)) > 1)
   //   chassis.turnToHeading(270, {.timeout = 500}).waitUntilDone();
 
   // score blocks in the goal
   chassis.move(-60);
-  pros::delay(300);
+  pros::delay(400);
   chassis.move(-15);
   scorer.score(85);
   pros::delay(600);
@@ -59,18 +59,18 @@ void auton::solo_awp() {
   // chassis.getOdometry().printPose(false);
 
   // intake 3-block cluster
-  chassis.moveDistance(8, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.turnToPoint(-23.5, -23, {.exitRange = 2}).waitUntilDone();
+  chassis.moveDistance(8, {.voltMin = 10, .exitRange = 2}).waitUntilDone();
+  chassis.turnToPoint(-23.75, -23, {.exitRange = 3}).waitUntilDone();
   scorer.setIntakeDirection(INTAKE);
-  chassis.moveToPoint(-23.5, -23, {.voltMax = 70, .voltMin = 35, .exitRange = 13.5}).waitUntilDone();
+  chassis.moveToPoint(-23.75, -23, {.voltMax = 70, .voltMin = 35, .exitRange = 13.5}).waitUntilDone();
   loaderPiston.setValue(true);
-  chassis.moveToPoint(-23.5, -23, {.voltMax = 35, .voltMin = 10, .exitRange = 3}).waitUntilDone();
+  chassis.moveToPoint(-23.75, -23, {.voltMax = 35, .voltMin = 10, .exitRange = 3}).waitUntilDone();
   loaderPiston.setValue(false);
 
   // intake 3-block cluster
-  chassis.moveToPoint(-22.5, 26, {.voltMax = 90, .voltMin = 40, .exitRange = 20}).waitUntilDone();
+  chassis.moveToPoint(-22.75, 26, {.voltMax = 90, .voltMin = 40, .exitRange = 20}).waitUntilDone();
   loaderPiston.setValue(true);
-  chassis.moveToPoint(-22.5, 26, {.voltMax = 40, .voltMin = 10, .exitRange = 2, .timeout = 1300}).waitUntilDone();
+  chassis.moveToPoint(-22.75, 26, {.voltMax = 40, .voltMin = 10, .exitRange = 2, .timeout = 1300}).waitUntilDone();
   pros::delay(100);
   loaderPiston.setValue(false);
 
@@ -85,20 +85,20 @@ void auton::solo_awp() {
   chassis.move(-60);
   pros::delay(600);
   chassis.move(-15);
-  scorer.score(85);
+  scorer.score(90);
   pros::delay(600);
 
   // drive to loader
   loaderPiston.setValue(true);
   PID curvePIDLoader{2.0, 0, 10};
-  chassis.moveToPoint(-48, 47.5, {.voltMin = 40, .exitRange = 4, .curvePID = &curvePIDLoader}).waitUntilDone();
+  chassis.moveToPoint(-48, 48.25, {.voltMin = 40, .exitRange = 4, .curvePID = &curvePIDLoader}).waitUntilDone();
 
   // intake from loader
   scorer.setIntakeDirection(INTAKE);
-  chassis.move(55);
+  chassis.move(50);
   pros::delay(700);
   chassis.move(15);
-  pros::delay(175);
+  pros::delay(225);
   
   // drive to upper center goal
   chassis.move(-25);
@@ -108,12 +108,14 @@ void auton::solo_awp() {
   loaderPiston.setValue(false);
   chassis.moveToPoint(-15, 12.75, {.forwards = false, .voltMax = 80, .voltMin = 40, .exitRange = 3}).waitUntilDone();
   
-  chassis.move(-40);
+  chassis.move(-35);
   pros::delay(300);
-  scorer.score(70);
+  chassis.move(-15);
   pros::delay(100);
-  scorer.score(45);
-  pros::delay(100);
+  scorer.score(100);
+  pros::delay(200);
+  scorer.score(55);
+  pros::delay(300);
 
   // auton end
   while ((overallStopwatch.get() / 1000.0) < 15) {
