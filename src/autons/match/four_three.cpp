@@ -61,9 +61,11 @@ void auton::four_three() {
   chassis.move(-60);
   pros::delay(400);
   chassis.move(0);
-  pros::delay(200);
+  // pros::delay(200);
+  pros::delay(500); // qual only
   chassis.move(-15);
-  scorer.score(78);
+  // scorer.score(78);
+  scorer.score(90); // qual only
   pros::delay(600);
   loaderPiston.setValue(false);
 
@@ -112,18 +114,20 @@ void auton::four_three() {
     chassis.move(0);
   } else {
     // intake 3-block cluster
+    chassis.moveDistance(7, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.turnToPoint(-25.25, 25, {.exitRange = 3, .timeout = 800}).waitUntilDone();
     scorer.setIntakeDirection(INTAKE);
-    chassis.moveToPoint(-25.25, 25, {.voltMax = 90, .voltMin = 40, .exitRange = 12}).waitUntilDone();
+    chassis.moveToPoint(-25.25, 25, {.voltMax = 90, .voltMin = 40, .exitRange = 13}).waitUntilDone();
     loaderPiston.setValue(true);
     chassis.moveToPoint(-25.25, 25, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    pros::delay(500);
 
     // drive to upper center goal
     scorer.setArmTargetGoal(barc::MIDDLE_GOAL);
-    chassis.turnToPoint(-16.5, 13, {.forwards = false, .voltMin = 10, .exitRange = 5, .timeout = 700}).waitUntilDone();
-    chassis.moveToPoint(-15.5, 13, {.forwards = false, .voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
-    chassis.move(0);
-    pros::delay(200);
+    chassis.turnToPoint(-14, 13, {.forwards = false, .voltMin = 10, .exitRange = 5, .timeout = 700}).waitUntilDone();
+    chassis.moveToPoint(-14, 13, {.forwards = false, .voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
+    chassis.move(-10);
+    pros::delay(1200); // quals only
     chassis.move(-40);
     scorer.score(70);
     pros::delay(100);
@@ -132,6 +136,20 @@ void auton::four_three() {
     chassis.move(-15);
     pros::delay(800);
     loaderPiston.setValue(false);
+
+    // quals only
+    while ((overallStopwatch.get() / 1000.0) < 14.7) {
+      pros::delay(10);
+    }
+
+    // quals only
+    scorer.score();
+    pros::delay(100);
+    chassis.move(80);
+    pros::delay(200);
+    chassis.move(0);
+
+    return; // quals only
 
     chassis.moveToPoint(-30, 38.5, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.turnToHeading(270).waitUntilDone();
