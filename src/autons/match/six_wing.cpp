@@ -43,11 +43,11 @@ void auton::six_wing() {
 
   // intake from loader
   scorer.setIntakeDirection(INTAKE);
-  chassis.move(60);
+  chassis.move(55);
   pros::delay(625);
   chassis.move(15);
   if (side == LEFT) {
-    pros::delay(275);
+    pros::delay(325);
   } else {
     pros::delay(275);
   }

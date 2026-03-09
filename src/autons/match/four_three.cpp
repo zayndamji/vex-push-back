@@ -152,7 +152,7 @@ void auton::four_three() {
 
     // return; // quals only
 
-    chassis.moveToPoint(-30, 38, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-30, 37.5, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.turnToHeading(270).waitUntilDone();
     wingPiston.setValue(false);
 
