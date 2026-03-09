@@ -58,14 +58,14 @@ void refresh_all_buttons() {
   for (int i = 0; i < button_map.size(); i++) {
     if (!lv_obj_has_flag(button_map.at(i).button, LV_OBJ_FLAG_HIDDEN)) {
       lv_obj_add_flag(button_map.at(i).button, LV_OBJ_FLAG_HIDDEN);
-      lv_obj_clear_flag(button_map.at(i).button, LV_OBJ_FLAG_HIDDEN);
+      lv_obj_remove_flag(button_map.at(i).button, LV_OBJ_FLAG_HIDDEN);
     }
   }
 }
 
 static void event_handler(lv_event_t *e) {
   lv_event_code_t code = lv_event_get_code(e);
-  lv_obj_t *obj = lv_event_get_target(e);
+  lv_obj_t *obj = lv_event_get_target_obj(e);
 
   if (code == LV_EVENT_CLICKED) {
     int index = lv_obj_get_index(obj);
@@ -120,7 +120,7 @@ void create_button(std::string button_text, int width, int height, int x, int y)
   lv_style_set_border_width(style, 2);
   lv_style_set_border_color(style, lv_color_white());
 
-  lv_obj_t *btn = lv_btn_create(lv_scr_act());
+  lv_obj_t *btn = lv_button_create(lv_screen_active());
   lv_obj_add_event_cb(btn, event_handler, LV_EVENT_ALL, NULL);
   lv_obj_align(btn, LV_ALIGN_TOP_LEFT, x, y);
   lv_obj_set_size(btn, width, height);
@@ -176,7 +176,7 @@ void lvgl_screen_init() {
 
   create_button("F", 33, 35, 386, 185);
 
-  stats_label = lv_label_create(lv_scr_act());
+  stats_label = lv_label_create(lv_screen_active());
   lv_label_set_text(stats_label, "Position is loading...");
   lv_obj_center(stats_label);
   lv_obj_align(stats_label, LV_ALIGN_TOP_LEFT, 300, 5);
