@@ -83,7 +83,7 @@ void Scorer::moveArmToPosition() {
     double currentPosition = rotation.get_position() / 100.0;
     double aimedPosition = armTargetPositions[armTargetPosition];
 
-    double speed = voltage;
+    double speed = scorerVoltage;
     double diff = currentPosition - aimedPosition;
 
     if (armTargetPosition == DOWN) {
@@ -94,11 +94,9 @@ void Scorer::moveArmToPosition() {
 
     double exitRange = 1;
     if (std::abs(diff) < exitRange || (armTargetPosition == DOWN && currentPosition < armTargetPositions[DOWN])) {
-      setVoltage(0);
-      moveArmWithVoltage();
+      moveArmWithVoltage(0);
     } else {
-      setVoltage(speed);
-      moveArmWithVoltage();
+      moveArmWithVoltage(speed);
     }
   }
 }
@@ -110,18 +108,15 @@ void Scorer::moveIntake() {
   hoodPiston.setValue(false);
 
   if (intakeDirection == INTAKE) {
-    setVoltage(127);
-    moveArmWithVoltage();
+    moveArmWithVoltage(scorerVoltage);
   } else if (intakeDirection == OUTTAKE) {
-    setVoltage(-127);
-    moveArmWithVoltage();
+    moveArmWithVoltage(-scorerVoltage);
   } else {
-    setVoltage(0);
-    moveArmWithVoltage();
+    moveArmWithVoltage(0);
   }
 }
 
-void Scorer::moveArmWithVoltage() { motor.move(voltage); }
+void Scorer::moveArmWithVoltage(int voltage) { motor.move(voltage); }
 
 void Scorer::score() {
   if (armTargetGoal == LONG_GOAL)
@@ -134,10 +129,10 @@ void Scorer::score(int armVoltage) {
   scorer.setPTOEnabled(true);
   if (armTargetGoal == LONG_GOAL) {
     setArmTargetPosition(armHalfScoreEnabled ? HALF_LONG : LONG);
-    setVoltage(armVoltage);
+    setScorerVoltage(armVoltage);
   } else if (armTargetGoal == MIDDLE_GOAL) {
     setArmTargetPosition(armHalfScoreEnabled ? HALF_MIDDLE : MIDDLE);
-    setVoltage(armVoltage);
+    setScorerVoltage(armVoltage);
   }
 }
 
@@ -187,9 +182,9 @@ void Scorer::setIntakeDirection(IntakeDirection intakeDirection) {
 
 IntakeDirection Scorer::getIntakeDirection() { return this->intakeDirection; }
 
-void Scorer::setVoltage(int voltage) { this->voltage = voltage; }
+void Scorer::setScorerVoltage(int scorerVoltage) { this->scorerVoltage = scorerVoltage; }
 
-int Scorer::getVoltage() { return voltage; }
+int Scorer::getScorerVoltage() { return scorerVoltage; }
 
 void Scorer::setPTOEnabled(bool ptoEnabled) {
   pto.setValue(ptoEnabled);

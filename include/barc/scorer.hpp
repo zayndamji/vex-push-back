@@ -22,7 +22,7 @@ public:
   void moveArmToPosition();
   void moveIntake();
 
-  void moveArmWithVoltage();
+  void moveArmWithVoltage(int voltage);
 
   void score();
   void score(int armSpeed);
@@ -45,8 +45,8 @@ public:
   void setIntakeDirection(IntakeDirection intakeDirection);
   IntakeDirection getIntakeDirection();
 
-  void setVoltage(int voltage);
-  int getVoltage();
+  void setScorerVoltage(int scorerVoltage);
+  int getScorerVoltage();
 
   void setPTOEnabled(bool ptoEnabled);
   bool getPTOEnabled();
@@ -70,7 +70,7 @@ private:
   volatile bool armHalfScoreEnabled = false;
   volatile bool armAutomaticControlEnabled = false;
   volatile IntakeDirection intakeDirection = OFF;
-  volatile int voltage = 127;
+  volatile int scorerVoltage = 127;
   volatile bool ptoEnabled = false;
 
   // task
