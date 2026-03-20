@@ -28,10 +28,10 @@ void auton::four_three() {
   // move to loader
   if (side == RIGHT) {
     chassis.moveToPoint(chassis.getOdometry().getPose().x, 43.75, {.voltMax = 70, .voltMin = 10, .exitRange = 1})
-      .waitUntilDone();
+        .waitUntilDone();
   } else {
     chassis.moveToPoint(chassis.getOdometry().getPose().x, 45, {.voltMax = 70, .voltMin = 10, .exitRange = 1})
-      .waitUntilDone();
+        .waitUntilDone();
   }
   loaderPiston.setValue(true);
   scorer.setIntakeDirection(INTAKE);
@@ -50,9 +50,15 @@ void auton::four_three() {
   // drive back to goal
   PID curvePIDGoal{1.0, 0, 10};
   if (side == RIGHT) {
-    chassis.moveToPoint(-34, 48, {.forwards = false, .voltMin = 40, .exitRange = 2, .timeout = 1000, .curvePID = &curvePIDGoal}).waitUntilDone();
+    chassis
+        .moveToPoint(-34, 48,
+                     {.forwards = false, .voltMin = 40, .exitRange = 2, .timeout = 1000, .curvePID = &curvePIDGoal})
+        .waitUntilDone();
   } else {
-    chassis.moveToPoint(-34, 48.5, {.forwards = false, .voltMin = 40, .exitRange = 2, .timeout = 1000, .curvePID = &curvePIDGoal}).waitUntilDone();
+    chassis
+        .moveToPoint(-34, 48.5,
+                     {.forwards = false, .voltMin = 40, .exitRange = 2, .timeout = 1000, .curvePID = &curvePIDGoal})
+        .waitUntilDone();
   }
   if ((reduce_negative_180_to_180(chassis.getOdometry().getPose(false).theta) - (-90)) > 1)
     chassis.turnToHeading(270, {.timeout = 500}).waitUntilDone();
@@ -81,7 +87,7 @@ void auton::four_three() {
     // score into goal
     chassis.turnToPoint(-15, 14, {.exitRange = 3}).waitUntilDone();
     chassis.moveToPoint(-15, 14, {.voltMin = 40, .exitRange = 3}).waitUntilDone();
-    scorer.setVoltage(22);
+    scorer.setScorerVoltage(22);
     scorer.setIntakeDirection(OUTTAKE);
     chassis.move(40);
     pros::delay(600);

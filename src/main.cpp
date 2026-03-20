@@ -106,13 +106,16 @@ void autonomous() {
   chassis.setMovementsEnabled(true);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
-  scorer.setVoltage(127);
+  scorer.setScorerVoltage(127);
 
   scorer.setArmAutomaticControlEnabled(true);
   scorer.setTaskEnabled(true);
 
   scorer.setArmTargetPosition(DOWN);
   scorer.setArmTargetGoal(LONG_GOAL);
+
+  scorer.setHoodOverrideEnabled(false);
+  scorer.setArmPositionHoldEnabled(false);
 
   // testing curve
   // chassis.moveToPoint(-12, 24, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -254,13 +257,16 @@ void opcontrol() {
   chassis.setMovementsEnabled(false);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
-  scorer.setVoltage(127);
+  scorer.setScorerVoltage(127);
 
   scorer.setArmAutomaticControlEnabled(true);
   scorer.setTaskEnabled(false);
 
   scorer.setArmTargetPosition(DOWN);
   scorer.setArmTargetGoal(LONG_GOAL);
+
+  scorer.setHoodOverrideEnabled(false);
+  scorer.setArmPositionHoldEnabled(false);
 
   // leftDistanceOdometry.setEnabled(true);
   // rightDistanceOdometry.setEnabled(true);
@@ -272,13 +278,13 @@ void opcontrol() {
   while (true) {
     if (!scorer.getPTOEnabled()) {
       if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-        scorer.setVoltage(127);
+        scorer.setScorerVoltage(127);
         scorer.setIntakeDirection(INTAKE);
       } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-        scorer.setVoltage(70);
+        scorer.setScorerVoltage(70);
         scorer.setIntakeDirection(OUTTAKE);
       } else {
-        scorer.setVoltage(127);
+        scorer.setScorerVoltage(127);
         scorer.setIntakeDirection(OFF);
       }
     }
@@ -292,11 +298,11 @@ void opcontrol() {
                                          // essentially readies the arm to go down when R1 is released
 
       if (autonType == SKILLS) {
-        scorer.setVoltage(60);
+        scorer.setScorerVoltage(60);
       } else {
-        scorer.setVoltage(127);
+        scorer.setScorerVoltage(127);
       }
-      scorer.moveArmWithVoltage();
+      scorer.moveArmWithVoltage(scorer.getScorerVoltage());
     }
 
     else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
@@ -308,16 +314,16 @@ void opcontrol() {
                                          // essentially readies the arm to go down when R1 is released
 
       if (autonType == SKILLS) {
-        scorer.setVoltage(40);
+        scorer.setScorerVoltage(40);
       } else {
-        scorer.setVoltage(60);
+        scorer.setScorerVoltage(60);
       }
-      scorer.moveArmWithVoltage();
+      scorer.moveArmWithVoltage(scorer.getScorerVoltage());
     }
 
     else {
       scorer.setArmTargetPosition(DOWN);
-      scorer.setVoltage(127);
+      scorer.setScorerVoltage(127);
       scorer.setArmAutomaticControlEnabled(true);
     }
 
@@ -338,7 +344,7 @@ void opcontrol() {
         if (scorer.getArmAutomaticControlEnabled()) {
           scorer.moveArmToPosition();
         } else {
-          scorer.moveArmWithVoltage();
+          scorer.moveArmWithVoltage(scorer.getScorerVoltage());
         }
       }
     }

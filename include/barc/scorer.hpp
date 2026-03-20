@@ -51,6 +51,14 @@ public:
   void setPTOEnabled(bool ptoEnabled);
   bool getPTOEnabled();
 
+  // overrides
+
+  void setHoodOverrideEnabled(bool hoodOverrideEnabled);
+  bool getHoodOverrideEnabled();
+
+  void setArmPositionHoldEnabled(bool armPositionHoldEnabled);
+  bool getArmPositionHoldEnabled();
+
   // task
 
   void setTaskEnabled(bool taskEnabled);
@@ -72,6 +80,10 @@ private:
   volatile IntakeDirection intakeDirection = OFF;
   volatile int scorerVoltage = 127;
   volatile bool ptoEnabled = false;
+
+  // overrides
+  volatile bool hoodOverrideEnabled = false;
+  volatile bool armPositionHoldEnabled = false;
 
   // task
   volatile bool taskEnabled = false;

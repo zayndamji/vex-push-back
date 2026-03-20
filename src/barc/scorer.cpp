@@ -37,23 +37,24 @@ void Scorer::moveArmToPosition() {
 
   if (ptoEnabled) {
     // step 1: check if arm should come back down
-
-    if (armTargetPosition != DOWN) {
-      if (armTargetGoal == LONG_GOAL) {
-        if (armHalfScoreEnabled && actualRotation > armTargetPositions[HALF_LONG] - 3) {
-          logMessage(DEBUG, "Arm reached half long position, bringing down\n");
-          setArmTargetPosition(DOWN);
-        } else if (!armHalfScoreEnabled && actualRotation > armTargetPositions[LONG] - 3) {
-          logMessage(DEBUG, "Arm reached long position, bringing down\n");
-          setArmTargetPosition(DOWN);
-        }
-      } else if (armTargetGoal == MIDDLE_GOAL) {
-        if (armHalfScoreEnabled && actualRotation > armTargetPositions[HALF_MIDDLE] - 3) {
-          logMessage(DEBUG, "Arm reached half middle position, bringing down\n");
-          setArmTargetPosition(DOWN);
-        } else if (!armHalfScoreEnabled && actualRotation > armTargetPositions[MIDDLE] - 3) {
-          logMessage(DEBUG, "Arm reached middle position, bringing down\n");
-          setArmTargetPosition(DOWN);
+    if (!armPositionHoldEnabled) {
+      if (armTargetPosition != DOWN) {
+        if (armTargetGoal == LONG_GOAL) {
+          if (armHalfScoreEnabled && actualRotation > armTargetPositions[HALF_LONG] - 3) {
+            logMessage(DEBUG, "Arm reached half long position, bringing down\n");
+            setArmTargetPosition(DOWN);
+          } else if (!armHalfScoreEnabled && actualRotation > armTargetPositions[LONG] - 3) {
+            logMessage(DEBUG, "Arm reached long position, bringing down\n");
+            setArmTargetPosition(DOWN);
+          }
+        } else if (armTargetGoal == MIDDLE_GOAL) {
+          if (armHalfScoreEnabled && actualRotation > armTargetPositions[HALF_MIDDLE] - 3) {
+            logMessage(DEBUG, "Arm reached half middle position, bringing down\n");
+            setArmTargetPosition(DOWN);
+          } else if (!armHalfScoreEnabled && actualRotation > armTargetPositions[MIDDLE] - 3) {
+            logMessage(DEBUG, "Arm reached middle position, bringing down\n");
+            setArmTargetPosition(DOWN);
+          }
         }
       }
     }
@@ -69,17 +70,19 @@ void Scorer::moveArmToPosition() {
 
   // step 3: bring hood up if arm is moving to score
 
-  if (armTargetPosition != DOWN || actualRotation > armTargetPositions[ABOVE_DOWN]) {
-    // logMessage(DEBUG, "Hood turned on: %lfdeg, pos %d\n", actualRotation, armTargetPosition);
-    hoodPiston.setValue(true);
-  } else {
-    // logMessage(DEBUG, "Hood turned off: %lfdeg, pos %d\n", actualRotation, armTargetPosition);
-    hoodPiston.setValue(false);
+  if (!hoodOverrideEnabled) {
+    if (armTargetPosition != DOWN || actualRotation > armTargetPositions[ABOVE_DOWN]) {
+      // logMessage(DEBUG, "Hood turned on: %lfdeg, pos %d\n", actualRotation, armTargetPosition);
+      hoodPiston.setValue(true);
+    } else {
+      // logMessage(DEBUG, "Hood turned off: %lfdeg, pos %d\n", actualRotation, armTargetPosition);
+      hoodPiston.setValue(false);
+    }
   }
 
   // step 4: physically move arm to target position
 
-  if (ptoEnabled) { 
+  if (ptoEnabled) {
     double currentPosition = rotation.get_position() / 100.0;
     double aimedPosition = armTargetPositions[armTargetPosition];
 
@@ -105,7 +108,9 @@ void Scorer::moveIntake() {
   if (ptoEnabled)
     return;
 
-  hoodPiston.setValue(false);
+  if (!hoodOverrideEnabled) {
+    hoodPiston.setValue(false);
+  }
 
   if (intakeDirection == INTAKE) {
     moveArmWithVoltage(scorerVoltage);
@@ -192,6 +197,20 @@ void Scorer::setPTOEnabled(bool ptoEnabled) {
 }
 
 bool Scorer::getPTOEnabled() { return ptoEnabled; }
+
+/*
+OVERRIDES
+*/
+
+void Scorer::setHoodOverrideEnabled(bool hoodOverrideEnabled) { this->hoodOverrideEnabled = hoodOverrideEnabled; }
+
+bool Scorer::getHoodOverrideEnabled() { return hoodOverrideEnabled; }
+
+void Scorer::setArmPositionHoldEnabled(bool armPositionHoldEnabled) {
+  this->armPositionHoldEnabled = armPositionHoldEnabled;
+}
+
+bool Scorer::getArmPositionHoldEnabled() { return armPositionHoldEnabled; }
 
 /*
 TASK
