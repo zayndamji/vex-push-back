@@ -22,9 +22,9 @@ void auton::skills() {
   float mmDistanceBeforePark = 240.0;
 
   chassis.getOdometry().setPose({-48 - 7.25f + chassis.getOdometry().getPose().y,
-                                   24 - 6.375f - chassis.getOdometry().getPose().x,
-                                   90 + chassis.getOdometry().getPose().theta},
-                                  false);
+                                 24 - 6.375f - chassis.getOdometry().getPose().x,
+                                 90 + chassis.getOdometry().getPose().theta},
+                                false);
 
   wingPiston.setValue(true);
 
@@ -191,7 +191,7 @@ void auton::skills() {
 
   // go to other side of long goal
   chassis
-      .moveToPoint(-43, chassis.getOdometry().getPose().y-1,
+      .moveToPoint(-43, chassis.getOdometry().getPose().y - 1,
                    {.forwards = false, .voltMax = 100, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
   pros::delay(100);
@@ -343,5 +343,4 @@ void auton::skills() {
   scorer.setIntakeDirection(OFF);
 }
 
-void auton::placeholder_1() {}
 void auton::placeholder_2() {}
