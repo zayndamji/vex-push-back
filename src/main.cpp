@@ -92,8 +92,8 @@ void autonomous() {
     logMessage(INFO, "Autonomous Type: %s %s\n", ((side == LEFT) ? "Left" : "Right"),
                ((autonType == barc::SOLO_AWP_SAFE)
                     ? "Solo AWP Safe"
-                    : ((autonType == barc::PLACEHOLDER_2)
-                           ? "X"
+                    : ((autonType == barc::FIVE_THREE)
+                           ? "5+3"
                            : ((autonType == barc::SIX_WING)
                                   ? "6 Wing"
                                   : ((autonType == barc::FOUR_WING)
@@ -222,8 +222,8 @@ void autonomous() {
   } else if (autonType == SOLO_AWP_SAFE) {
     side = AutonSide::LEFT;
     auton::solo_awp_safe();
-  } else if (autonType == PLACEHOLDER_2) {
-    auton::placeholder_2();
+  } else if (autonType == FIVE_THREE) {
+    auton::five_three();
   } else if (autonType == SKILLS) {
     auton::skills();
   }

@@ -342,5 +342,3 @@ void auton::skills() {
   chassis.move(0);
   scorer.setIntakeDirection(OFF);
 }
-
-void auton::placeholder_2() {}
