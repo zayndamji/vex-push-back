@@ -4,12 +4,12 @@
 #include "barc/log.hpp"
 #include "barc/odom.hpp"
 #include "barc/pid.hpp"
+#include "barc/stopwatch.h"
+#include "barc/timer.hpp"
 #include "barc/util.hpp"
 #include "config.hpp"
 #include "pros/misc.h"
 #include "pros/rtos.hpp"
-#include "stopwatch.h"
-#include "timer.hpp"
 #include <algorithm>
 #include <cmath>
 #include <initializer_list>
@@ -22,11 +22,11 @@ Chassis::Chassis(pros::MotorGroup &leftMotors, pros::MotorGroup &rightMotors, fl
                  ExitCondition &lateralLargeExit, ExitCondition &lateralSmallExit, ExitCondition &angularVeryLargeExit,
                  ExitCondition &angularLargeExit, ExitCondition &angularSmallExit, ExitCondition &swingLargeExit,
                  ExitCondition &swingSmallExit, float slew)
-    : leftMotors(leftMotors), rightMotors(rightMotors), trackWidth(trackWidth), wheelDiameter(wheelDiameter),
-      rpm(rpm), odometry{odometry}, lateralPIDList(lateralPIDList), angularPIDList(angularPIDList), curvePID(curvePID),
+    : leftMotors(leftMotors), rightMotors(rightMotors), trackWidth(trackWidth), wheelDiameter(wheelDiameter), rpm(rpm),
+      odometry{odometry}, lateralPIDList(lateralPIDList), angularPIDList(angularPIDList), curvePID(curvePID),
       swingPID(swingPID), lateralLargeExit(lateralLargeExit), lateralSmallExit(lateralSmallExit),
       angularVeryLargeExit(angularVeryLargeExit), angularLargeExit(angularLargeExit),
-      angularSmallExit(angularSmallExit), swingLargeExit(swingLargeExit), swingSmallExit(swingSmallExit), slew(slew){};
+      angularSmallExit(angularSmallExit), swingLargeExit(swingLargeExit), swingSmallExit(swingSmallExit), slew(slew) {};
 
 Odometry &Chassis::getOdometry() { return odometry; }
 
@@ -431,6 +431,12 @@ void Chassis::moveToPointInternal(Movement movement) {
     float lateralOut = movement.lateralPID->update(lateralError);
     float angularOut = movement.curvePID->update(radToDeg(angularError));
     logMessage(TRACE, "out-%f, %f", lateralOut, angularOut);
+
+    if (distTarget < 12) {
+      if (std::abs(angularOut) > std::abs(lateralOut / 5)) {
+        angularOut = std::abs(lateralOut / 5) * sgn(angularOut);
+      }
+    }
 
     if (distTarget < 4) {
       angularOut = 0;
