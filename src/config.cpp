@@ -83,12 +83,12 @@ DynamicPID lateralPID_2ft{.pid = PID{10, 0, 60}, .minThreshold = 0, .maxThreshol
 DynamicPID lateralPID_4ft{.pid = PID{7, 0, 60}, .minThreshold = 30, .maxThreshold = 200};
 
 DynamicPID angularPID_15{.pid = PID{2.3, 0, 2.5}, .minThreshold = 0, .maxThreshold = 23};
-DynamicPID angularPID_30{.pid = PID{1.55, 0, 2.75}, .minThreshold = 23, .maxThreshold = 37};
-DynamicPID angularPID_45{.pid = PID{1.55, 0, 5.5}, .minThreshold = 37, .maxThreshold = 55};
-DynamicPID angularPID_60{.pid = PID{1.65, 0, 7.5}, .minThreshold = 55, .maxThreshold = 75};
-DynamicPID angularPID_90{.pid = PID{1.72, 0, 9.0}, .minThreshold = 75, .maxThreshold = 110};
-DynamicPID angularPID_120{.pid = PID{1.82, 0, 11}, .minThreshold = 110, .maxThreshold = 140};
-DynamicPID angularPID_180{.pid = PID{1.8, 0, 12.5}, .minThreshold = 140, .maxThreshold = 360};
+DynamicPID angularPID_30{.pid = PID{1.43, 0, 2.0}, .minThreshold = 23, .maxThreshold = 37};
+DynamicPID angularPID_45{.pid = PID{1.43, 0, 5.5}, .minThreshold = 37, .maxThreshold = 55};
+DynamicPID angularPID_60{.pid = PID{1.53, 0, 7.5}, .minThreshold = 55, .maxThreshold = 75};
+DynamicPID angularPID_90{.pid = PID{1.6, 0, 9.0}, .minThreshold = 75, .maxThreshold = 110};
+DynamicPID angularPID_120{.pid = PID{1.75, 0, 11}, .minThreshold = 110, .maxThreshold = 140};
+DynamicPID angularPID_180{.pid = PID{1.6, 0, 10.4}, .minThreshold = 140, .maxThreshold = 360};
 
 PID curvePID{5.0, 0, 10};
 PID swingPID{1.9, 0, 10};
