@@ -264,7 +264,6 @@ void opcontrol() {
   scorer.setTaskEnabled(false);
 
   scorer.setArmTargetPosition(DOWN);
-  scorer.setArmTargetGoal(LONG_GOAL);
 
   scorer.setHoodOverrideEnabled(false);
   scorer.setArmPositionHoldEnabled(false);
