@@ -166,8 +166,8 @@ void lvgl_screen_init() {
   create_button("4W", 120, 35, 135, 95);
   create_button("4+3", 120, 35, 5, 140);
   create_button("AWP", 120, 35, 135, 140);
-  create_button("AWPS", 120, 35, 300, 95);
-  create_button("5+3", 120, 35, 300, 140);
+  create_button("AWPS", 120, 35, 265, 95);
+  create_button("5+3", 120, 35, 265, 140);
 
   create_button("Skills", 250, 35, 5, 185);
 
