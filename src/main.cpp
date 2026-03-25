@@ -7,6 +7,7 @@
 #include "config.hpp"
 #include "pros/misc.h"
 #include "pros/rtos.hpp"
+#include <map>
 
 Stopwatch overallStopwatch{"general"};
 
@@ -89,18 +90,19 @@ void autonomous() {
   if (autonType == SKILLS) {
     logMessage(INFO, "Autonomous Type: Skills\n");
   } else {
+    // create an auton type to auton type string mapping for logging purposes
+    std::map<barc::AutonType, std::string> autonTypeMap = {
+        {barc::SIX_WING, "6 Wing"},
+        {barc::FOUR_WING, "4 Wing"},
+        {barc::FOUR_THREE, "4+3"},
+        {barc::SOLO_AWP, "Solo AWP"},
+        {barc::SOLO_AWP_SAFE, "Solo AWP Safe"},
+        {barc::FIVE_THREE, "5+3"},
+        {barc::SKILLS, "Skills"},
+    };
+
     logMessage(INFO, "Autonomous Type: %s %s\n", ((side == LEFT) ? "Left" : "Right"),
-               ((autonType == barc::SOLO_AWP_SAFE)
-                    ? "Solo AWP Safe"
-                    : ((autonType == barc::FIVE_THREE)
-                           ? "5+3"
-                           : ((autonType == barc::SIX_WING)
-                                  ? "6 Wing"
-                                  : ((autonType == barc::FOUR_WING)
-                                         ? "4 Wing"
-                                         : ((autonType == barc::FOUR_THREE)
-                                                ? "4+3"
-                                                : ((autonType == barc::SOLO_AWP) ? "Solo AWP" : "Unknown")))))));
+               autonTypeMap.count(autonType) ? autonTypeMap[autonType].c_str() : "Unknown");
   }
 
   chassis.setMovementsEnabled(true);
