@@ -291,11 +291,23 @@ void opcontrol() {
       }
     }
 
-    if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+    if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
+      scorer.setPTOEnabled(true);
+
+      hoodPiston.setValue(true);
+      scorer.setArmAutomaticControlEnabled(true);
+      scorer.setArmHalfScoreEnabled(true);
+      scorer.setArmPositionHoldEnabled(false);
+      scorer.score(127);
+    }
+
+    else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
       scorer.setPTOEnabled(true);
 
       hoodPiston.setValue(true);
       scorer.setArmAutomaticControlEnabled(false);
+      scorer.setArmHalfScoreEnabled(false);
+      scorer.setArmPositionHoldEnabled(false);
       scorer.setArmTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
                                          // essentially readies the arm to go down when R1 is released
 
@@ -312,6 +324,8 @@ void opcontrol() {
 
       hoodPiston.setValue(true);
       scorer.setArmAutomaticControlEnabled(false);
+      scorer.setArmHalfScoreEnabled(false);
+      scorer.setArmPositionHoldEnabled(false);
       scorer.setArmTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
                                          // essentially readies the arm to go down when R1 is released
 
@@ -323,10 +337,12 @@ void opcontrol() {
       scorer.moveArmWithVoltage(scorer.getScorerVoltage());
     }
 
-    else {
+    else if (!controller.get_digital(pros::E_CONTROLLER_DIGITAL_X)) {
       scorer.setArmTargetPosition(DOWN);
       scorer.setScorerVoltage(127);
       scorer.setArmAutomaticControlEnabled(true);
+      scorer.setArmHalfScoreEnabled(false);
+      scorer.setArmPositionHoldEnabled(false);
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
