@@ -62,7 +62,8 @@ void Scorer::moveArmToPosition() {
     // step 2: shut off pto if arm is fully down
 
     if (armTargetPosition == DOWN && actualRotation < armTargetPositions[DISENGAGE_PTO]) {
-      logMessage(DEBUG, "Arm has reached down position, PTO off: %lf\n", actualRotation);
+      logMessage(DEBUG, "Arm has reached down position, PTO off: %lf, time: %lf\n", actualRotation,
+                 overallStopwatch.get() / 1000.0);
       setPTOEnabled(false);
       setIntakeDirection(OFF);
     }
