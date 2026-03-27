@@ -105,6 +105,8 @@ void auton::solo_awp_safe() {
   chassis.move(-20);
   pros::delay(300);
   chassis.move(-40);
+  scorer.setHoodOverrideEnabled(true);
+  hoodPiston.setValue(true);
   scorer.score(45);
   pros::delay(100);
   chassis.move(-15);
