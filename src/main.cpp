@@ -298,7 +298,11 @@ void opcontrol() {
       scorer.setArmAutomaticControlEnabled(true);
       scorer.setArmHalfScoreEnabled(true);
       scorer.setArmPositionHoldEnabled(false);
-      scorer.score(127);
+      if (scorer.getArmTargetGoal() == LONG_GOAL) {
+        scorer.score(127);
+      } else {
+        scorer.score(60);
+      }
     }
 
     else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {

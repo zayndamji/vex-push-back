@@ -10,8 +10,8 @@ using namespace barc;
 std::vector<float> armTargetPositions = {
     0,   // DOWN
     4,   // ABOVE_DOWN
-    70,  // HALF_LONG
-    70,  // HALF_MIDDLE
+    47,  // HALF_LONG
+    35,  // HALF_MIDDLE
     140, // LONG
     145, // MIDDLE
     30   // DISENGAGE_PTO
