@@ -34,7 +34,7 @@ void auton::four_wing() {
   chassis.move(40);
   pros::delay(700);
   chassis.move(15);
-  pros::delay(350);
+  pros::delay(300);
 
   // drive back to goal
   chassis.moveToPoint(-34, 47.75, {.forwards = false, .voltMin = 60, .exitRange = 1, .timeout = 1000}).waitUntilDone();
@@ -53,8 +53,8 @@ void auton::four_wing() {
     chassis.turnToPoint(-30.5, 37.75, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
     wingPiston.setValue(false);
     chassis.moveToPoint(-30.5, 37.75, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.turnToPoint(-20, 37.75, {.forwards = false, .voltMin = 15, .exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-20, 37.75, {.forwards = false, .voltMin = 70, .exitRange = 4}).waitUntilDone();
+    chassis.turnToPoint(-20, 37.25, {.forwards = false, .voltMin = 15, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-20, 37.25, {.forwards = false, .voltMin = 70, .exitRange = 4}).waitUntilDone();
   } else {
     chassis.moveDistance(9, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
     chassis.turnToPoint(-30.5, 37.75, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
