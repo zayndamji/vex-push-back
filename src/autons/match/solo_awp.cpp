@@ -27,10 +27,11 @@ void auton::solo_awp() {
   pros::delay(100);
 
   // move to loader
-  chassis.moveToPoint(chassis.getOdometry().getPose().x - 2, -44, {.forwards = false, .voltMin = 50, .exitRange = 15})
+  chassis
+      .moveToPoint(chassis.getOdometry().getPose().x - 4, -43.75, {.forwards = false, .voltMin = 50, .exitRange = 15})
       .waitUntilDone();
   chassis
-      .moveToPoint(chassis.getOdometry().getPose().x - 5, -44,
+      .moveToPoint(chassis.getOdometry().getPose().x - 5, -43.75,
                    {.forwards = false, .voltMax = 50, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
   loaderPiston.setValue(true);
@@ -72,7 +73,7 @@ void auton::solo_awp() {
   loaderPiston.setValue(false);
 
   // drive to goal
-  chassis.moveToPoint(-36, 47.5, {.voltMax = 60, .voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
+  chassis.moveToPoint(-36, 47.75, {.voltMax = 60, .voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
   chassis.stop();
   pros::delay(100);
   chassis.turnToHeading(270, {.exitRange = 1, .timeout = 500}).waitUntilDone();
@@ -86,11 +87,11 @@ void auton::solo_awp() {
 
   // drive to loader
   loaderPiston.setValue(true);
-  chassis.moveToPoint(-52, 48.5, {.voltMin = 30, .exitRange = 4}).waitUntilDone();
+  chassis.moveToPoint(-52, 48, {.voltMax = 90, .voltMin = 30, .exitRange = 4}).waitUntilDone();
 
   // intake from loader
   scorer.setIntakeDirection(INTAKE);
-  chassis.move(40);
+  chassis.move(30);
   pros::delay(800);
   chassis.move(15);
   pros::delay(225);
