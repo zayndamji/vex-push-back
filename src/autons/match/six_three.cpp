@@ -8,7 +8,7 @@
 
 using namespace barc;
 
-void auton::five_three() {
+void auton::six_three() {
   if (side == LEFT) {
     chassis.getOdometry().setPose({-48 - 7.25f + chassis.getOdometry().getPose().y,
                                    24 - 6.375f - chassis.getOdometry().getPose().x,

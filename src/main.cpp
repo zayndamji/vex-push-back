@@ -97,7 +97,7 @@ void autonomous() {
         {barc::FOUR_THREE, "4+3"},
         {barc::SOLO_AWP, "Solo AWP"},
         {barc::SOLO_AWP_SAFE, "Solo AWP Safe"},
-        {barc::FIVE_THREE, "5+3"},
+        {barc::SIX_THREE, "6+3"},
         {barc::SKILLS, "Skills"},
     };
 
@@ -224,8 +224,8 @@ void autonomous() {
   } else if (autonType == SOLO_AWP_SAFE) {
     side = AutonSide::LEFT;
     auton::solo_awp_safe();
-  } else if (autonType == FIVE_THREE) {
-    auton::five_three();
+  } else if (autonType == SIX_THREE) {
+    auton::six_three();
   } else if (autonType == SKILLS) {
     auton::skills();
   }
