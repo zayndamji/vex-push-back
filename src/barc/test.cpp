@@ -110,3 +110,18 @@ void barc::test::turnToHeading(Chassis &chassis, Odometry &odometry) {
     printf("\n\n");
   }
 }
+
+void barc::test::pistonTest(Piston &piston, pros::Controller &controller, int numberOfActuations, int breakInterval,
+                            int delayTime) {
+  for (int i = 1; i <= numberOfActuations; i++) {
+    piston.toggle();
+    pros::delay(delayTime);
+    piston.toggle();
+    controller.print(0, 0, "%d  ", i);
+    pros::delay(delayTime);
+
+    if (i % breakInterval == 0) {
+      pros::delay(delayTime);
+    }
+  }
+}
