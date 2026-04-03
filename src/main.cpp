@@ -109,6 +109,7 @@ void autonomous() {
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
   scorer.setScorerVoltage(127);
+  scorer.setIntakeVoltage(127);
 
   scorer.setArmAutomaticControlEnabled(true);
   scorer.setTaskEnabled(true);
@@ -261,6 +262,7 @@ void opcontrol() {
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
   scorer.setScorerVoltage(127);
+  scorer.setIntakeVoltage(127);
 
   scorer.setArmAutomaticControlEnabled(true);
   scorer.setTaskEnabled(false);
@@ -280,13 +282,13 @@ void opcontrol() {
   while (true) {
     if (!scorer.getPTOEnabled()) {
       if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-        scorer.setScorerVoltage(127);
+        scorer.setIntakeVoltage(127);
         scorer.setIntakeDirection(INTAKE);
       } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-        scorer.setScorerVoltage(70);
+        scorer.setIntakeVoltage(70);
         scorer.setIntakeDirection(OUTTAKE);
       } else {
-        scorer.setScorerVoltage(127);
+        scorer.setIntakeVoltage(127);
         scorer.setIntakeDirection(OFF);
       }
     }
