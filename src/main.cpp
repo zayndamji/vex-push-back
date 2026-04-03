@@ -285,7 +285,7 @@ void opcontrol() {
         scorer.setIntakeVoltage(127);
         scorer.setIntakeDirection(INTAKE);
       } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-        scorer.setIntakeVoltage(70);
+        scorer.setIntakeVoltage(127);
         scorer.setIntakeDirection(OUTTAKE);
       } else {
         scorer.setIntakeVoltage(127);
