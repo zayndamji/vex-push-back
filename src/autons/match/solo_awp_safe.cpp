@@ -64,6 +64,7 @@ void auton::solo_awp_safe() {
   scorer.setIntakeDirection(OUTTAKE);
   chassis.move(0);
   pros::delay(400);
+  scorer.setScorerVoltage(100);
   chassis.moveDistance(-2, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   pros::delay(200);
 
