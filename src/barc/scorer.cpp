@@ -114,9 +114,9 @@ void Scorer::moveIntake() {
   }
 
   if (intakeDirection == INTAKE) {
-    moveArmWithVoltage(scorerVoltage);
+    moveArmWithVoltage(intakeVoltage);
   } else if (intakeDirection == OUTTAKE) {
-    moveArmWithVoltage(-scorerVoltage);
+    moveArmWithVoltage(-intakeVoltage);
   } else {
     moveArmWithVoltage(0);
   }
@@ -191,6 +191,10 @@ IntakeDirection Scorer::getIntakeDirection() { return this->intakeDirection; }
 void Scorer::setScorerVoltage(int scorerVoltage) { this->scorerVoltage = scorerVoltage; }
 
 int Scorer::getScorerVoltage() { return scorerVoltage; }
+
+void Scorer::setIntakeVoltage(int intakeVoltage) { this->intakeVoltage = intakeVoltage; }
+
+int Scorer::getIntakeVoltage() { return intakeVoltage; }
 
 void Scorer::setPTOEnabled(bool ptoEnabled) {
   pto.setValue(ptoEnabled);

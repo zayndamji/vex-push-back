@@ -48,6 +48,9 @@ public:
   void setScorerVoltage(int scorerVoltage);
   int getScorerVoltage();
 
+  void setIntakeVoltage(int intakeVoltage);
+  int getIntakeVoltage();
+
   void setPTOEnabled(bool ptoEnabled);
   bool getPTOEnabled();
 
@@ -79,6 +82,7 @@ private:
   volatile bool armAutomaticControlEnabled = false;
   volatile IntakeDirection intakeDirection = OFF;
   volatile int scorerVoltage = 127;
+  volatile int intakeVoltage = 127;
   volatile bool ptoEnabled = false;
 
   // overrides
