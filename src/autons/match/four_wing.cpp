@@ -23,46 +23,28 @@ void auton::four_wing() {
   wingPiston.setValue(true);
   scorer.setArmTargetGoal(LONG_GOAL);
 
-  // move to loader
-  if (side == RIGHT) {
-    chassis.moveToPoint(chassis.getOdometry().getPose().x, 43.75, {.voltMax = 80, .voltMin = 10, .exitRange = 1})
-        .waitUntilDone();
-  } else {
-    chassis.moveToPoint(chassis.getOdometry().getPose().x, 43.75, {.voltMax = 80, .voltMin = 10, .exitRange = 1})
-        .waitUntilDone();
-  }
-  loaderPiston.setValue(true);
+  // intake 3-block cluster
   scorer.setIntakeDirection(INTAKE);
   scorer.setIntakeVoltage(127);
-  chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-37, 17.625, {.voltMin = 80, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-24, 24, {.voltMax = 80, .voltMin = 10, .exitRange = 1});
+  chassis.waitUntilDistance(3);
+  loaderPiston.setValue(true);
+  chassis.waitUntilDone();
 
-  // intake blocks from loader
-  chassis.move(40);
-  pros::delay(600);
-  chassis.move(15);
-  if (side == RIGHT) {
-    pros::delay(425);
-  } else {
-    pros::delay(425);
-  }
-
-  // drive back to goal
-  PID curvePIDGoal{1.0, 0, 10};
-  if (side == RIGHT) {
-    chassis.moveToPoint(-34, 48, {.forwards = false, .voltMin = 60, .exitRange = 1, .timeout = 1000}).waitUntilDone();
-  } else {
-    chassis.moveToPoint(-34, 48, {.forwards = false, .voltMin = 60, .exitRange = 1, .timeout = 1000}).waitUntilDone();
-  }
-  // if ((reduce_negative_180_to_180(chassis.getOdometry().getPose(false).theta) - (-90)) > 1)
-  //   chassis.turnToHeading(270, {.timeout = 500}).waitUntilDone();
-
-  // score blocks in the goal
-  chassis.move(-60);
+  // turn to goal
+  chassis.turnToPoint(-28, 48, {.forwards = false, .voltMin = 20, .exitRange = 2}).waitUntilDone();
+  chassis.moveDistance(-12, {.forwards = false, .voltMin = 127, .exitRange = 2}).waitUntilDone();
+  loaderPiston.setValue(false);
+  chassis.move(-127);
   pros::delay(300);
-  scorer.score(85);
-  pros::delay(200);
+  chassis.move(0, -127);
+  pros::delay(250);
+
+  // score
   chassis.move(-15);
-  pros::delay(400);
+  scorer.score(85);
+  pros::delay(600);
   loaderPiston.setValue(false);
 
   if (wingConfig == ENABLED) {
@@ -77,12 +59,14 @@ void auton::four_wing() {
       wingPiston.setValue(false);
       chassis.moveDistance(-10, {.forwards = false, .voltMin = 70, .exitRange = 4}).waitUntilDone();
     } else {
-      chassis.moveDistance(9, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-      chassis.turnToPoint(-30.5, 37.75, {.forwards = false, .exitRange = 1.5}).waitUntilDone();
+      chassis.turnToHeading(210, {.voltMin = 40, .exitRange = 5}).waitUntilDone();
+      chassis.move(40);
+      pros::delay(150);
+      chassis.move(0);
+      pros::delay(50);
+      chassis.turnToHeading(270, {.forwards = false, .voltMin = 15, .exitRange = 4}).waitUntilDone();
       wingPiston.setValue(false);
-      chassis.moveToPoint(-30.5, 37.75, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-      chassis.turnToPoint(-20, 37.75, {.forwards = false, .voltMin = 15, .exitRange = 4}).waitUntilDone();
-      chassis.moveToPoint(-20, 37.75, {.forwards = false, .voltMin = 70, .exitRange = 4}).waitUntilDone();
+      chassis.moveDistance(-10, {.forwards = false, .voltMin = 70, .exitRange = 4}).waitUntilDone();
     }
 
     // wing blocks
@@ -101,7 +85,7 @@ void auton::four_wing() {
   }
 
   // wait until almost end of auton
-  while ((overallStopwatch.get() / 1000.0) < 15) {
+  while ((overallStopwatch.get() / 1000.0) < 8) {
     pros::delay(10);
   }
 
