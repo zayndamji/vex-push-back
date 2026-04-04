@@ -16,10 +16,10 @@ AllianceColor color = barc::RED;
 AutonSide side = barc::LEFT;
 
 // wing configuration (can be changed on brain)
-WingConfiguration wingConfig = barc::DISABLED;
+WingConfiguration wingConfig = barc::ENABLED;
 
 // auton program to run by default (can be changed on brain)
-AutonType autonType = barc::FOUR_THREE;
+AutonType autonType = barc::FOUR_WING;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
@@ -94,7 +94,7 @@ DynamicPID angularPID_120{.pid = PID{1.75, 0, 11}, .minThreshold = 110, .maxThre
 DynamicPID angularPID_180{.pid = PID{1.6, 0, 10.4}, .minThreshold = 140, .maxThreshold = 360};
 
 PID curvePID{5.0, 0, 10};
-PID swingPID{1.9, 0, 10};
+PID swingPID{3.0, 0, 10};
 
 // when to exit in turning movements
 
