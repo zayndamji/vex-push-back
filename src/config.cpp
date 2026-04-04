@@ -16,7 +16,7 @@ AllianceColor color = barc::RED;
 AutonSide side = barc::LEFT;
 
 // wing configuration (can be changed on brain)
-WingConfiguration wingConfig = barc::ENABLED;
+WingConfiguration wingConfig = barc::DISABLED;
 
 // auton program to run by default (can be changed on brain)
 AutonType autonType = barc::FOUR_THREE;
