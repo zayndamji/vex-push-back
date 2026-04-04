@@ -6,6 +6,7 @@ enum AutonType { SIX_WING, FOUR_WING, FOUR_THREE, SOLO_AWP, SOLO_AWP_SAFE, SIX_T
 }
 
 extern barc::AllianceColor color;
+extern barc::WingConfiguration wingConfig;
 extern barc::AutonType autonType;
 extern barc::AutonSide side;
 
