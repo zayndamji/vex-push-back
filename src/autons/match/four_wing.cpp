@@ -86,7 +86,7 @@ void auton::four_wing() {
   }
 
   // wait until almost end of auton
-  while ((overallStopwatch.get() / 1000.0) < 6) {
+  while ((overallStopwatch.get() / 1000.0) < 15) {
     pros::delay(10);
   }
 
