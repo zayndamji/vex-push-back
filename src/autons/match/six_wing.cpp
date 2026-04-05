@@ -33,7 +33,7 @@ void auton::six_wing() {
   // drive to loader
   if (side == RIGHT) {
     chassis.turnToPoint(-39, 48.5, {.exitRange = 3}).waitUntilDone();
-    chassis.moveToPoint(-50, 47, {.voltMax = 100, .voltMin = 10, .exitRange = 1.5}).waitUntilDone();
+    chassis.moveToPoint(-50, 48, {.voltMax = 100, .voltMin = 10, .exitRange = 1.5}).waitUntilDone();
   } else {
     chassis.turnToPoint(-39, 48.5, {.exitRange = 3}).waitUntilDone();
     chassis.moveToPoint(-50, 48, {.voltMax = 100, .voltMin = 10, .exitRange = 1.5}).waitUntilDone();
@@ -59,8 +59,8 @@ void auton::six_wing() {
     chassis.moveToPoint(-34, 48.25, {.forwards = false, .voltMax = 80, .voltMin = 40, .exitRange = 4}).waitUntilDone();
   }
   loaderPiston.setValue(false);
-  if ((reduce_negative_180_to_180(chassis.getOdometry().getPose(false).theta) - (-90)) > 1)
-    chassis.turnToHeading(270, {.timeout = 500}).waitUntilDone();
+  // if ((reduce_negative_180_to_180(chassis.getOdometry().getPose(false).theta) - (-90)) > 1)
+  //   chassis.turnToHeading(270, {.timeout = 500}).waitUntilDone();
 
   // score blocks in the goal
   chassis.move(-40);
@@ -83,7 +83,7 @@ void auton::six_wing() {
     } else {
       chassis.turnToHeading(210, {.voltMin = 40, .exitRange = 5}).waitUntilDone();
       chassis.move(40);
-      pros::delay(150);
+      pros::delay(125);
       chassis.move(0);
       pros::delay(50);
       chassis.turnToHeading(270, {.forwards = false, .voltMin = 15, .exitRange = 4}).waitUntilDone();
