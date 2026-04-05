@@ -26,20 +26,21 @@ void auton::four_wing() {
   // intake 3-block cluster
   scorer.setIntakeDirection(INTAKE);
   scorer.setIntakeVoltage(127);
-  chassis.moveToPoint(-37, 17.625, {.voltMin = 80, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-24, 24, {.voltMax = 80, .voltMin = 10, .exitRange = 1});
-  chassis.waitUntilDistance(3);
+  // chassis.moveToPoint(-37, 17.625, {.voltMin = 80, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-22, 25, {.voltMax = 80, .voltMin = 10, .exitRange = 1});
+  chassis.waitUntilDistance(7.5);
   loaderPiston.setValue(true);
   chassis.waitUntilDone();
 
   // turn to goal
-  chassis.turnToPoint(-28, 48, {.forwards = false, .voltMin = 20, .exitRange = 2}).waitUntilDone();
+  chassis.turnToPoint(-30, 48, {.forwards = false, .voltMin = 20, .exitRange = 2}).waitUntilDone();
+  pros::delay(300);
   chassis.moveDistance(-12, {.forwards = false, .voltMin = 127, .exitRange = 2}).waitUntilDone();
-  loaderPiston.setValue(false);
   chassis.move(-127);
   pros::delay(300);
   chassis.move(0, -127);
   pros::delay(250);
+  loaderPiston.setValue(false);
 
   // score
   chassis.move(-15);
@@ -85,7 +86,7 @@ void auton::four_wing() {
   }
 
   // wait until almost end of auton
-  while ((overallStopwatch.get() / 1000.0) < 8) {
+  while ((overallStopwatch.get() / 1000.0) < 6) {
     pros::delay(10);
   }
 
