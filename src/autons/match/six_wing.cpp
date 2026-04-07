@@ -47,9 +47,9 @@ void auton::six_wing() {
   pros::delay(625);
   chassis.move(15);
   if (side == LEFT) {
-    pros::delay(325);
+    pros::delay(150);
   } else {
-    pros::delay(275);
+    pros::delay(150);
   }
 
   // drive back to goal
@@ -66,7 +66,7 @@ void auton::six_wing() {
   chassis.move(-40);
   pros::delay(600);
   chassis.move(-15);
-  scorer.score(80);
+  scorer.score(90);
   pros::delay(600);
 
   if (wingConfig == ENABLED) {
