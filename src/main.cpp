@@ -223,7 +223,6 @@ void autonomous() {
     side = AutonSide::LEFT;
     auton::solo_awp();
   } else if (autonType == SOLO_AWP_SAFE) {
-    side = AutonSide::LEFT;
     auton::solo_awp_safe();
   } else if (autonType == SIX_THREE) {
     auton::six_three();
