@@ -45,7 +45,7 @@ void auton::solo_awp_safe() {
   //   chassis.turnToHeading(270, {.timeout = 500}).waitUntilDone();
 
   // score blocks in the goal
-  chassis.move(-40);
+  chassis.move(-30);
   pros::delay(400);
   chassis.move(-15);
   scorer.score(85);
@@ -57,7 +57,6 @@ void auton::solo_awp_safe() {
   chassis.moveToPoint(-23.5, 23, {.voltMax = 70, .voltMin = 35, .exitRange = 12}).waitUntilDone();
   loaderPiston.setValue(true);
   chassis.moveToPoint(-23.5, 23, {.voltMax = 35, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  pros::delay(200);
   loaderPiston.setValue(false);
 
   if (side == RIGHT) {
@@ -77,11 +76,19 @@ void auton::solo_awp_safe() {
     chassis.turnToPoint(-22.25, -25, {.exitRange = 2}).waitUntilDone();
     scorer.setIntakeVoltage(127);
     scorer.setIntakeDirection(INTAKE);
+
+    // intake 3-block cluster
+    chassis.moveToPoint(-22.25, -25, {.voltMax = 100, .voltMin = 40, .exitRange = 20}).waitUntilDone();
+    loaderPiston.setValue(true);
+    chassis.moveToPoint(-22.25, -25, {.voltMax = 40, .voltMin = 10, .exitRange = 2, .timeout = 1300}).waitUntilDone();
+    pros::delay(100);
+    loaderPiston.setValue(false);
+    chassis.moveDistance(-6, {.forwards = false, .voltMin = 15, .exitRange = 2}).waitUntilDone();
   } else {
     // drive to upper center goal
     scorer.setArmTargetGoal(barc::MIDDLE_GOAL);
-    chassis.turnToPoint(-14, 13, {.forwards = false, .voltMin = 10, .exitRange = 5, .timeout = 700}).waitUntilDone();
-    chassis.moveToPoint(-14, 13, {.forwards = false, .voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
+    chassis.turnToPoint(-13, 13, {.forwards = false, .voltMin = 10, .exitRange = 5, .timeout = 700}).waitUntilDone();
+    chassis.moveToPoint(-13, 13, {.forwards = false, .voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
     chassis.move(-45);
     pros::delay(100);
     scorer.score(45);
@@ -91,18 +98,19 @@ void auton::solo_awp_safe() {
 
     // drive to 3-block cluster
     chassis.moveDistance(10, {.voltMin = 15, .exitRange = 2}).waitUntilDone();
-    chassis.turnToPoint(-22.25, -25, {.exitRange = 2}).waitUntilDone();
+    chassis.turnToPoint(-23.5, -25, {.exitRange = 2}).waitUntilDone();
     scorer.setIntakeVoltage(127);
     scorer.setIntakeDirection(INTAKE);
-  }
+    scorer.setArmTargetGoal(barc::LONG_GOAL);
 
-  // intake 3-block cluster
-  chassis.moveToPoint(-22.25, -25, {.voltMax = 100, .voltMin = 40, .exitRange = 20}).waitUntilDone();
-  loaderPiston.setValue(true);
-  chassis.moveToPoint(-22.25, -25, {.voltMax = 40, .voltMin = 10, .exitRange = 2, .timeout = 1300}).waitUntilDone();
-  pros::delay(100);
-  loaderPiston.setValue(false);
-  chassis.moveDistance(-6, {.forwards = false, .voltMin = 15, .exitRange = 2}).waitUntilDone();
+    // intake 3-block cluster
+    chassis.moveToPoint(-23.5, -25, {.voltMax = 100, .voltMin = 40, .exitRange = 20}).waitUntilDone();
+    loaderPiston.setValue(true);
+    chassis.moveToPoint(-23.5, -25, {.voltMax = 40, .voltMin = 10, .exitRange = 2, .timeout = 1300}).waitUntilDone();
+    pros::delay(100);
+    loaderPiston.setValue(false);
+    chassis.moveDistance(-6, {.forwards = false, .voltMin = 15, .exitRange = 2}).waitUntilDone();
+  }
 
   // drive to blocks under goal
   if (side == RIGHT) {
@@ -111,10 +119,10 @@ void auton::solo_awp_safe() {
     loaderPiston.setValue(true);
     chassis.moveToPoint(-7.75, -40, {.voltMax = 20, .voltMin = 10, .exitRange = 1, .timeout = 500}).waitUntilDone();
   } else {
-    chassis.turnToPoint(-10, -40, {.voltMin = 15, .exitRange = 2}).waitUntilDone();
-    chassis.moveToPoint(-10, -40, {.voltMax = 80, .voltMin = 20, .exitRange = 7}).waitUntilDone();
+    chassis.turnToPoint(-8.75, -40, {.voltMin = 15, .exitRange = 2}).waitUntilDone();
+    chassis.moveToPoint(-8.75, -40, {.voltMax = 80, .voltMin = 20, .exitRange = 7}).waitUntilDone();
     loaderPiston.setValue(true);
-    chassis.moveToPoint(-10, -40, {.voltMax = 20, .voltMin = 10, .exitRange = 1, .timeout = 500}).waitUntilDone();
+    chassis.moveToPoint(-8.75, -40, {.voltMax = 20, .voltMin = 10, .exitRange = 1, .timeout = 500}).waitUntilDone();
   }
   pros::delay(0);
   chassis.moveDistance(-10, {.forwards = false, .voltMin = 20, .exitRange = 2});
@@ -140,13 +148,13 @@ void auton::solo_awp_safe() {
     chassis.move(-15);
   } else {
     // move to middle
-    chassis.moveToPoint(-20, -20, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-18, -22, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     scorer.setIntakeDirection(INTAKE);
     loaderPiston.setValue(false);
 
     // score 4 blocks in middle goal
-    chassis.turnToPoint(-12.25, -14, {.exitRange = 2}).waitUntilDone();
-    chassis.moveToPoint(-12.25, -14, {.voltMin = 40, .exitRange = 3}).waitUntilDone();
+    chassis.turnToPoint(-13, -13, {.exitRange = 2}).waitUntilDone();
+    chassis.moveToPoint(-13, -13, {.voltMin = 40, .exitRange = 3}).waitUntilDone();
     chassis.move(20);
     pros::delay(200);
     scorer.setIntakeVoltage(60);
