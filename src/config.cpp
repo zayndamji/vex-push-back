@@ -19,7 +19,7 @@ AutonSide side = barc::LEFT;
 WingConfiguration wingConfig = barc::ENABLED;
 
 // auton program to run by default (can be changed on brain)
-AutonType autonType = barc::SOLO_AWP_SAFE;
+AutonType autonType = barc::SIX_THREE;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
