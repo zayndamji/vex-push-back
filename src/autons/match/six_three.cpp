@@ -35,13 +35,14 @@ void auton::six_three() {
   loaderPiston.setValue(false);
 
   // drive to blocks under goal
-  chassis.moveToPoint(-17, 34, {.voltMax = 80, .voltMin = 10, .exitRange = 4}).waitUntilDone();
-  chassis.moveToPoint(-9.25, 36, {.voltMax = 60, .voltMin = 20, .exitRange = 7}).waitUntilDone();
-  chassis.moveToPoint(-9.25, 36, {.voltMax = 20, .voltMin = 10, .exitRange = 1});
+  chassis.moveToPoint(-13, 26, {.voltMax = 100, .voltMin = 10, .exitRange = 2}).waitUntilDone();
+  chassis.turnToPoint(-10.5, 41, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-10.5, 41, {.voltMax = 60, .voltMin = 20, .exitRange = 7}).waitUntilDone();
+  chassis.moveToPoint(-10.5, 41, {.voltMax = 20, .voltMin = 10, .exitRange = 1});
   chassis.waitUntilDistance(3);
   loaderPiston.setValue(true);
   chassis.waitUntilDone();
-  pros::delay(300);
+  // pros::delay(300);
 
   // drive back and drive forward to get block
   chassis.moveDistance(-7, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -95,7 +96,7 @@ void auton::six_three() {
     scorer.setIntakeVoltage(60);
     scorer.setIntakeDirection(OUTTAKE);
     chassis.moveDistance(-2, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-    scorer.setIntakeVoltage(80);
+    scorer.setIntakeVoltage(70);
     pros::delay(900);
 
     if (wingConfig == ENABLED) {
