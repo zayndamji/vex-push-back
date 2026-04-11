@@ -27,9 +27,13 @@ void auton::four_wing() {
   scorer.setIntakeDirection(INTAKE);
   scorer.setIntakeVoltage(127);
   // chassis.moveToPoint(-37, 17.625, {.voltMin = 80, .exitRange = 1}).waitUntilDone();
-  chassis.moveToPoint(-22, 25, {.voltMax = 80, .voltMin = 10, .exitRange = 1});
   if (side == LEFT) {
-    chassis.waitUntilDistance(7.5);
+    chassis.moveToPoint(-22, 23.75, {.voltMax = 80, .voltMin = 10, .exitRange = 1});
+  } else {
+    chassis.moveToPoint(-22, 23.75, {.voltMax = 80, .voltMin = 10, .exitRange = 1});
+  }
+  if (side == LEFT) {
+    chassis.waitUntilDistance(8.5);
   } else {
     chassis.waitUntilDistance(8.5);
   }
@@ -38,11 +42,11 @@ void auton::four_wing() {
 
   // turn to goal
   if (side == LEFT) {
-    chassis.turnToPoint(-30, 48, {.forwards = false, .voltMin = 20, .exitRange = 2}).waitUntilDone();
+    chassis.turnToPoint(-31, 48, {.forwards = false, .voltMin = 20, .exitRange = 2}).waitUntilDone();
   } else {
     chassis.turnToPoint(-31, 48, {.forwards = false, .voltMin = 20, .exitRange = 2}).waitUntilDone();
   }
-  pros::delay(300);
+  pros::delay(200);
   chassis.moveDistance(-12, {.forwards = false, .voltMin = 127, .exitRange = 2}).waitUntilDone();
   chassis.move(-127);
   pros::delay(300);
