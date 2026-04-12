@@ -7,6 +7,7 @@
 #include "main.h"
 #include "pros/distance.hpp"
 #include "pros/optical.hpp"
+#include <atomic>
 #include <cmath>
 
 // default alliance color (can be changed on brain)
@@ -19,7 +20,7 @@ AutonSide side = barc::LEFT;
 WingConfiguration wingConfig = barc::DISABLED;
 
 // auton program to run by default (can be changed on brain)
-AutonType autonType = barc::SIX_THREE;
+AutonType autonType = barc::SOLO_AWP;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 

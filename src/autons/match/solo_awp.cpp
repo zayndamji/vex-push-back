@@ -27,10 +27,10 @@ void auton::solo_awp() {
   chassis.moveDistance(7, {.voltMax = 80, .voltMin = 10, .exitRange = 1.5}).waitUntilDone();
 
   // move to loader
-  chassis.moveToPoint(chassis.getOdometry().getPose().x, -45, {.forwards = false, .voltMin = 35, .exitRange = 15})
+  chassis.moveToPoint(chassis.getOdometry().getPose().x, -47, {.forwards = false, .voltMin = 35, .exitRange = 15})
       .waitUntilDone();
   chassis
-      .moveToPoint(chassis.getOdometry().getPose().x, -45,
+      .moveToPoint(chassis.getOdometry().getPose().x, -47,
                    {.forwards = false, .voltMax = 35, .voltMin = 10, .exitRange = 1})
       .waitUntilDone();
   loaderPiston.setValue(true);
@@ -121,7 +121,7 @@ void auton::solo_awp() {
   hoodPiston.setValue(true);
   scorer.score(127);
   pros::delay(40);
-  scorer.score(40);
+  scorer.score(45);
 
   // auton end
   while ((overallStopwatch.get() / 1000.0) < 15) {
