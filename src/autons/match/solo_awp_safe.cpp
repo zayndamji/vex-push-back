@@ -113,61 +113,100 @@ void auton::solo_awp_safe() {
     chassis.moveDistance(-6, {.forwards = false, .voltMin = 15, .exitRange = 2}).waitUntilDone();
   }
 
-  // drive to blocks under goal
-  if (side == RIGHT) {
-    chassis.turnToPoint(-7.75, -40, {.voltMin = 15, .exitRange = 2}).waitUntilDone();
-    chassis.moveToPoint(-7.75, -40, {.voltMax = 80, .voltMin = 20, .exitRange = 7}).waitUntilDone();
-    loaderPiston.setValue(true);
-    chassis.moveToPoint(-7.75, -40, {.voltMax = 20, .voltMin = 10, .exitRange = 1, .timeout = 500}).waitUntilDone();
-  } else {
-    chassis.turnToPoint(-8.5, 41, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-8.5, 41, {.voltMax = 60, .voltMin = 20, .exitRange = 10}).waitUntilDone();
-    chassis.moveToPoint(-8.5, 41, {.voltMax = 20, .voltMin = 10, .exitRange = 1});
-    chassis.waitUntilDistance(3);
-    loaderPiston.setValue(true);
-    chassis.waitUntilDone();
-  }
-  pros::delay(0);
-  chassis.moveDistance(-10, {.forwards = false, .voltMin = 20, .exitRange = 2});
-  chassis.waitUntilDistance(5);
-  loaderPiston.setValue(false);
-  chassis.waitUntilDone();
-  chassis.moveDistance(6, {.voltMin = 20, .exitRange = 2}).waitUntilDone();
+  if (wingConfig == ENABLED) {
 
-  if (side == RIGHT) {
-    // come back to middle goal and score
-    chassis.moveToPoint(-17, -19, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-    scorer.setArmTargetGoal(barc::MIDDLE_GOAL);
-    chassis.turnToPoint(-14.5, -13.5, {.forwards = false, .voltMin = 15, .exitRange = 2, .timeout = 700})
-        .waitUntilDone();
-    chassis.moveToPoint(-14.5, -13.5, {.forwards = false, .voltMin = 15, .exitRange = 2, .timeout = 1000})
-        .waitUntilDone();
-    chassis.move(-45);
-    pros::delay(200);
-    chassis.move(-40);
-    scorer.setHoodOverrideEnabled(true);
-    hoodPiston.setValue(true);
-    scorer.score(45);
-    chassis.move(-15);
-    pros::delay(1000);
-    chassis.moveDistance(3, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-    scorer.setHoodOverrideEnabled(false);
-  } else {
-    // move to middle
-    chassis.moveToPoint(-18, -22, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-    scorer.setIntakeDirection(INTAKE);
+    // drive to blocks under goal
+    if (side == RIGHT) {
+      chassis.turnToPoint(-7.75, -40, {.voltMin = 15, .exitRange = 2}).waitUntilDone();
+      chassis.moveToPoint(-7.75, -40, {.voltMax = 80, .voltMin = 20, .exitRange = 7}).waitUntilDone();
+      loaderPiston.setValue(true);
+      chassis.moveToPoint(-7.75, -40, {.voltMax = 20, .voltMin = 10, .exitRange = 1, .timeout = 500}).waitUntilDone();
+    } else {
+      chassis.turnToPoint(-8.5, 41, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+      chassis.moveToPoint(-8.5, 41, {.voltMax = 60, .voltMin = 20, .exitRange = 10}).waitUntilDone();
+      chassis.moveToPoint(-8.5, 41, {.voltMax = 20, .voltMin = 10, .exitRange = 1});
+      chassis.waitUntilDistance(3);
+      loaderPiston.setValue(true);
+      chassis.waitUntilDone();
+    }
+    pros::delay(0);
+    chassis.moveDistance(-10, {.forwards = false, .voltMin = 20, .exitRange = 2});
+    chassis.waitUntilDistance(5);
     loaderPiston.setValue(false);
+    chassis.waitUntilDone();
+    chassis.moveDistance(6, {.voltMin = 20, .exitRange = 2}).waitUntilDone();
 
-    // score 4 blocks in middle goal
-    chassis.turnToPoint(-13, -13, {.exitRange = 2}).waitUntilDone();
-    chassis.moveToPoint(-13, -13, {.voltMin = 40, .exitRange = 3}).waitUntilDone();
-    chassis.move(20);
-    pros::delay(200);
-    scorer.setIntakeVoltage(60);
-    scorer.setIntakeDirection(OUTTAKE);
-    chassis.moveDistance(-2, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-    scorer.setIntakeVoltage(80);
-    pros::delay(900);
+    if (side == RIGHT) {
+      // come back to middle goal and score
+      chassis.moveToPoint(-17, -19, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+      scorer.setArmTargetGoal(barc::MIDDLE_GOAL);
+      chassis.turnToPoint(-14.5, -13.5, {.forwards = false, .voltMin = 15, .exitRange = 2, .timeout = 700})
+          .waitUntilDone();
+      chassis.moveToPoint(-14.5, -13.5, {.forwards = false, .voltMin = 15, .exitRange = 2, .timeout = 1000})
+          .waitUntilDone();
+      chassis.move(-45);
+      pros::delay(200);
+      chassis.move(-40);
+      scorer.setHoodOverrideEnabled(true);
+      hoodPiston.setValue(true);
+      scorer.score(45);
+      chassis.move(-15);
+      pros::delay(1000);
+      chassis.moveDistance(3, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+      scorer.setHoodOverrideEnabled(false);
+    } else {
+      // move to middle
+      chassis.moveToPoint(-18, -22, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+      scorer.setIntakeDirection(INTAKE);
+      loaderPiston.setValue(false);
+
+      // score 4 blocks in middle goal
+      chassis.turnToPoint(-13, -13, {.exitRange = 2}).waitUntilDone();
+      chassis.moveToPoint(-13, -13, {.voltMin = 40, .exitRange = 3}).waitUntilDone();
+      chassis.move(20);
+      pros::delay(200);
+      scorer.setIntakeVoltage(60);
+      scorer.setIntakeDirection(OUTTAKE);
+      chassis.moveDistance(-2, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+      scorer.setIntakeVoltage(80);
+      pros::delay(900);
+    }
+
+  } else {
+
+    if (side == RIGHT) {
+      // come back to middle goal and score
+      scorer.setArmTargetGoal(barc::MIDDLE_GOAL);
+      chassis.turnToPoint(-14.5, -13.5, {.forwards = false, .voltMin = 15, .exitRange = 2, .timeout = 700})
+          .waitUntilDone();
+      chassis.moveToPoint(-14.5, -13.5, {.forwards = false, .voltMin = 15, .exitRange = 2, .timeout = 1000})
+          .waitUntilDone();
+      chassis.move(-45);
+      pros::delay(200);
+      chassis.move(-40);
+      scorer.setHoodOverrideEnabled(true);
+      hoodPiston.setValue(true);
+      scorer.score(45);
+      chassis.move(-15);
+      pros::delay(1000);
+      chassis.moveDistance(3, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+      scorer.setHoodOverrideEnabled(false);
+    } else {
+      // move to middle
+      scorer.setIntakeDirection(INTAKE);
+      loaderPiston.setValue(false);
+
+      // score 4 blocks in middle goal
+      chassis.turnToPoint(-13, -13, {.exitRange = 2}).waitUntilDone();
+      chassis.moveToPoint(-13, -13, {.voltMin = 40, .exitRange = 3}).waitUntilDone();
+      chassis.move(20);
+      pros::delay(200);
+      scorer.setIntakeVoltage(60);
+      scorer.setIntakeDirection(OUTTAKE);
+      chassis.moveDistance(-2, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+      scorer.setIntakeVoltage(80);
+      pros::delay(900);
+    }
   }
 
   // auton end
