@@ -37,9 +37,9 @@ void auton::six_three() {
   // drive to blocks under goal
   if (side == RIGHT) {
     chassis.moveToPoint(-13, 26, {.voltMax = 100, .voltMin = 20, .exitRange = 2}).waitUntilDone();
-    chassis.turnToPoint(-10.5, 41, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-10.5, 41, {.voltMax = 60, .voltMin = 20, .exitRange = 7}).waitUntilDone();
-    chassis.moveToPoint(-10.5, 41, {.voltMax = 20, .voltMin = 10, .exitRange = 1});
+    chassis.turnToPoint(-9, 41, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-9, 41, {.voltMax = 60, .voltMin = 20, .exitRange = 7}).waitUntilDone();
+    chassis.moveToPoint(-9, 41, {.voltMax = 20, .voltMin = 10, .exitRange = 1});
   } else {
     chassis.moveToPoint(-13, 26, {.voltMax = 100, .voltMin = 20, .exitRange = 2}).waitUntilDone();
     chassis.turnToPoint(-8, 41, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -54,7 +54,7 @@ void auton::six_three() {
   // drive back and drive forward to get block
   chassis.moveDistance(-7, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   loaderPiston.setValue(false);
-  chassis.moveDistance(5.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveDistance(6, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   // drive to goal
   chassis.moveDistance(-8, {.forwards = false, .exitRange = 3}).waitUntilDone();
@@ -98,7 +98,7 @@ void auton::six_three() {
     loaderPiston.setValue(false);
 
     // score 4 blocks in middle goal
-    chassis.turnToPoint(-12.25, 14, {.exitRange = 2}).waitUntilDone();
+    chassis.turnToPoint(-11.25, 14, {.exitRange = 2}).waitUntilDone();
     chassis.moveToPoint(-12.25, 14, {.voltMin = 40, .exitRange = 3}).waitUntilDone();
     chassis.move(20);
     pros::delay(200);

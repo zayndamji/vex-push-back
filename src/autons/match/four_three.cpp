@@ -30,7 +30,7 @@ void auton::four_three() {
     chassis.moveToPoint(chassis.getOdometry().getPose().x, 43.5, {.voltMax = 80, .voltMin = 10, .exitRange = 1})
         .waitUntilDone();
   } else {
-    chassis.moveToPoint(chassis.getOdometry().getPose().x, 43.75, {.voltMax = 80, .voltMin = 10, .exitRange = 1})
+    chassis.moveToPoint(chassis.getOdometry().getPose().x, 44.25, {.voltMax = 80, .voltMin = 10, .exitRange = 1})
         .waitUntilDone();
   }
   loaderPiston.setValue(true);
@@ -84,7 +84,7 @@ void auton::four_three() {
     scorer.setIntakeDirection(OUTTAKE);
     chassis.moveDistance(-2, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     scorer.setIntakeVoltage(85);
-    pros::delay(600);
+    pros::delay(800);
 
     if (wingConfig == ENABLED) {
       scorer.setIntakeDirection(OFF);
@@ -92,7 +92,7 @@ void auton::four_three() {
           .waitUntilDone();
       scorer.setIntakeDirection(INTAKE);
       scorer.setIntakeVoltage(127);
-      chassis.turnToHeading(270, {.exitRange = 1}).waitUntilDone();
+      chassis.turnToHeading(270, {.exitRange = 1.5}).waitUntilDone();
       wingPiston.setValue(false);
 
       // wing blocks
