@@ -30,12 +30,12 @@ void auton::four_wing() {
   if (side == LEFT) {
     chassis.moveToPoint(-22, 23.75, {.voltMax = 80, .voltMin = 10, .exitRange = 1});
   } else {
-    chassis.moveToPoint(-22, 23.75, {.voltMax = 80, .voltMin = 10, .exitRange = 1});
+    chassis.moveToPoint(-20, 25.75, {.voltMax = 80, .voltMin = 10, .exitRange = 1});
   }
   if (side == LEFT) {
     chassis.waitUntilDistance(8.5);
   } else {
-    chassis.waitUntilDistance(8.5);
+    chassis.waitUntilDistance(9);
   }
   loaderPiston.setValue(true);
   chassis.waitUntilDone();
