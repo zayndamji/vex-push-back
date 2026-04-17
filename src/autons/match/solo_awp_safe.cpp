@@ -52,11 +52,12 @@ void auton::solo_awp_safe() {
   pros::delay(600);
 
   // intake 3-block cluster
-  chassis.turnToPoint(-23.5, 23, {.exitRange = 3}).waitUntilDone();
+  chassis.turnToPoint(-24, 22, {.exitRange = 3}).waitUntilDone();
   scorer.setIntakeDirection(INTAKE);
-  chassis.moveToPoint(-23.5, 23, {.voltMax = 70, .voltMin = 35, .exitRange = 12}).waitUntilDone();
+  scorer.setIntakeVoltage(127);
+  chassis.moveToPoint(-24, 22, {.voltMax = 70, .voltMin = 35, .exitRange = 12}).waitUntilDone();
   loaderPiston.setValue(true);
-  chassis.moveToPoint(-23.5, 23, {.voltMax = 35, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.moveToPoint(-24, 22, {.voltMax = 35, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   loaderPiston.setValue(false);
 
   if (side == RIGHT) {
@@ -92,9 +93,11 @@ void auton::solo_awp_safe() {
     chassis.moveToPoint(-13, 13, {.forwards = false, .voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
     chassis.move(-45);
     pros::delay(100);
-    scorer.score(45);
     chassis.move(-15);
-    pros::delay(900);
+    scorer.score(127);
+    pros::delay(100);
+    scorer.score(45);
+    pros::delay(800);
     loaderPiston.setValue(false);
 
     // drive to 3-block cluster
@@ -105,9 +108,9 @@ void auton::solo_awp_safe() {
     scorer.setArmTargetGoal(barc::LONG_GOAL);
 
     // intake 3-block cluster
-    chassis.moveToPoint(-23.5, -25, {.voltMax = 100, .voltMin = 40, .exitRange = 20}).waitUntilDone();
+    chassis.moveToPoint(-24.5, -26, {.voltMax = 100, .voltMin = 40, .exitRange = 20}).waitUntilDone();
     loaderPiston.setValue(true);
-    chassis.moveToPoint(-23.5, -25, {.voltMax = 40, .voltMin = 10, .exitRange = 2, .timeout = 1300}).waitUntilDone();
+    chassis.moveToPoint(-24.5, -26, {.voltMax = 40, .voltMin = 10, .exitRange = 2, .timeout = 1300}).waitUntilDone();
     pros::delay(100);
     loaderPiston.setValue(false);
     chassis.moveDistance(-6, {.forwards = false, .voltMin = 15, .exitRange = 2}).waitUntilDone();
@@ -122,12 +125,10 @@ void auton::solo_awp_safe() {
       loaderPiston.setValue(true);
       chassis.moveToPoint(-7.75, -40, {.voltMax = 20, .voltMin = 10, .exitRange = 1, .timeout = 500}).waitUntilDone();
     } else {
-      chassis.turnToPoint(-8.5, 41, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-      chassis.moveToPoint(-8.5, 41, {.voltMax = 60, .voltMin = 20, .exitRange = 10}).waitUntilDone();
-      chassis.moveToPoint(-8.5, 41, {.voltMax = 20, .voltMin = 10, .exitRange = 1});
-      chassis.waitUntilDistance(3);
+      chassis.turnToPoint(-10.5, -40, {.voltMin = 15, .exitRange = 2}).waitUntilDone();
+      chassis.moveToPoint(-10.5, -40, {.voltMax = 80, .voltMin = 20, .exitRange = 7}).waitUntilDone();
       loaderPiston.setValue(true);
-      chassis.waitUntilDone();
+      chassis.moveToPoint(-10.5, -40, {.voltMax = 20, .voltMin = 10, .exitRange = 1, .timeout = 500}).waitUntilDone();
     }
     pros::delay(0);
     chassis.moveDistance(-10, {.forwards = false, .voltMin = 20, .exitRange = 2});
@@ -156,20 +157,21 @@ void auton::solo_awp_safe() {
       scorer.setHoodOverrideEnabled(false);
     } else {
       // move to middle
-      chassis.moveToPoint(-18, -22, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+      chassis.moveToPoint(-22, -24, {.forwards = false, .voltMax = 100, .voltMin = 20, .exitRange = 1.5})
+          .waitUntilDone();
       scorer.setIntakeDirection(INTAKE);
       loaderPiston.setValue(false);
 
       // score 4 blocks in middle goal
-      chassis.turnToPoint(-13, -13, {.exitRange = 2}).waitUntilDone();
-      chassis.moveToPoint(-13, -13, {.voltMin = 40, .exitRange = 3}).waitUntilDone();
+      chassis.turnToPoint(-15, -12.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+      chassis.moveToPoint(-15, -12.5, {.voltMin = 40, .exitRange = 3}).waitUntilDone();
       chassis.move(20);
       pros::delay(200);
       scorer.setIntakeVoltage(60);
       scorer.setIntakeDirection(OUTTAKE);
       chassis.moveDistance(-2, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-      scorer.setIntakeVoltage(80);
-      pros::delay(900);
+      scorer.setIntakeVoltage(85);
+      pros::delay(500);
     }
 
   } else {
