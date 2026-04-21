@@ -12,8 +12,8 @@ void auton::solo_awp() {
   if (side == RIGHT)
     side = LEFT;
 
-  chassis.getOdometry().setPose({-48 - 7.25f + chassis.getOdometry().getPose().y,
-                                 -24 + 6.375f - chassis.getOdometry().getPose().x,
+  chassis.getOdometry().setPose({-48 - 7.00f + chassis.getOdometry().getPose().y,
+                                 -24 + 6.25f - chassis.getOdometry().getPose().x,
                                  90 + chassis.getOdometry().getPose().theta},
                                 false);
 
