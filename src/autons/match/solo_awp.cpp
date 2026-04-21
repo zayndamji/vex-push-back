@@ -20,6 +20,8 @@ void auton::solo_awp() {
   // wing up
   wingPiston.setValue(true);
   scorer.setArmTargetGoal(LONG_GOAL);
+  scorer.setAutoIntake(true);
+  scorer.setAutoOuttake(true);
 
   // intake block from partner
   scorer.setIntakeDirection(INTAKE);
@@ -59,6 +61,7 @@ void auton::solo_awp() {
 
   // intake 3-block cluster
   chassis.turnToPoint(-23.25, -23, {.exitRange = 3}).waitUntilDone();
+  scorer.setArmTargetPosition(DOWN); // just in case
   scorer.setIntakeDirection(INTAKE);
   scorer.setIntakeVoltage(127);
   chassis.moveToPoint(-23.25, -23, {.voltMax = 100, .voltMin = 60, .exitRange = 11.5}).waitUntilDone();
@@ -91,6 +94,7 @@ void auton::solo_awp() {
   chassis.moveToPoint(-55, 47.25, {.voltMax = 80, .voltMin = 30, .exitRange = 4}).waitUntilDone();
 
   // intake from loader
+  scorer.setArmTargetPosition(DOWN); // just in case
   scorer.setIntakeDirection(INTAKE);
   scorer.setIntakeVoltage(127);
   chassis.move(20);
@@ -105,6 +109,8 @@ void auton::solo_awp() {
   pros::delay(100);
 
   scorer.setArmTargetGoal(barc::MIDDLE_GOAL);
+  scorer.setAutoIntake(false);
+  scorer.setAutoOuttake(false);
   scorer.setIntakeDirection(OFF);
   loaderPiston.setValue(false);
   PID curvePIDUpperGoal = {3.0, 0, 10};
@@ -117,6 +123,8 @@ void auton::solo_awp() {
   pros::delay(200);
   chassis.move(-10);
 
+  scorer.setAutoIntake(true);
+  scorer.setAutoOuttake(true);
   scorer.setHoodOverrideEnabled(true);
   hoodPiston.setValue(true);
   scorer.score(127);
