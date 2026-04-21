@@ -24,6 +24,8 @@ void auton::four_three() {
   // wing up
   wingPiston.setValue(true);
   scorer.setArmTargetGoal(LONG_GOAL);
+  scorer.setAutoIntake(true);
+  scorer.setAutoOuttake(true);
 
   // move to loader
   if (side == RIGHT) {
@@ -69,7 +71,9 @@ void auton::four_three() {
   if (side == RIGHT) {
     // intake 3-block cluster
     chassis.turnToPoint(-23.5, 24, {.exitRange = 3, .timeout = 800}).waitUntilDone();
+    scorer.setArmTargetPosition(DOWN); // reset arm just in case
     scorer.setIntakeDirection(INTAKE);
+    scorer.setIntakeVoltage(127);
     chassis.moveToPoint(-23.5, 24, {.voltMax = 90, .voltMin = 40, .exitRange = 12}).waitUntilDone();
     loaderPiston.setValue(true);
     chassis.moveToPoint(-23.5, 24, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -80,6 +84,8 @@ void auton::four_three() {
     chassis.moveToPoint(-13, 14.5, {.voltMin = 20, .exitRange = 3}).waitUntilDone();
     chassis.move(20);
     pros::delay(200);
+    scorer.setAutoOuttake(false);
+    scorer.setAutoIntake(false);
     scorer.setIntakeVoltage(60);
     scorer.setIntakeDirection(OUTTAKE);
     chassis.moveDistance(-2, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -87,11 +93,8 @@ void auton::four_three() {
     pros::delay(800);
 
     if (wingConfig == ENABLED) {
-      scorer.setIntakeDirection(OFF);
       chassis.moveToPoint(-34, 35.5, {.forwards = false, .voltMax = 100, .voltMin = 10, .exitRange = 1})
           .waitUntilDone();
-      scorer.setIntakeDirection(INTAKE);
-      scorer.setIntakeVoltage(127);
       chassis.turnToHeading(270, {.exitRange = 1.5}).waitUntilDone();
       wingPiston.setValue(false);
 
@@ -121,6 +124,7 @@ void auton::four_three() {
   } else {
     // intake 3-block cluster
     chassis.turnToPoint(-23.75, 21, {.voltMin = 20, .exitRange = 5}).waitUntilDone();
+    scorer.setArmTargetPosition(DOWN); // reset arm just in case
     scorer.setIntakeDirection(INTAKE);
     scorer.setIntakeVoltage(127);
     chassis.moveToPoint(-23.75, 21, {.voltMax = 70, .voltMin = 30, .exitRange = 12}).waitUntilDone();
@@ -144,6 +148,7 @@ void auton::four_three() {
     if (wingConfig == ENABLED) {
       chassis.moveToPoint(-30, 36.75, {.voltMax = 100, .voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
       scorer.setHoodOverrideEnabled(false);
+      scorer.setIntakeDirection(OUTTAKE);
       chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
       wingPiston.setValue(false);
 
