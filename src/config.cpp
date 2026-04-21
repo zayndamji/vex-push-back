@@ -14,13 +14,13 @@
 AllianceColor color = barc::RED;
 
 // side of field to run auton (can be changed on brain)
-AutonSide side = barc::LEFT;
+AutonSide side = barc::RIGHT;
 
 // wing configuration (can be changed on brain)
-WingConfiguration wingConfig = barc::ENABLED;
+WingConfiguration wingConfig = barc::DISABLED;
 
 // auton program to run by default (can be changed on brain)
-AutonType autonType = barc::SOLO_AWP_SAFE;
+AutonType autonType = barc::FOUR_THREE;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
@@ -54,7 +54,7 @@ pros::MotorGroup rightMotors{{
 
 // vertical odometry wheel port, diameter, and distance
 
-#define VERTICAL_PORT -4
+#define VERTICAL_PORT 4
 #define VERTICAL_WHEEL_DIAMETER 2
 #define VERTICAL_DISTANCE 0.25
 
@@ -63,7 +63,7 @@ TrackingWheel verticalWheel{&vertical, VERTICAL_WHEEL_DIAMETER, VERTICAL_DISTANC
 
 // horizontal odometry wheel port, diameter, and distance
 
-#define HORIZONTAL_PORT 3
+#define HORIZONTAL_PORT -3
 #define HORIZONTAL_WHEEL_DIAMETER 2
 #define HORIZONTAL_DISTANCE -2.375
 
@@ -72,12 +72,13 @@ TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL
 
 // inertial sensor (IMU_SCALE is how much the imu reports when the robot spins 360 deg)
 
-#define IMU_PORT 3
+#define IMU_PORT 20
 // #define IMU_SCALE 359.802 // v1
 // #define IMU_SCALE 360.398 // v2
 // #define IMU_SCALE 360.29288 // v3
-#define IMU_SCALE 359.4386 // v4
-// #define IMU_SCALE 360.0   // testing
+// #define IMU_SCALE 359.4386 // v4
+#define IMU_SCALE 360.0
+// testing
 
 Inertial imu{IMU_PORT, IMU_SCALE};
 
@@ -165,7 +166,7 @@ Chassis chassis{
 
 #define INTAKE_MOTOR_L -12
 #define INTAKE_MOTOR_R 11
-#define ARM_MOTOR 20
+#define ARM_MOTOR 17
 #define ARM_ROTATION -19
 
 pros::MotorGroup intakeMotors{{INTAKE_MOTOR_L, INTAKE_MOTOR_R}, pros::MotorGears::green, pros::MotorUnits::degrees};
@@ -174,20 +175,20 @@ pros::Rotation armRotation{ARM_ROTATION};
 
 Scorer scorer{intakeMotors, armMotor, armRotation};
 
-#define SCORING_PISTON_PORT 'A'
+#define SCORING_PISTON_PORT 'D'
 
 Piston scoringPiston{{SCORING_PISTON_PORT}};
 
-#define LOADER_PISTON_PORT 'H'
+#define LOADER_PISTON_PORT 'A'
 
 Piston loaderPiston{{LOADER_PISTON_PORT}};
 
 #define WING_PISTON_PORT_1 'E'
-#define WING_PISTON_PORT_2 'F'
+#define WING_PISTON_PORT_2 'B'
 
 Piston wingPiston{{WING_PISTON_PORT_1, WING_PISTON_PORT_2}};
 
-#define HOOD_PISTON_PORT 'B'
+#define HOOD_PISTON_PORT 'C'
 
 Piston hoodPiston{{HOOD_PISTON_PORT}};
 
