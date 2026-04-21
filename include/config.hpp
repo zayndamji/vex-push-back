@@ -31,7 +31,8 @@ extern pros::Rotation vertical;
 extern barc::TrackingWheel horizontalWheel;
 extern barc::TrackingWheel verticalWheel;
 
-extern barc::Scorer scorer;
+extern barc::Arm arm;
+extern barc::Intake intake;
 
 extern barc::Piston scoringPiston;
 extern barc::Piston loaderPiston;

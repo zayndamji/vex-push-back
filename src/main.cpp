@@ -2,7 +2,6 @@
 #include "barc/chassis.hpp"
 #include "barc/distanceReset.hpp"
 #include "barc/log.hpp"
-#include "barc/scorer.hpp"
 #include "barc/test.hpp"
 #include "config.hpp"
 #include "pros/misc.h"
@@ -34,9 +33,10 @@ void initialize() {
 
   chassis.getOdometry().run();
   chassis.run();
-  scorer.runTask();
+  arm.run();
+  intake.run();
 
-  scorer.setArmTargetGoal(MIDDLE_GOAL);
+  arm.setTargetPosition(MIDDLE);
 
   lvgl_screen_init();
 

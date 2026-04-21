@@ -1,0 +1,181 @@
+#include "barc/arm.hpp"
+#include "api.hpp"
+#include "config.hpp"
+#include "intake.hpp"
+#include "pros/motors.h"
+
+using namespace barc;
+
+std::vector<float> armPositions = {
+    0,   // DOWN
+    40,  // INTAKE_STOP
+    70,  // HALF_LONG
+    70,  // HALF_MIDDLE
+    140, // LONG
+    145  // MIDDLE
+};
+
+Arm::Arm(pros::Motor &motor, pros::Rotation &rotation, barc::Intake &intake)
+    : motor(motor), rotation(rotation), intake(intake) {
+  motor.set_brake_mode_all(pros::E_MOTOR_BRAKE_BRAKE);
+
+  rotation.set_data_rate(10);
+  rotation.set_position(0);
+}
+
+void Arm::setHalfScore(bool halfScore) { this->halfScore = halfScore; }
+
+bool Arm::getHalfScore() { return halfScore; }
+
+void Arm::setGoalScorePosition(GoalScorePosition goalScorePosition) {
+  this->goalScorePosition = goalScorePosition;
+
+  if (goalScorePosition == LONG_GOAL) {
+    toggle_scoring_piston(true);
+  } else if (goalScorePosition == MIDDLE_GOAL) {
+    toggle_scoring_piston(false);
+  }
+
+  logMessage(DEBUG, "Set goal score position to %d\n", goalScorePosition);
+}
+
+GoalScorePosition Arm::getGoalScorePosition() { return goalScorePosition; }
+
+void Arm::score() {
+  if (goalScorePosition == LONG_GOAL)
+    score(110);
+  else
+    score(60);
+}
+
+void Arm::score(int armSpeed) {
+  if (goalScorePosition == LONG_GOAL) {
+    setTargetPosition(halfScore ? HALF_LONG : LONG);
+    setArmSpeed(armSpeed);
+  } else if (goalScorePosition == MIDDLE_GOAL) {
+    setTargetPosition(halfScore ? HALF_MIDDLE : MIDDLE);
+    setArmSpeed(armSpeed);
+  }
+}
+
+void Arm::setTargetPosition(ArmPosition armPosition) {
+  logMessage(TRACE, "%d, %d, %f, %f\n", this->armPosition, armPosition, armPositions[armPosition],
+             armPositions[this->armPosition]);
+
+  this->armPosition = armPosition;
+}
+
+ArmPosition Arm::getTargetPosition() { return armPosition; }
+
+double Arm::getActualRotation() { return rotation.get_position() / 100.0; }
+
+void Arm::setAutoArmEnabled(bool autoArmEnabled) { this->autoArmEnabled = autoArmEnabled; }
+
+bool Arm::getAutoArmEnabled() { return autoArmEnabled; }
+
+void Arm::setTaskEnabled(bool taskEnabled) { this->taskEnabled = taskEnabled; }
+
+bool Arm::getTaskEnabled() { return taskEnabled; }
+
+void Arm::moveArmToPosition() {
+  if (!autoArmEnabled)
+    return;
+
+  // step 1: check if arm should come back down
+
+  double actualRotation = getActualRotation();
+
+  if (goalScorePosition == LONG_GOAL) {
+    if (halfScore && actualRotation > armPositions[HALF_LONG] - 3) {
+      setTargetPosition(DOWN);
+    } else if (!halfScore && actualRotation > armPositions[LONG] - 3) {
+      setTargetPosition(DOWN);
+    }
+  } else if (goalScorePosition == MIDDLE_GOAL) {
+    if (halfScore && actualRotation > armPositions[HALF_MIDDLE] - 3) {
+      setGoalScorePosition(LONG_GOAL);
+      setTargetPosition(DOWN);
+    } else if (!halfScore && actualRotation > armPositions[MIDDLE] - 3) {
+      setTargetPosition(DOWN);
+    }
+  }
+
+  // step 2: bring hood up if arm is moving to score
+
+  if (armPosition != DOWN || actualRotation > armPositions[DOWN] + 4) {
+    // printf("h %d\n", overallStopwatch.get());
+    toggle_hood_piston(true);
+  } else {
+    toggle_hood_piston(false);
+  }
+
+  // step 3: run intake if aiming for position above DOWN and is below the INTAKE_STOP position
+
+  if (armPosition != DOWN && actualRotation < armPositions[INTAKE_STOP]) {
+    intake.setDirection(INTAKE);
+  }
+
+  // step 4: outtake if arm is above INTAKE_STOP position
+
+  if (actualRotation > armPositions[INTAKE_STOP]) {
+    intake.setDirection(OUTTAKE);
+  } else if (actualRotation <= armPositions[INTAKE_STOP]) {
+    if (autoOuttake) {
+      intake.setDirection(INTAKE);
+    }
+  }
+
+  // step 5: bring arm to DOWN if it is stuck
+
+  // if (armPosition != DOWN && actualRotation > armPositions[INTAKE_STOP] && intake.getVelocity() < 5) {
+  //   printf("Warning, intake stuck at %lf velocity, bringing arm down from %lf deg\n", intake.getVelocity(),
+  //          actualRotation);
+  //   armPosition = DOWN;
+  // }
+
+  // step 6: physically move arm to target position
+
+  double currentPosition = rotation.get_position() / 100.0;
+  double aimedPosition = armPositions[armPosition];
+
+  double speed = armSpeed;
+  double diff = currentPosition - aimedPosition;
+
+  if (armPosition == DOWN) {
+    double diffToStartPLoop = 70.0;
+    int maxVoltage = 127;
+    speed = -((diff / diffToStartPLoop) * maxVoltage); // P loop
+  }
+
+  double exitRange = 1;
+  if (std::abs(diff) > exitRange) {
+    setArmSpeed(speed);
+    moveArmWithVoltage();
+  } else {
+    setArmSpeed(0);
+    moveArmWithVoltage();
+  }
+}
+
+void Arm::setArmSpeed(int armSpeed) { this->armSpeed = armSpeed; }
+
+void Arm::moveArmWithVoltage() { motor.move(armSpeed); }
+
+void Arm::setAutoOuttake(bool enabled) { this->autoOuttake = enabled; }
+
+bool Arm::getAutoOuttake() { return this->autoOuttake; }
+
+void Arm::run() {
+  if (armTask == nullptr) {
+    armTask = new pros::Task{[&] {
+      uint32_t last = pros::c::millis();
+      while (true) {
+        if (taskEnabled) {
+          moveArmToPosition();
+        }
+
+        pros::c::task_delay_until(&last, 10);
+      }
+    }};
+  }
+}
