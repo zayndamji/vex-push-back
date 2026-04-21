@@ -22,6 +22,7 @@ public:
   void moveIntake();
 
   void moveArmWithVoltage(int voltage);
+  void moveIntakeWithVoltage(int voltage);
 
   void score();
   void score(int armSpeed);

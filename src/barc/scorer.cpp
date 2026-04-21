@@ -101,15 +101,17 @@ void Scorer::moveArmToPosition() {
 
 void Scorer::moveIntake() {
   if (intakeDirection == INTAKE) {
-    moveArmWithVoltage(intakeVoltage);
+    moveIntakeWithVoltage(intakeVoltage);
   } else if (intakeDirection == OUTTAKE) {
-    moveArmWithVoltage(-intakeVoltage);
+    moveIntakeWithVoltage(-intakeVoltage);
   } else {
-    moveArmWithVoltage(0);
+    moveIntakeWithVoltage(0);
   }
 }
 
 void Scorer::moveArmWithVoltage(int voltage) { armMotor.move(voltage); }
+
+void Scorer::moveIntakeWithVoltage(int voltage) { intakeMotors.move(voltage); }
 
 void Scorer::score() {
   if (armTargetGoal == LONG_GOAL)
