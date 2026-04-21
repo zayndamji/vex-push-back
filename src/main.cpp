@@ -315,6 +315,8 @@ void opcontrol() {
 
       if (scorer.getArmActualRotation() > armTargetPositions[INTAKE_STOP]) {
         scorer.setIntakeDirection(OUTTAKE);
+      } else {
+        scorer.setIntakeDirection(INTAKE);
       }
     }
 
@@ -335,6 +337,8 @@ void opcontrol() {
 
       if (scorer.getArmActualRotation() > armTargetPositions[INTAKE_STOP]) {
         scorer.setIntakeDirection(OUTTAKE);
+      } else {
+        scorer.setIntakeDirection(INTAKE);
       }
     }
 
