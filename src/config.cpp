@@ -26,9 +26,9 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
 // left side of drivetrain motors (negative means reversed)
 
-#define LEFT_MOTOR_PORT_F -13
-#define LEFT_MOTOR_PORT_M -12
-#define LEFT_MOTOR_PORT_B -11
+#define LEFT_MOTOR_PORT_F -7
+#define LEFT_MOTOR_PORT_M -5
+#define LEFT_MOTOR_PORT_B -6
 
 pros::MotorGroup leftMotors{{
                                 LEFT_MOTOR_PORT_F,
@@ -40,8 +40,8 @@ pros::MotorGroup leftMotors{{
 
 // right side of drivetrain motors
 
-#define RIGHT_MOTOR_PORT_F 20
-#define RIGHT_MOTOR_PORT_M 19
+#define RIGHT_MOTOR_PORT_F 1
+#define RIGHT_MOTOR_PORT_M 2
 #define RIGHT_MOTOR_PORT_B 18
 
 pros::MotorGroup rightMotors{{
@@ -54,18 +54,18 @@ pros::MotorGroup rightMotors{{
 
 // vertical odometry wheel port, diameter, and distance
 
-#define VERTICAL_PORT -15
+#define VERTICAL_PORT -4
 #define VERTICAL_WHEEL_DIAMETER 2
-#define VERTICAL_DISTANCE -0.5
+#define VERTICAL_DISTANCE 0.25
 
 pros::Rotation vertical{VERTICAL_PORT};
 TrackingWheel verticalWheel{&vertical, VERTICAL_WHEEL_DIAMETER, VERTICAL_DISTANCE};
 
 // horizontal odometry wheel port, diameter, and distance
 
-#define HORIZONTAL_PORT 16
+#define HORIZONTAL_PORT 3
 #define HORIZONTAL_WHEEL_DIAMETER 2
-#define HORIZONTAL_DISTANCE -2
+#define HORIZONTAL_DISTANCE -2.375
 
 pros::Rotation horizontal{HORIZONTAL_PORT};
 TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL_DISTANCE};
@@ -163,12 +163,12 @@ Chassis chassis{
     swingSmallExit,
     slew};
 
-#define INTAKE_MOTOR_1 -5
-#define INTAKE_MOTOR_2 -6
-#define ARM_MOTOR -7
-#define ARM_ROTATION -8
+#define INTAKE_MOTOR_L -12
+#define INTAKE_MOTOR_R 11
+#define ARM_MOTOR 20
+#define ARM_ROTATION -19
 
-pros::MotorGroup intakeMotors{{INTAKE_MOTOR_1, INTAKE_MOTOR_2}, pros::MotorGears::green, pros::MotorUnits::degrees};
+pros::MotorGroup intakeMotors{{INTAKE_MOTOR_L, INTAKE_MOTOR_R}, pros::MotorGears::green, pros::MotorUnits::degrees};
 pros::Motor armMotor{ARM_MOTOR, pros::MotorGears::red, pros::MotorUnits::degrees};
 pros::Rotation armRotation{ARM_ROTATION};
 
