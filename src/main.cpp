@@ -118,7 +118,6 @@ void autonomous() {
   scorer.setArmTargetGoal(LONG_GOAL);
 
   scorer.setHoodOverrideEnabled(false);
-  scorer.setArmPositionHoldEnabled(false);
 
   // testing curve
   // chassis.moveToPoint(-12, 24, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -269,7 +268,6 @@ void opcontrol() {
   scorer.setArmTargetPosition(DOWN);
 
   scorer.setHoodOverrideEnabled(false);
-  scorer.setArmPositionHoldEnabled(false);
 
   // leftDistanceOdometry.setEnabled(true);
   // rightDistanceOdometry.setEnabled(true);
@@ -294,7 +292,6 @@ void opcontrol() {
       hoodPiston.setValue(true);
       scorer.setArmAutomaticControlEnabled(true);
       scorer.setArmHalfScoreEnabled(true);
-      scorer.setArmPositionHoldEnabled(false);
 
       if (scorer.getArmTargetGoal() == LONG_GOAL) {
         scorer.score(127);
@@ -307,7 +304,6 @@ void opcontrol() {
       hoodPiston.setValue(true);
       scorer.setArmAutomaticControlEnabled(false);
       scorer.setArmHalfScoreEnabled(false);
-      scorer.setArmPositionHoldEnabled(false);
       scorer.setArmTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
                                          // essentially readies the arm to go down when R1 is released
 
@@ -323,7 +319,6 @@ void opcontrol() {
       hoodPiston.setValue(true);
       scorer.setArmAutomaticControlEnabled(false);
       scorer.setArmHalfScoreEnabled(false);
-      scorer.setArmPositionHoldEnabled(false);
       scorer.setArmTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
                                          // essentially readies the arm to go down when R1 is released
 
@@ -340,7 +335,6 @@ void opcontrol() {
       scorer.setScorerVoltage(127);
       scorer.setArmAutomaticControlEnabled(true);
       scorer.setArmHalfScoreEnabled(false);
-      scorer.setArmPositionHoldEnabled(false);
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {

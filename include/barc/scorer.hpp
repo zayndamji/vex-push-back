@@ -55,9 +55,6 @@ public:
   void setHoodOverrideEnabled(bool hoodOverrideEnabled);
   bool getHoodOverrideEnabled();
 
-  void setArmPositionHoldEnabled(bool armPositionHoldEnabled);
-  bool getArmPositionHoldEnabled();
-
   // task
 
   void setTaskEnabled(bool taskEnabled);
@@ -82,7 +79,6 @@ private:
 
   // overrides
   volatile bool hoodOverrideEnabled = false;
-  volatile bool armPositionHoldEnabled = false;
 
   // task
   volatile bool taskEnabled = false;

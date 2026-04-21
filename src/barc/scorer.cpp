@@ -34,24 +34,22 @@ void Scorer::moveArmToPosition() {
   double actualRotation = getArmActualRotation();
 
   // step 1: check if arm should come back down
-  if (!armPositionHoldEnabled) {
-    if (armTargetPosition != DOWN) {
-      if (armTargetGoal == LONG_GOAL) {
-        if (armHalfScoreEnabled && actualRotation > armTargetPositions[HALF_LONG] - 3) {
-          logMessage(DEBUG, "Arm reached half long position, bringing down\n");
-          setArmTargetPosition(DOWN);
-        } else if (!armHalfScoreEnabled && actualRotation > armTargetPositions[LONG] - 3) {
-          logMessage(DEBUG, "Arm reached long position, bringing down\n");
-          setArmTargetPosition(DOWN);
-        }
-      } else if (armTargetGoal == MIDDLE_GOAL) {
-        if (armHalfScoreEnabled && actualRotation > armTargetPositions[HALF_MIDDLE] - 3) {
-          logMessage(DEBUG, "Arm reached half middle position, bringing down\n");
-          setArmTargetPosition(DOWN);
-        } else if (!armHalfScoreEnabled && actualRotation > armTargetPositions[MIDDLE] - 3) {
-          logMessage(DEBUG, "Arm reached middle position, bringing down\n");
-          setArmTargetPosition(DOWN);
-        }
+  if (armTargetPosition != DOWN) {
+    if (armTargetGoal == LONG_GOAL) {
+      if (armHalfScoreEnabled && actualRotation > armTargetPositions[HALF_LONG] - 3) {
+        logMessage(DEBUG, "Arm reached half long position, bringing down\n");
+        setArmTargetPosition(DOWN);
+      } else if (!armHalfScoreEnabled && actualRotation > armTargetPositions[LONG] - 3) {
+        logMessage(DEBUG, "Arm reached long position, bringing down\n");
+        setArmTargetPosition(DOWN);
+      }
+    } else if (armTargetGoal == MIDDLE_GOAL) {
+      if (armHalfScoreEnabled && actualRotation > armTargetPositions[HALF_MIDDLE] - 3) {
+        logMessage(DEBUG, "Arm reached half middle position, bringing down\n");
+        setArmTargetPosition(DOWN);
+      } else if (!armHalfScoreEnabled && actualRotation > armTargetPositions[MIDDLE] - 3) {
+        logMessage(DEBUG, "Arm reached middle position, bringing down\n");
+        setArmTargetPosition(DOWN);
       }
     }
   }
@@ -176,12 +174,6 @@ OVERRIDES
 void Scorer::setHoodOverrideEnabled(bool hoodOverrideEnabled) { this->hoodOverrideEnabled = hoodOverrideEnabled; }
 
 bool Scorer::getHoodOverrideEnabled() { return hoodOverrideEnabled; }
-
-void Scorer::setArmPositionHoldEnabled(bool armPositionHoldEnabled) {
-  this->armPositionHoldEnabled = armPositionHoldEnabled;
-}
-
-bool Scorer::getArmPositionHoldEnabled() { return armPositionHoldEnabled; }
 
 /*
 TASK
