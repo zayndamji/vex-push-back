@@ -12,7 +12,7 @@ std::vector<float> armTargetPositions = {
     35,  // HALF_MIDDLE
     140, // LONG
     145, // MIDDLE
-    40,  // INTAKE_STOP
+    60,  // INTAKE_STOP
 };
 
 Scorer::Scorer(pros::MotorGroup &intakeMotors, pros::Motor &armMotor, pros::Rotation &rotation)
