@@ -1,7 +1,6 @@
 #pragma once
 
-#include "api.hpp"
-#include "pros/adi.hpp"
+#include "pros/motor_group.hpp"
 #include "pros/motors.hpp"
 #include "pros/rotation.hpp"
 
@@ -10,12 +9,12 @@ extern std::vector<float> armTargetPositions;
 namespace barc {
 
 enum ArmTargetGoal { LONG_GOAL = 0, MIDDLE_GOAL };
-enum ArmTargetPosition { DOWN = 0, ABOVE_DOWN, HALF_LONG, HALF_MIDDLE, LONG, MIDDLE, DISENGAGE_PTO };
+enum ArmTargetPosition { DOWN = 0, ABOVE_DOWN, HALF_LONG, HALF_MIDDLE, LONG, MIDDLE };
 enum IntakeDirection { INTAKE = 0, OUTTAKE, OFF };
 
 class Scorer {
 public:
-  Scorer(pros::Motor &motor, pros::Rotation &rotation, barc::Piston &pto);
+  Scorer(pros::MotorGroup &intakeMotors, pros::Motor &armMotor, pros::Rotation &rotation);
 
   // arm control
 
@@ -51,9 +50,6 @@ public:
   void setIntakeVoltage(int intakeVoltage);
   int getIntakeVoltage();
 
-  void setPTOEnabled(bool ptoEnabled);
-  bool getPTOEnabled();
-
   // overrides
 
   void setHoodOverrideEnabled(bool hoodOverrideEnabled);
@@ -71,9 +67,9 @@ public:
 
 private:
   // devices
-  pros::Motor &motor;
+  pros::MotorGroup &intakeMotors;
+  pros::Motor &armMotor;
   pros::Rotation &rotation;
-  barc::Piston &pto;
 
   // configuration
   ArmTargetPosition armTargetPosition = DOWN;
@@ -83,7 +79,6 @@ private:
   volatile IntakeDirection intakeDirection = OFF;
   volatile int scorerVoltage = 127;
   volatile int intakeVoltage = 127;
-  volatile bool ptoEnabled = false;
 
   // overrides
   volatile bool hoodOverrideEnabled = false;

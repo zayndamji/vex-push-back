@@ -1,8 +1,6 @@
 #include "barc/scorer.hpp"
-#include "api.hpp"
 #include "config.hpp"
 #include "log.hpp"
-#include "pros/adi.hpp"
 #include "pros/motors.h"
 
 using namespace barc;
@@ -14,12 +12,12 @@ std::vector<float> armTargetPositions = {
     35,  // HALF_MIDDLE
     140, // LONG
     145, // MIDDLE
-    30   // DISENGAGE_PTO
 };
 
-Scorer::Scorer(pros::Motor &motor, pros::Rotation &rotation, barc::Piston &pto)
-    : motor(motor), rotation(rotation), pto(pto) {
-  motor.set_brake_mode_all(pros::E_MOTOR_BRAKE_BRAKE);
+Scorer::Scorer(pros::MotorGroup &intakeMotors, pros::Motor &armMotor, pros::Rotation &rotation)
+    : intakeMotors(intakeMotors), armMotor(armMotor), rotation(rotation) {
+  intakeMotors.set_brake_mode_all(pros::E_MOTOR_BRAKE_BRAKE);
+  armMotor.set_brake_mode_all(pros::E_MOTOR_BRAKE_BRAKE);
 
   rotation.set_data_rate(10);
   rotation.set_position(0);
@@ -35,41 +33,30 @@ void Scorer::moveArmToPosition() {
 
   double actualRotation = getArmActualRotation();
 
-  if (ptoEnabled) {
-    // step 1: check if arm should come back down
-    if (!armPositionHoldEnabled) {
-      if (armTargetPosition != DOWN) {
-        if (armTargetGoal == LONG_GOAL) {
-          if (armHalfScoreEnabled && actualRotation > armTargetPositions[HALF_LONG] - 3) {
-            logMessage(DEBUG, "Arm reached half long position, bringing down\n");
-            setArmTargetPosition(DOWN);
-          } else if (!armHalfScoreEnabled && actualRotation > armTargetPositions[LONG] - 3) {
-            logMessage(DEBUG, "Arm reached long position, bringing down\n");
-            setArmTargetPosition(DOWN);
-          }
-        } else if (armTargetGoal == MIDDLE_GOAL) {
-          if (armHalfScoreEnabled && actualRotation > armTargetPositions[HALF_MIDDLE] - 3) {
-            logMessage(DEBUG, "Arm reached half middle position, bringing down\n");
-            setArmTargetPosition(DOWN);
-          } else if (!armHalfScoreEnabled && actualRotation > armTargetPositions[MIDDLE] - 3) {
-            logMessage(DEBUG, "Arm reached middle position, bringing down\n");
-            setArmTargetPosition(DOWN);
-          }
+  // step 1: check if arm should come back down
+  if (!armPositionHoldEnabled) {
+    if (armTargetPosition != DOWN) {
+      if (armTargetGoal == LONG_GOAL) {
+        if (armHalfScoreEnabled && actualRotation > armTargetPositions[HALF_LONG] - 3) {
+          logMessage(DEBUG, "Arm reached half long position, bringing down\n");
+          setArmTargetPosition(DOWN);
+        } else if (!armHalfScoreEnabled && actualRotation > armTargetPositions[LONG] - 3) {
+          logMessage(DEBUG, "Arm reached long position, bringing down\n");
+          setArmTargetPosition(DOWN);
+        }
+      } else if (armTargetGoal == MIDDLE_GOAL) {
+        if (armHalfScoreEnabled && actualRotation > armTargetPositions[HALF_MIDDLE] - 3) {
+          logMessage(DEBUG, "Arm reached half middle position, bringing down\n");
+          setArmTargetPosition(DOWN);
+        } else if (!armHalfScoreEnabled && actualRotation > armTargetPositions[MIDDLE] - 3) {
+          logMessage(DEBUG, "Arm reached middle position, bringing down\n");
+          setArmTargetPosition(DOWN);
         }
       }
     }
-
-    // step 2: shut off pto if arm is fully down
-
-    if (armTargetPosition == DOWN && actualRotation < armTargetPositions[DISENGAGE_PTO]) {
-      logMessage(DEBUG, "Arm has reached down position, PTO off: %lf, time: %lf\n", actualRotation,
-                 overallStopwatch.get() / 1000.0);
-      setPTOEnabled(false);
-      setIntakeDirection(OFF);
-    }
   }
 
-  // step 3: bring hood up if arm is moving to score
+  // step 2: bring hood up if arm is moving to score
 
   if (!hoodOverrideEnabled) {
     if (armTargetPosition != DOWN || actualRotation > armTargetPositions[ABOVE_DOWN]) {
@@ -81,38 +68,28 @@ void Scorer::moveArmToPosition() {
     }
   }
 
-  // step 4: physically move arm to target position
+  // step 3: physically move arm to target position
+  double currentPosition = rotation.get_position() / 100.0;
+  double aimedPosition = armTargetPositions[armTargetPosition];
 
-  if (ptoEnabled) {
-    double currentPosition = rotation.get_position() / 100.0;
-    double aimedPosition = armTargetPositions[armTargetPosition];
+  double speed = scorerVoltage;
+  double diff = currentPosition - aimedPosition;
 
-    double speed = scorerVoltage;
-    double diff = currentPosition - aimedPosition;
+  if (armTargetPosition == DOWN) {
+    double diffToStartPLoop = 70.0;
+    int maxVoltage = 127;
+    speed = -((diff / diffToStartPLoop) * maxVoltage); // P loop
+  }
 
-    if (armTargetPosition == DOWN) {
-      double diffToStartPLoop = 70.0;
-      int maxVoltage = 127;
-      speed = -((diff / diffToStartPLoop) * maxVoltage); // P loop
-    }
-
-    double exitRange = 1;
-    if (std::abs(diff) < exitRange || (armTargetPosition == DOWN && currentPosition < armTargetPositions[DOWN])) {
-      moveArmWithVoltage(0);
-    } else {
-      moveArmWithVoltage(speed);
-    }
+  double exitRange = 1;
+  if (std::abs(diff) < exitRange || (armTargetPosition == DOWN && currentPosition < armTargetPositions[DOWN])) {
+    moveArmWithVoltage(0);
+  } else {
+    moveArmWithVoltage(speed);
   }
 }
 
 void Scorer::moveIntake() {
-  if (ptoEnabled)
-    return;
-
-  if (!hoodOverrideEnabled) {
-    hoodPiston.setValue(false);
-  }
-
   if (intakeDirection == INTAKE) {
     moveArmWithVoltage(intakeVoltage);
   } else if (intakeDirection == OUTTAKE) {
@@ -122,7 +99,7 @@ void Scorer::moveIntake() {
   }
 }
 
-void Scorer::moveArmWithVoltage(int voltage) { motor.move(voltage); }
+void Scorer::moveArmWithVoltage(int voltage) { armMotor.move(voltage); }
 
 void Scorer::score() {
   if (armTargetGoal == LONG_GOAL)
@@ -132,7 +109,6 @@ void Scorer::score() {
 }
 
 void Scorer::score(int armVoltage) {
-  scorer.setPTOEnabled(true);
   if (armTargetGoal == LONG_GOAL) {
     setArmTargetPosition(armHalfScoreEnabled ? HALF_LONG : LONG);
     setScorerVoltage(armVoltage);
@@ -181,10 +157,7 @@ void Scorer::setArmAutomaticControlEnabled(bool armAutomaticControlEnabled) {
 
 bool Scorer::getArmAutomaticControlEnabled() { return armAutomaticControlEnabled; }
 
-void Scorer::setIntakeDirection(IntakeDirection intakeDirection) {
-  setPTOEnabled(false);
-  this->intakeDirection = intakeDirection;
-}
+void Scorer::setIntakeDirection(IntakeDirection intakeDirection) { this->intakeDirection = intakeDirection; }
 
 IntakeDirection Scorer::getIntakeDirection() { return this->intakeDirection; }
 
@@ -195,13 +168,6 @@ int Scorer::getScorerVoltage() { return scorerVoltage; }
 void Scorer::setIntakeVoltage(int intakeVoltage) { this->intakeVoltage = intakeVoltage; }
 
 int Scorer::getIntakeVoltage() { return intakeVoltage; }
-
-void Scorer::setPTOEnabled(bool ptoEnabled) {
-  pto.setValue(ptoEnabled);
-  this->ptoEnabled = ptoEnabled;
-}
-
-bool Scorer::getPTOEnabled() { return ptoEnabled; }
 
 /*
 OVERRIDES
@@ -231,11 +197,8 @@ void Scorer::runTask() {
       uint32_t last = pros::c::millis();
       while (true) {
         if (taskEnabled) {
-          if (!ptoEnabled) {
-            moveIntake();
-          } else {
-            moveArmToPosition();
-          }
+          moveIntake();
+          moveArmToPosition();
         }
 
         pros::c::task_delay_until(&last, 10);

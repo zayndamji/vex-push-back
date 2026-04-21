@@ -279,26 +279,23 @@ void opcontrol() {
 
   uint32_t last = pros::c::millis();
   while (true) {
-    if (!scorer.getPTOEnabled()) {
-      if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-        scorer.setIntakeVoltage(127);
-        scorer.setIntakeDirection(INTAKE);
-      } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-        scorer.setIntakeVoltage(127);
-        scorer.setIntakeDirection(OUTTAKE);
-      } else {
-        scorer.setIntakeVoltage(127);
-        scorer.setIntakeDirection(OFF);
-      }
+    if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+      scorer.setIntakeVoltage(127);
+      scorer.setIntakeDirection(INTAKE);
+    } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
+      scorer.setIntakeVoltage(127);
+      scorer.setIntakeDirection(OUTTAKE);
+    } else {
+      scorer.setIntakeVoltage(127);
+      scorer.setIntakeDirection(OFF);
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
-      scorer.setPTOEnabled(true);
-
       hoodPiston.setValue(true);
       scorer.setArmAutomaticControlEnabled(true);
       scorer.setArmHalfScoreEnabled(true);
       scorer.setArmPositionHoldEnabled(false);
+
       if (scorer.getArmTargetGoal() == LONG_GOAL) {
         scorer.score(127);
       } else {
@@ -307,8 +304,6 @@ void opcontrol() {
     }
 
     else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-      scorer.setPTOEnabled(true);
-
       hoodPiston.setValue(true);
       scorer.setArmAutomaticControlEnabled(false);
       scorer.setArmHalfScoreEnabled(false);
@@ -325,8 +320,6 @@ void opcontrol() {
     }
 
     else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
-      scorer.setPTOEnabled(true);
-
       hoodPiston.setValue(true);
       scorer.setArmAutomaticControlEnabled(false);
       scorer.setArmHalfScoreEnabled(false);
@@ -361,14 +354,12 @@ void opcontrol() {
     }
 
     if (!scorer.getTaskEnabled()) {
-      if (!scorer.getPTOEnabled()) {
-        scorer.moveIntake();
+      scorer.moveIntake();
+
+      if (scorer.getArmAutomaticControlEnabled()) {
+        scorer.moveArmToPosition();
       } else {
-        if (scorer.getArmAutomaticControlEnabled()) {
-          scorer.moveArmToPosition();
-        } else {
-          scorer.moveArmWithVoltage(scorer.getScorerVoltage());
-        }
+        scorer.moveArmWithVoltage(scorer.getScorerVoltage());
       }
     }
 

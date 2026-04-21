@@ -157,15 +157,16 @@ Chassis chassis{
     swingSmallExit,
     slew};
 
-#define SCORER_MOTOR -5
-#define ARM_ROTATION -7
-#define PTO_PISTON_PORT 'G'
+#define INTAKE_MOTOR_1 -5
+#define INTAKE_MOTOR_2 -6
+#define ARM_MOTOR -7
+#define ARM_ROTATION -8
 
-pros::Motor scorerMotor{SCORER_MOTOR, pros::MotorGears::red, pros::MotorUnits::degrees};
+pros::MotorGroup intakeMotors{{INTAKE_MOTOR_1, INTAKE_MOTOR_2}, pros::MotorGears::green, pros::MotorUnits::degrees};
+pros::Motor armMotor{ARM_MOTOR, pros::MotorGears::red, pros::MotorUnits::degrees};
 pros::Rotation armRotation{ARM_ROTATION};
-Piston ptoPiston{{PTO_PISTON_PORT}};
 
-Scorer scorer{scorerMotor, armRotation, ptoPiston};
+Scorer scorer{intakeMotors, armMotor, armRotation};
 
 #define SCORING_PISTON_PORT 'A'
 
