@@ -12,6 +12,7 @@ std::vector<float> armTargetPositions = {
     35,  // HALF_MIDDLE
     140, // LONG
     145, // MIDDLE
+    40,  // INTAKE_STOP
 };
 
 Scorer::Scorer(pros::MotorGroup &intakeMotors, pros::Motor &armMotor, pros::Rotation &rotation)
@@ -66,7 +67,18 @@ void Scorer::moveArmToPosition() {
     }
   }
 
-  // step 3: physically move arm to target position
+  // step 3: auto-intake and outtake
+  if (actualRotation > armTargetPositions[INTAKE_STOP]) {
+    if (autoOuttake) {
+      setIntakeDirection(OUTTAKE);
+    }
+  } else if (actualRotation <= armTargetPositions[INTAKE_STOP]) {
+    if (autoIntake) {
+      setIntakeDirection(INTAKE);
+    }
+  }
+
+  // step 4: physically move arm to target position
   double currentPosition = rotation.get_position() / 100.0;
   double aimedPosition = armTargetPositions[armTargetPosition];
 
@@ -167,6 +179,14 @@ void Scorer::setIntakeVoltage(int intakeVoltage) { this->intakeVoltage = intakeV
 
 int Scorer::getIntakeVoltage() { return intakeVoltage; }
 
+void Scorer::setAutoIntake(bool autoIntake) { this->autoIntake = autoIntake; }
+
+bool Scorer::getAutoIntake() { return autoIntake; }
+
+void Scorer::setAutoOuttake(bool autoOuttake) { this->autoOuttake = autoOuttake; }
+
+bool Scorer::getAutoOuttake() { return autoOuttake; }
+
 /*
 OVERRIDES
 */
@@ -189,8 +209,13 @@ void Scorer::runTask() {
       uint32_t last = pros::c::millis();
       while (true) {
         if (taskEnabled) {
+          if (getArmAutomaticControlEnabled()) {
+            moveArmToPosition();
+          } else {
+            moveArmWithVoltage(getScorerVoltage());
+          }
+
           moveIntake();
-          moveArmToPosition();
         }
 
         pros::c::task_delay_until(&last, 10);

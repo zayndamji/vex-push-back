@@ -108,16 +108,15 @@ void autonomous() {
   chassis.setMovementsEnabled(true);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
+  scorer.setArmAutomaticControlEnabled(true);
   scorer.setScorerVoltage(127);
   scorer.setIntakeVoltage(127);
-
-  scorer.setArmAutomaticControlEnabled(true);
   scorer.setTaskEnabled(true);
-
   scorer.setArmTargetPosition(DOWN);
   scorer.setArmTargetGoal(LONG_GOAL);
-
   scorer.setHoodOverrideEnabled(false);
+  scorer.setAutoIntake(true);
+  scorer.setAutoOuttake(true);
 
   // testing curve
   // chassis.moveToPoint(-12, 24, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -259,15 +258,14 @@ void opcontrol() {
   chassis.setMovementsEnabled(false);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
+  scorer.setArmAutomaticControlEnabled(true);
   scorer.setScorerVoltage(127);
   scorer.setIntakeVoltage(127);
-
-  scorer.setArmAutomaticControlEnabled(true);
   scorer.setTaskEnabled(false);
-
   scorer.setArmTargetPosition(DOWN);
-
   scorer.setHoodOverrideEnabled(false);
+  scorer.setAutoIntake(false);
+  scorer.setAutoOuttake(true);
 
   // leftDistanceOdometry.setEnabled(true);
   // rightDistanceOdometry.setEnabled(true);
@@ -312,7 +310,12 @@ void opcontrol() {
       } else {
         scorer.setScorerVoltage(127);
       }
+
       scorer.moveArmWithVoltage(scorer.getScorerVoltage());
+
+      if (scorer.getArmActualRotation() > armTargetPositions[INTAKE_STOP]) {
+        scorer.setIntakeDirection(OUTTAKE);
+      }
     }
 
     else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
@@ -327,7 +330,12 @@ void opcontrol() {
       } else {
         scorer.setScorerVoltage(60);
       }
+
       scorer.moveArmWithVoltage(scorer.getScorerVoltage());
+
+      if (scorer.getArmActualRotation() > armTargetPositions[INTAKE_STOP]) {
+        scorer.setIntakeDirection(OUTTAKE);
+      }
     }
 
     else if (!controller.get_digital(pros::E_CONTROLLER_DIGITAL_X)) {
@@ -348,13 +356,13 @@ void opcontrol() {
     }
 
     if (!scorer.getTaskEnabled()) {
-      scorer.moveIntake();
-
       if (scorer.getArmAutomaticControlEnabled()) {
         scorer.moveArmToPosition();
       } else {
         scorer.moveArmWithVoltage(scorer.getScorerVoltage());
       }
+
+      scorer.moveIntake();
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {

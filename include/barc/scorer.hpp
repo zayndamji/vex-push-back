@@ -9,7 +9,7 @@ extern std::vector<float> armTargetPositions;
 namespace barc {
 
 enum ArmTargetGoal { LONG_GOAL = 0, MIDDLE_GOAL };
-enum ArmTargetPosition { DOWN = 0, ABOVE_DOWN, HALF_LONG, HALF_MIDDLE, LONG, MIDDLE };
+enum ArmTargetPosition { DOWN = 0, ABOVE_DOWN, HALF_LONG, HALF_MIDDLE, LONG, MIDDLE, INTAKE_STOP };
 enum IntakeDirection { INTAKE = 0, OUTTAKE, OFF };
 
 class Scorer {
@@ -50,6 +50,12 @@ public:
   void setIntakeVoltage(int intakeVoltage);
   int getIntakeVoltage();
 
+  void setAutoIntake(bool autoIntake);
+  bool getAutoIntake();
+
+  void setAutoOuttake(bool autoOuttake);
+  bool getAutoOuttake();
+
   // overrides
 
   void setHoodOverrideEnabled(bool hoodOverrideEnabled);
@@ -76,6 +82,8 @@ private:
   volatile IntakeDirection intakeDirection = OFF;
   volatile int scorerVoltage = 127;
   volatile int intakeVoltage = 127;
+  volatile bool autoIntake = false;
+  volatile bool autoOuttake = true;
 
   // overrides
   volatile bool hoodOverrideEnabled = false;
