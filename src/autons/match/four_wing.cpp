@@ -63,6 +63,8 @@ void auton::four_wing() {
     if (side == LEFT) {
       chassis.turnToHeading(210, {.voltMin = 40, .exitRange = 5}).waitUntilDone();
       scorer.setArmTargetPosition(DOWN); // just in case
+      scorer.setAutoIntake(false);
+      scorer.setAutoOuttake(false);
       scorer.setIntakeDirection(OUTTAKE);
       scorer.setIntakeVoltage(127);
       chassis.move(40);
@@ -75,6 +77,8 @@ void auton::four_wing() {
     } else {
       chassis.turnToHeading(210, {.voltMin = 40, .exitRange = 5}).waitUntilDone();
       scorer.setArmTargetPosition(DOWN); // just in case
+      scorer.setAutoIntake(false);
+      scorer.setAutoOuttake(false);
       scorer.setIntakeDirection(OUTTAKE);
       scorer.setIntakeVoltage(127);
       chassis.move(40);

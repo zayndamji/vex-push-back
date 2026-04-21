@@ -148,6 +148,8 @@ void auton::four_three() {
     if (wingConfig == ENABLED) {
       chassis.moveToPoint(-30, 36.75, {.voltMax = 100, .voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
       scorer.setHoodOverrideEnabled(false);
+      scorer.setAutoIntake(false);
+      scorer.setAutoOuttake(false);
       scorer.setIntakeDirection(OUTTAKE);
       chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
       wingPiston.setValue(false);

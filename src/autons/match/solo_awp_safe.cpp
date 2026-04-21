@@ -70,6 +70,8 @@ void auton::solo_awp_safe() {
     chassis.moveToPoint(-13, 14.5, {.voltMin = 20, .exitRange = 3}).waitUntilDone();
     chassis.move(20);
     pros::delay(200);
+    scorer.setAutoIntake(false);
+    scorer.setAutoOuttake(false);
     scorer.setIntakeVoltage(60);
     scorer.setIntakeDirection(OUTTAKE);
     pros::delay(100);
@@ -79,6 +81,8 @@ void auton::solo_awp_safe() {
 
     // drive to 3-block cluster
     chassis.moveDistance(-8, {.forwards = false, .voltMin = 15, .exitRange = 2}).waitUntilDone();
+    scorer.setAutoIntake(true);
+    scorer.setAutoOuttake(true);
     chassis.turnToPoint(-22.25, -25, {.exitRange = 2}).waitUntilDone();
     scorer.setIntakeVoltage(127);
     scorer.setIntakeDirection(INTAKE);
@@ -171,6 +175,8 @@ void auton::solo_awp_safe() {
       chassis.moveToPoint(-15, -12.5, {.voltMin = 40, .exitRange = 3}).waitUntilDone();
       chassis.move(20);
       pros::delay(200);
+      scorer.setAutoIntake(false);
+      scorer.setAutoOuttake(false);
       scorer.setIntakeVoltage(60);
       scorer.setIntakeDirection(OUTTAKE);
       chassis.moveDistance(-2, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -208,6 +214,8 @@ void auton::solo_awp_safe() {
       chassis.moveToPoint(-13, -13, {.voltMin = 40, .exitRange = 3}).waitUntilDone();
       chassis.move(20);
       pros::delay(200);
+      scorer.setAutoIntake(false);
+      scorer.setAutoOuttake(false);
       scorer.setIntakeVoltage(60);
       scorer.setIntakeDirection(OUTTAKE);
       chassis.moveDistance(-2, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();

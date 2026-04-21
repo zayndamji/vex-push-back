@@ -83,6 +83,8 @@ void auton::six_wing() {
       chassis.turnToHeading(210, {.voltMin = 40, .exitRange = 5}).waitUntilDone();
       scorer.setArmTargetPosition(DOWN); // just in case
       scorer.setIntakeVoltage(127);
+      scorer.setAutoIntake(false);
+      scorer.setAutoOuttake(false);
       scorer.setIntakeDirection(OUTTAKE);
       chassis.move(40);
       pros::delay(150);
@@ -95,6 +97,8 @@ void auton::six_wing() {
       chassis.turnToHeading(210, {.voltMin = 40, .exitRange = 5}).waitUntilDone();
       scorer.setArmTargetPosition(DOWN); // just in case
       scorer.setIntakeVoltage(127);
+      scorer.setAutoIntake(false);
+      scorer.setAutoOuttake(false);
       scorer.setIntakeDirection(OUTTAKE);
       chassis.move(40);
       pros::delay(125);

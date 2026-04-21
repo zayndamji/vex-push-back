@@ -107,6 +107,8 @@ void auton::six_three() {
     chassis.moveToPoint(-12.25, 14, {.voltMin = 40, .exitRange = 3}).waitUntilDone();
     chassis.move(20);
     pros::delay(200);
+    scorer.setAutoIntake(false);
+    scorer.setAutoOuttake(false);
     scorer.setIntakeDirection(OUTTAKE);
     scorer.setIntakeVoltage(60);
     chassis.moveDistance(-2, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -168,6 +170,8 @@ void auton::six_three() {
       scorer.setHoodOverrideEnabled(false);
       chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1, .timeout = 1000}).waitUntilDone();
       scorer.setArmTargetPosition(DOWN); // just in case
+      scorer.setAutoIntake(false);
+      scorer.setAutoOuttake(false);
       scorer.setIntakeDirection(OUTTAKE);
       scorer.setIntakeVoltage(127);
       wingPiston.setValue(false);
@@ -191,6 +195,8 @@ void auton::six_three() {
       chassis.moveDistance(6, {.voltMin = 20, .exitRange = 2}).waitUntilDone();
       scorer.setHoodOverrideEnabled(false);
       scorer.setArmTargetPosition(DOWN); // just in case
+      scorer.setAutoIntake(false);
+      scorer.setAutoOuttake(false);
       scorer.setIntakeDirection(OUTTAKE);
       scorer.setIntakeVoltage(127);
 
