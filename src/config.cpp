@@ -29,9 +29,12 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 #define LEFT_MOTOR_PORT_F -13
 #define LEFT_MOTOR_PORT_M -12
 #define LEFT_MOTOR_PORT_B -11
-#define LEFT_MOTOR_PORT_5W 14
 
-pros::MotorGroup leftMotors{{LEFT_MOTOR_PORT_F, LEFT_MOTOR_PORT_M, LEFT_MOTOR_PORT_B, LEFT_MOTOR_PORT_5W},
+pros::MotorGroup leftMotors{{
+                                LEFT_MOTOR_PORT_F,
+                                LEFT_MOTOR_PORT_M,
+                                LEFT_MOTOR_PORT_B,
+                            },
                             pros::MotorGears::blue,
                             pros::MotorUnits::degrees};
 
@@ -40,9 +43,12 @@ pros::MotorGroup leftMotors{{LEFT_MOTOR_PORT_F, LEFT_MOTOR_PORT_M, LEFT_MOTOR_PO
 #define RIGHT_MOTOR_PORT_F 20
 #define RIGHT_MOTOR_PORT_M 19
 #define RIGHT_MOTOR_PORT_B 18
-#define RIGHT_MOTOR_PORT_5W -17
 
-pros::MotorGroup rightMotors{{RIGHT_MOTOR_PORT_F, RIGHT_MOTOR_PORT_M, RIGHT_MOTOR_PORT_B, RIGHT_MOTOR_PORT_5W},
+pros::MotorGroup rightMotors{{
+                                 RIGHT_MOTOR_PORT_F,
+                                 RIGHT_MOTOR_PORT_M,
+                                 RIGHT_MOTOR_PORT_B,
+                             },
                              pros::MotorGears::blue,
                              pros::MotorUnits::degrees};
 
