@@ -39,15 +39,15 @@ void auton::six_three() {
 
   // drive to blocks under goal
   if (side == RIGHT) {
-    chassis.moveToPoint(-15, 26, {.voltMax = 100, .voltMin = 20, .exitRange = 2}).waitUntilDone();
-    chassis.turnToPoint(-8, 41, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-8, 41, {.voltMax = 60, .voltMin = 20, .exitRange = 7}).waitUntilDone();
-    chassis.moveToPoint(-8, 41, {.voltMax = 20, .voltMin = 10, .exitRange = 1});
+    chassis.moveToPoint(-15.5, 26, {.voltMax = 100, .voltMin = 20, .exitRange = 2}).waitUntilDone();
+    chassis.turnToPoint(-10, 41.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-10, 41.5, {.voltMax = 60, .voltMin = 20, .exitRange = 7}).waitUntilDone();
+    chassis.moveToPoint(-10, 41.5, {.voltMax = 20, .voltMin = 10, .exitRange = 1});
   } else {
     chassis.moveToPoint(-15, 26, {.voltMax = 100, .voltMin = 20, .exitRange = 2}).waitUntilDone();
-    chassis.turnToPoint(-9.75, 40.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-9.75, 40.5, {.voltMax = 60, .voltMin = 20, .exitRange = 7}).waitUntilDone();
-    chassis.moveToPoint(-9.75, 40.5, {.voltMax = 20, .voltMin = 10, .exitRange = 1});
+    chassis.turnToPoint(-10, 40.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-10, 40.5, {.voltMax = 60, .voltMin = 20, .exitRange = 7}).waitUntilDone();
+    chassis.moveToPoint(-10, 40.5, {.voltMax = 20, .voltMin = 10, .exitRange = 1});
   }
   chassis.waitUntilDistance(3);
   loaderPiston.setValue(true);
@@ -76,16 +76,19 @@ void auton::six_three() {
   pros::delay(100);
   chassis.move(-20);
   pros::delay(100);
-  scorer.score(80);
-  pros::delay(700);
+  chassis.move(0);
+  scorer.score(127);
+  pros::delay(150);
+  scorer.score(90);
+  pros::delay(550);
 
   // drive to loader
   scorer.setArmTargetPosition(DOWN); // just in case
   loaderPiston.setValue(true);
   if (side == LEFT) {
-    chassis.moveToPoint(-55, 48.75, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-55, 48.75, {.voltMax = 80, .voltMin = 40, .exitRange = 1}).waitUntilDone();
   } else {
-    chassis.moveToPoint(-55, 48, {.voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-55, 48, {.voltMax = 80, .voltMin = 40, .exitRange = 1}).waitUntilDone();
   }
 
   // intake from loader
@@ -108,17 +111,19 @@ void auton::six_three() {
     loaderPiston.setValue(false);
 
     // score into low goal
-    chassis.turnToPoint(-13, 14.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-    chassis.moveToPoint(-13, 14.5, {.voltMin = 20, .exitRange = 3}).waitUntilDone();
+    chassis.turnToPoint(-13, 15.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-13, 15.5, {.voltMin = 20, .exitRange = 3}).waitUntilDone();
     chassis.move(20);
-    pros::delay(200);
+    pros::delay(400);
     scorer.setAutoOuttake(false);
     scorer.setAutoIntake(false);
-    scorer.setIntakeVoltage(45);
-    scorer.setIntakeDirection(OUTTAKE);
-    pros::delay(300);
     chassis.move(-10);
-    pros::delay(800);
+    pros::delay(150);
+    scorer.setIntakeVoltage(40);
+    scorer.setIntakeDirection(OUTTAKE);
+    pros::delay(700);
+    chassis.move(0);
+    pros::delay(250);
 
     if (wingConfig == ENABLED) {
       chassis.moveToPoint(-34, 37, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
