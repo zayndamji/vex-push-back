@@ -14,13 +14,13 @@
 AllianceColor color = barc::RED;
 
 // side of field to run auton (can be changed on brain)
-AutonSide side = barc::RIGHT;
+AutonSide side = barc::LEFT;
 
 // wing configuration (can be changed on brain)
 WingConfiguration wingConfig = barc::DISABLED;
 
 // auton program to run by default (can be changed on brain)
-AutonType autonType = barc::SIX_THREE;
+AutonType autonType = barc::SOLO_AWP_SAFE;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
