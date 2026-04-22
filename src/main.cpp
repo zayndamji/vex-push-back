@@ -291,6 +291,9 @@ void opcontrol() {
       scorer.setArmAutomaticControlEnabled(true);
       scorer.setArmHalfScoreEnabled(true);
 
+      scorer.setAutoIntake(true);
+      scorer.setAutoOuttake(true);
+
       if (scorer.getArmTargetGoal() == LONG_GOAL) {
         scorer.score(127);
       } else {
@@ -347,6 +350,8 @@ void opcontrol() {
       scorer.setScorerVoltage(127);
       scorer.setArmAutomaticControlEnabled(true);
       scorer.setArmHalfScoreEnabled(false);
+      scorer.setAutoIntake(false);
+      scorer.setAutoOuttake(true);
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
