@@ -317,7 +317,7 @@ void opcontrol() {
                                          // essentially readies the arm to go down when R1 is released
 
       if (autonType == SKILLS) {
-        scorer.setScorerVoltage(110);
+        scorer.setScorerVoltage(75);
       } else {
         scorer.setScorerVoltage(127);
       }
@@ -335,7 +335,7 @@ void opcontrol() {
                                          // essentially readies the arm to go down when R1 is released
 
       if (autonType == SKILLS) {
-        scorer.setScorerVoltage(85);
+        scorer.setScorerVoltage(40);
       } else {
         scorer.setScorerVoltage(60);
       }
