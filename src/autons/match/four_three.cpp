@@ -62,13 +62,15 @@ void auton::four_three() {
   pros::delay(300);
   chassis.move(-15);
   pros::delay(150);
-  scorer.score(85);
-  pros::delay(600);
+  scorer.score(127);
+  pros::delay(100);
+  scorer.score(90);
+  pros::delay(550);
   loaderPiston.setValue(false);
 
   if (side == RIGHT) {
     // intake 3-block cluster
-    chassis.turnToPoint(-23.5, 24, {.exitRange = 3, .timeout = 800}).waitUntilDone();
+    chassis.turnToPoint(-23.5, 24, {.voltMin = 20, .exitRange = 3, .timeout = 800}).waitUntilDone();
     scorer.setIntakeDirection(INTAKE);
     chassis.moveToPoint(-23.5, 24, {.voltMax = 90, .voltMin = 40, .exitRange = 12}).waitUntilDone();
     loaderPiston.setValue(true);
@@ -120,7 +122,7 @@ void auton::four_three() {
     chassis.move(0);
   } else {
     // intake 3-block cluster
-    chassis.turnToPoint(-23.75, 21, {.voltMin = 20, .exitRange = 5}).waitUntilDone();
+    chassis.turnToPoint(-23.75, 21, {.voltMin = 20, .exitRange = 3, .timeout = 800}).waitUntilDone();
     scorer.setIntakeDirection(INTAKE);
     scorer.setIntakeVoltage(127);
     chassis.moveToPoint(-23.75, 21, {.voltMax = 70, .voltMin = 30, .exitRange = 12}).waitUntilDone();
