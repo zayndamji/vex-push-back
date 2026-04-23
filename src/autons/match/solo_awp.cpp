@@ -60,7 +60,7 @@ void auton::solo_awp() {
   pros::delay(400);
 
   // intake 3-block cluster
-  chassis.turnToPoint(-23.75, -23, {.exitRange = 3, .timeout = 1000}).waitUntilDone();
+  chassis.turnToPoint(-23.75, -23, {.voltMin = 20, .exitRange = 3, .timeout = 800}).waitUntilDone();
   scorer.setIntakeDirection(INTAKE);
   scorer.setIntakeVoltage(127);
   chassis.moveToPoint(-23.75, -23, {.voltMax = 110, .voltMin = 65, .exitRange = 11.5}).waitUntilDone();
