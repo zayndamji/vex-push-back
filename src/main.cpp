@@ -108,15 +108,17 @@ void autonomous() {
   chassis.setMovementsEnabled(true);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
 
-  scorer.setArmAutomaticControlEnabled(true);
   scorer.setScorerVoltage(127);
   scorer.setIntakeVoltage(127);
+
+  scorer.setArmAutomaticControlEnabled(true);
   scorer.setTaskEnabled(true);
+
   scorer.setArmTargetPosition(DOWN);
   scorer.setArmTargetGoal(LONG_GOAL);
+
   scorer.setHoodOverrideEnabled(false);
-  scorer.setAutoIntake(true);
-  scorer.setAutoOuttake(true);
+  scorer.setArmPositionHoldEnabled(false);
 
   // testing curve
   // chassis.moveToPoint(-12, 24, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -258,14 +260,16 @@ void opcontrol() {
   chassis.setMovementsEnabled(false);
   chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
 
-  scorer.setArmAutomaticControlEnabled(true);
   scorer.setScorerVoltage(127);
   scorer.setIntakeVoltage(127);
+
+  scorer.setArmAutomaticControlEnabled(true);
   scorer.setTaskEnabled(false);
+
   scorer.setArmTargetPosition(DOWN);
+
   scorer.setHoodOverrideEnabled(false);
-  scorer.setAutoIntake(false);
-  scorer.setAutoOuttake(true);
+  scorer.setArmPositionHoldEnabled(false);
 
   // leftDistanceOdometry.setEnabled(true);
   // rightDistanceOdometry.setEnabled(true);
@@ -275,25 +279,26 @@ void opcontrol() {
 
   uint32_t last = pros::c::millis();
   while (true) {
-    if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-      scorer.setIntakeVoltage(127);
-      scorer.setIntakeDirection(INTAKE);
-    } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-      scorer.setIntakeVoltage(127);
-      scorer.setIntakeDirection(OUTTAKE);
-    } else {
-      scorer.setIntakeVoltage(127);
-      scorer.setIntakeDirection(OFF);
+    if (!scorer.getPTOEnabled()) {
+      if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+        scorer.setIntakeVoltage(127);
+        scorer.setIntakeDirection(INTAKE);
+      } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
+        scorer.setIntakeVoltage(127);
+        scorer.setIntakeDirection(OUTTAKE);
+      } else {
+        scorer.setIntakeVoltage(127);
+        scorer.setIntakeDirection(OFF);
+      }
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
+      scorer.setPTOEnabled(true);
+
       hoodPiston.setValue(true);
       scorer.setArmAutomaticControlEnabled(true);
       scorer.setArmHalfScoreEnabled(true);
-
-      scorer.setAutoIntake(true);
-      scorer.setAutoOuttake(true);
-
+      scorer.setArmPositionHoldEnabled(false);
       if (scorer.getArmTargetGoal() == LONG_GOAL) {
         scorer.score(127);
       } else {
@@ -302,9 +307,12 @@ void opcontrol() {
     }
 
     else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+      scorer.setPTOEnabled(true);
+
       hoodPiston.setValue(true);
       scorer.setArmAutomaticControlEnabled(false);
       scorer.setArmHalfScoreEnabled(false);
+      scorer.setArmPositionHoldEnabled(false);
       scorer.setArmTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
                                          // essentially readies the arm to go down when R1 is released
 
@@ -313,20 +321,16 @@ void opcontrol() {
       } else {
         scorer.setScorerVoltage(127);
       }
-
       scorer.moveArmWithVoltage(scorer.getScorerVoltage());
-
-      if (scorer.getArmActualRotation() > armTargetPositions[INTAKE_STOP]) {
-        scorer.setIntakeDirection(OUTTAKE);
-      } else {
-        scorer.setIntakeDirection(INTAKE);
-      }
     }
 
     else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+      scorer.setPTOEnabled(true);
+
       hoodPiston.setValue(true);
       scorer.setArmAutomaticControlEnabled(false);
       scorer.setArmHalfScoreEnabled(false);
+      scorer.setArmPositionHoldEnabled(false);
       scorer.setArmTargetPosition(DOWN); // this doesn't actually do anything until the user STOPS pressing R1, but it
                                          // essentially readies the arm to go down when R1 is released
 
@@ -335,14 +339,7 @@ void opcontrol() {
       } else {
         scorer.setScorerVoltage(60);
       }
-
       scorer.moveArmWithVoltage(scorer.getScorerVoltage());
-
-      if (scorer.getArmActualRotation() > armTargetPositions[INTAKE_STOP]) {
-        scorer.setIntakeDirection(OUTTAKE);
-      } else {
-        scorer.setIntakeDirection(INTAKE);
-      }
     }
 
     else if (!controller.get_digital(pros::E_CONTROLLER_DIGITAL_X)) {
@@ -350,8 +347,7 @@ void opcontrol() {
       scorer.setScorerVoltage(127);
       scorer.setArmAutomaticControlEnabled(true);
       scorer.setArmHalfScoreEnabled(false);
-      scorer.setAutoIntake(false);
-      scorer.setAutoOuttake(true);
+      scorer.setArmPositionHoldEnabled(false);
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
@@ -365,13 +361,15 @@ void opcontrol() {
     }
 
     if (!scorer.getTaskEnabled()) {
-      if (scorer.getArmAutomaticControlEnabled()) {
-        scorer.moveArmToPosition();
+      if (!scorer.getPTOEnabled()) {
+        scorer.moveIntake();
       } else {
-        scorer.moveArmWithVoltage(scorer.getScorerVoltage());
+        if (scorer.getArmAutomaticControlEnabled()) {
+          scorer.moveArmToPosition();
+        } else {
+          scorer.moveArmWithVoltage(scorer.getScorerVoltage());
+        }
       }
-
-      scorer.moveIntake();
     }
 
     if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {

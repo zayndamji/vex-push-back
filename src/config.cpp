@@ -17,7 +17,7 @@ AllianceColor color = barc::RED;
 AutonSide side = barc::LEFT;
 
 // wing configuration (can be changed on brain)
-WingConfiguration wingConfig = barc::DISABLED;
+WingConfiguration wingConfig = barc::ENABLED;
 
 // auton program to run by default (can be changed on brain)
 AutonType autonType = barc::SOLO_AWP_SAFE;
@@ -26,59 +26,52 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
 // left side of drivetrain motors (negative means reversed)
 
-#define LEFT_MOTOR_PORT_F -7
-#define LEFT_MOTOR_PORT_M -5
-#define LEFT_MOTOR_PORT_B -6
+#define LEFT_MOTOR_PORT_F -13
+#define LEFT_MOTOR_PORT_M -12
+#define LEFT_MOTOR_PORT_B -11
+#define LEFT_MOTOR_PORT_5W 14
 
-pros::MotorGroup leftMotors{{
-                                LEFT_MOTOR_PORT_F,
-                                LEFT_MOTOR_PORT_M,
-                                LEFT_MOTOR_PORT_B,
-                            },
+pros::MotorGroup leftMotors{{LEFT_MOTOR_PORT_F, LEFT_MOTOR_PORT_M, LEFT_MOTOR_PORT_B, LEFT_MOTOR_PORT_5W},
                             pros::MotorGears::blue,
                             pros::MotorUnits::degrees};
 
 // right side of drivetrain motors
 
-#define RIGHT_MOTOR_PORT_F 1
-#define RIGHT_MOTOR_PORT_M 2
+#define RIGHT_MOTOR_PORT_F 20
+#define RIGHT_MOTOR_PORT_M 19
 #define RIGHT_MOTOR_PORT_B 18
+#define RIGHT_MOTOR_PORT_5W -17
 
-pros::MotorGroup rightMotors{{
-                                 RIGHT_MOTOR_PORT_F,
-                                 RIGHT_MOTOR_PORT_M,
-                                 RIGHT_MOTOR_PORT_B,
-                             },
+pros::MotorGroup rightMotors{{RIGHT_MOTOR_PORT_F, RIGHT_MOTOR_PORT_M, RIGHT_MOTOR_PORT_B, RIGHT_MOTOR_PORT_5W},
                              pros::MotorGears::blue,
                              pros::MotorUnits::degrees};
 
 // vertical odometry wheel port, diameter, and distance
 
-#define VERTICAL_PORT 4
+#define VERTICAL_PORT -15
 #define VERTICAL_WHEEL_DIAMETER 2
-#define VERTICAL_DISTANCE -0.375
+#define VERTICAL_DISTANCE -0.5
 
 pros::Rotation vertical{VERTICAL_PORT};
 TrackingWheel verticalWheel{&vertical, VERTICAL_WHEEL_DIAMETER, VERTICAL_DISTANCE};
 
 // horizontal odometry wheel port, diameter, and distance
 
-#define HORIZONTAL_PORT -3
+#define HORIZONTAL_PORT 16
 #define HORIZONTAL_WHEEL_DIAMETER 2
-#define HORIZONTAL_DISTANCE -2.375
+#define HORIZONTAL_DISTANCE -2
 
 pros::Rotation horizontal{HORIZONTAL_PORT};
 TrackingWheel horizontalWheel{&horizontal, HORIZONTAL_WHEEL_DIAMETER, HORIZONTAL_DISTANCE};
 
 // inertial sensor (IMU_SCALE is how much the imu reports when the robot spins 360 deg)
 
-#define IMU_PORT 20
+#define IMU_PORT 3
 // #define IMU_SCALE 359.802 // v1
 // #define IMU_SCALE 360.398 // v2
 // #define IMU_SCALE 360.29288 // v3
-// #define IMU_SCALE 359.4386 // v4
-#define IMU_SCALE 360.0
-// testing
+#define IMU_SCALE 359.4386 // v4
+// #define IMU_SCALE 360.0   // testing
 
 Inertial imu{IMU_PORT, IMU_SCALE};
 
@@ -164,31 +157,30 @@ Chassis chassis{
     swingSmallExit,
     slew};
 
-#define INTAKE_MOTOR_L -12
-#define INTAKE_MOTOR_R 11
-#define ARM_MOTOR 17
-#define ARM_ROTATION -19
+#define SCORER_MOTOR -5
+#define ARM_ROTATION -7
+#define PTO_PISTON_PORT 'G'
 
-pros::MotorGroup intakeMotors{{INTAKE_MOTOR_L, INTAKE_MOTOR_R}, pros::MotorGears::green, pros::MotorUnits::degrees};
-pros::Motor armMotor{ARM_MOTOR, pros::MotorGears::red, pros::MotorUnits::degrees};
+pros::Motor scorerMotor{SCORER_MOTOR, pros::MotorGears::red, pros::MotorUnits::degrees};
 pros::Rotation armRotation{ARM_ROTATION};
+Piston ptoPiston{{PTO_PISTON_PORT}};
 
-Scorer scorer{intakeMotors, armMotor, armRotation};
+Scorer scorer{scorerMotor, armRotation, ptoPiston};
 
-#define SCORING_PISTON_PORT 'D'
+#define SCORING_PISTON_PORT 'A'
 
 Piston scoringPiston{{SCORING_PISTON_PORT}};
 
-#define LOADER_PISTON_PORT 'A'
+#define LOADER_PISTON_PORT 'H'
 
 Piston loaderPiston{{LOADER_PISTON_PORT}};
 
 #define WING_PISTON_PORT_1 'E'
-#define WING_PISTON_PORT_2 'B'
+#define WING_PISTON_PORT_2 'F'
 
 Piston wingPiston{{WING_PISTON_PORT_1, WING_PISTON_PORT_2}};
 
-#define HOOD_PISTON_PORT 'C'
+#define HOOD_PISTON_PORT 'B'
 
 Piston hoodPiston{{HOOD_PISTON_PORT}};
 

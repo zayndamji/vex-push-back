@@ -8,22 +8,19 @@ using namespace barc;
 
 void auton::four_wing() {
   if (side == LEFT) {
-    chassis.getOdometry().setPose({-48 - 7.00f + chassis.getOdometry().getPose().y,
-                                   24 - 6.25f - chassis.getOdometry().getPose().x,
+    chassis.getOdometry().setPose({-48 - 7.25f + chassis.getOdometry().getPose().y,
+                                   24 - 6.375f - chassis.getOdometry().getPose().x,
                                    90 + chassis.getOdometry().getPose().theta},
                                   false);
   } else {
-    chassis.getOdometry().setPose({-48 - 7.00f + chassis.getOdometry().getPose().y,
-                                   -24 + 6.25f - chassis.getOdometry().getPose().x,
+    chassis.getOdometry().setPose({-48 - 7.25f + chassis.getOdometry().getPose().y,
+                                   -24 + 6.375f - chassis.getOdometry().getPose().x,
                                    90 + chassis.getOdometry().getPose().theta},
                                   false);
   }
 
-  // wing up
-  wingPiston.setValue(true);
   scorer.setArmTargetGoal(LONG_GOAL);
-  scorer.setAutoIntake(true);
-  scorer.setAutoOuttake(true);
+  wingPiston.setValue(true);
 
   // intake 3-block cluster
   scorer.setIntakeDirection(INTAKE);
@@ -62,11 +59,6 @@ void auton::four_wing() {
     // get ready to wing
     if (side == LEFT) {
       chassis.turnToHeading(210, {.voltMin = 40, .exitRange = 5}).waitUntilDone();
-      scorer.setArmTargetPosition(DOWN); // just in case
-      scorer.setAutoIntake(false);
-      scorer.setAutoOuttake(false);
-      scorer.setIntakeDirection(OUTTAKE);
-      scorer.setIntakeVoltage(127);
       chassis.move(40);
       pros::delay(150);
       chassis.move(0);
@@ -76,11 +68,6 @@ void auton::four_wing() {
       chassis.moveDistance(-10, {.forwards = false, .voltMin = 70, .exitRange = 4}).waitUntilDone();
     } else {
       chassis.turnToHeading(210, {.voltMin = 40, .exitRange = 5}).waitUntilDone();
-      scorer.setArmTargetPosition(DOWN); // just in case
-      scorer.setAutoIntake(false);
-      scorer.setAutoOuttake(false);
-      scorer.setIntakeDirection(OUTTAKE);
-      scorer.setIntakeVoltage(127);
       chassis.move(40);
       pros::delay(125);
       chassis.move(0);
