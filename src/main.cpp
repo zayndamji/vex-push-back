@@ -18,7 +18,7 @@ Stopwatch overallStopwatch{"general"};
  * to keep execution time for this mode under a few seconds.
  */
 void initialize() {
-  currentLevel = barc::NOTHING;
+  currentLevel = barc::DEBUG;
 
   logMessage(INFO, "Initialize\n");
 
@@ -317,7 +317,7 @@ void opcontrol() {
                                          // essentially readies the arm to go down when R1 is released
 
       if (autonType == SKILLS) {
-        scorer.setScorerVoltage(60);
+        scorer.setScorerVoltage(110);
       } else {
         scorer.setScorerVoltage(127);
       }
@@ -335,7 +335,7 @@ void opcontrol() {
                                          // essentially readies the arm to go down when R1 is released
 
       if (autonType == SKILLS) {
-        scorer.setScorerVoltage(40);
+        scorer.setScorerVoltage(85);
       } else {
         scorer.setScorerVoltage(60);
       }
