@@ -43,7 +43,7 @@ void auton::four_three() {
   pros::delay(600);
   chassis.move(15);
   if (side == RIGHT) {
-    pros::delay(400);
+    pros::delay(450);
   } else {
     pros::delay(400);
   }
@@ -90,7 +90,7 @@ void auton::four_three() {
 
     if (wingConfig == ENABLED) {
       scorer.setIntakeDirection(OFF);
-      chassis.moveToPoint(-34, 35.5, {.forwards = false, .voltMax = 100, .voltMin = 10, .exitRange = 1})
+      chassis.moveToPoint(-33.75, 35.25, {.forwards = false, .voltMax = 100, .voltMin = 10, .exitRange = 1})
           .waitUntilDone();
       scorer.setIntakeDirection(INTAKE);
       scorer.setIntakeVoltage(127);

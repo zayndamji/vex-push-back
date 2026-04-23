@@ -111,7 +111,8 @@ void auton::six_three() {
     pros::delay(900);
 
     if (wingConfig == ENABLED) {
-      chassis.moveToPoint(-34, 37, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+      chassis.moveToPoint(-34, 35.75, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1})
+          .waitUntilDone();
       chassis.turnToHeading(270, {.exitRange = 1}).waitUntilDone();
       wingPiston.setValue(false);
 
