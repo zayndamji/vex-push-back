@@ -6,4 +6,4 @@
 
 using namespace barc;
 
-void auton::skills() { }
+void auton::skills() {}
