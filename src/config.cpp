@@ -20,7 +20,7 @@ AutonSide side = barc::RIGHT;
 WingConfiguration wingConfig = barc::ENABLED;
 
 // auton program to run by default (can be changed on brain)
-AutonType autonType = barc::FOUR_WING;
+AutonType autonType = barc::SEVEN_COUNTER;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
@@ -183,5 +183,3 @@ Piston wingPiston{{WING_PISTON_PORT_1, WING_PISTON_PORT_2}};
 #define HOOD_PISTON_PORT 'B'
 
 Piston hoodPiston{{HOOD_PISTON_PORT}};
-
-pros::Distance frontDistance{9};

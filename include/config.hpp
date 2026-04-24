@@ -37,5 +37,3 @@ extern barc::Piston scoringPiston;
 extern barc::Piston loaderPiston;
 extern barc::Piston wingPiston;
 extern barc::Piston hoodPiston;
-
-extern pros::Distance frontDistance;

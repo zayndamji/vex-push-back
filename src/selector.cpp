@@ -128,9 +128,6 @@ static void event_handler(lv_event_t *e) {
     case 14:
       autonType = SKILLS;
       break;
-    case 15:
-      distanceResetFront(chassis.getOdometry(), frontDistance);
-      break;
     }
 
     refresh_all_buttons();
@@ -201,8 +198,6 @@ void lvgl_screen_init() {
   create_button("4+3C", 75, 30, 245, 110);
 
   create_button("Skills", 250, 30, 5, 180);
-
-  create_button("F", 33, 30, 386, 185);
 
   stats_label = lv_label_create(lv_screen_active());
   lv_label_set_text(stats_label, "Position is loading...");
