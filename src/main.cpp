@@ -18,7 +18,7 @@ Stopwatch overallStopwatch{"general"};
  * to keep execution time for this mode under a few seconds.
  */
 void initialize() {
-  currentLevel = barc::NOTHING;
+  currentLevel = barc::DEBUG;
 
   logMessage(INFO, "Initialize\n");
 
@@ -99,6 +99,7 @@ void autonomous() {
         {barc::SOLO_AWP_SAFE, "Solo AWP Safe"},
         {barc::SIX_THREE, "6+3"},
         {barc::SEVEN_COUNTER, "7 Counter"},
+        {barc::FOUR_THREE_COUNTER, "4+3 Counter"},
         {barc::SKILLS, "Skills"},
     };
 
@@ -229,6 +230,8 @@ void autonomous() {
     auton::six_three();
   } else if (autonType == SEVEN_COUNTER) {
     auton::seven_counter();
+  } else if (autonType == FOUR_THREE_COUNTER) {
+    auton::four_three_counter();
   } else if (autonType == SKILLS) {
     auton::skills();
   }
