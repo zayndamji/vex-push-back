@@ -39,13 +39,19 @@ void auton::skills() {
   loaderPiston.setValue(true);
   scorer.setIntakeDirection(INTAKE);
   scorer.setIntakeVoltage(127);
-  pros::delay(200);
+  pros::delay(250);
 
   // intake blocks from loader
-  chassis.move(45);
+  chassis.move(50);
   pros::delay(700);
+  for (int i = 0; i < 2; i++) {
+    chassis.move(-30);
+    pros::delay(75);
+    chassis.move(40);
+    pros::delay(200);
+  }
   chassis.move(15);
-  pros::delay(1800);
+  pros::delay(1000);
 
   // get ready to go to other side
   chassis.moveDistance(-12, {.forwards = false, .voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -112,13 +118,19 @@ void auton::skills() {
   scorer.setIntakeDirection(INTAKE);
   chassis.turnToHeading(90).waitUntilDone();
   loaderPiston.setValue(true);
-  pros::delay(200);
+  pros::delay(250);
 
   // intake blocks from loader
   chassis.move(50);
   pros::delay(700);
+  for (int i = 0; i < 2; i++) {
+    chassis.move(-30);
+    pros::delay(75);
+    chassis.move(40);
+    pros::delay(200);
+  }
   chassis.move(15);
-  pros::delay(1800);
+  pros::delay(1000);
 
   // drive back to goal
   chassis.moveToPoint(36, 47.75, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -179,13 +191,19 @@ void auton::skills() {
   pros::delay(100);
   chassis.turnToHeading(90).waitUntilDone();
   loaderPiston.setValue(true);
-  pros::delay(200);
+  pros::delay(250);
 
   // intake blocks from loader
-  chassis.move(65);
+  chassis.move(50);
   pros::delay(700);
+  for (int i = 0; i < 2; i++) {
+    chassis.move(-30);
+    pros::delay(75);
+    chassis.move(40);
+    pros::delay(200);
+  }
   chassis.move(15);
-  pros::delay(1800);
+  pros::delay(1000);
 
   // get ready to go to other side
   chassis.moveDistance(-12, {.forwards = false, .voltMax = 50}).waitUntilDone();
@@ -252,13 +270,19 @@ void auton::skills() {
   chassis.moveToPoint(-47, -46.5, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
   chassis.turnToHeading(270).waitUntilDone();
   loaderPiston.setValue(true);
-  pros::delay(200);
+  pros::delay(250);
 
   // intake blocks from loader
-  chassis.move(65);
+  chassis.move(50);
   pros::delay(700);
+  for (int i = 0; i < 2; i++) {
+    chassis.move(-30);
+    pros::delay(75);
+    chassis.move(40);
+    pros::delay(200);
+  }
   chassis.move(15);
-  pros::delay(1800);
+  pros::delay(1000);
 
   // drive back to goal
   chassis.moveToPoint(-36, -47.5, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -315,39 +339,32 @@ void auton::skills() {
   chassis.move(0);
   scorer.score(127);
   pros::delay(200);
-  scorer.score(80);
-  pros::delay(1000);
+  scorer.score(75);
+  pros::delay(400);
+  scorer.score(60);
+  pros::delay(600);
 
   //
   // PART F: PARK
   //
 
   // go to park zone
-  chassis.moveToPoint(-53, 23, {.voltMax = 60, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  chassis.turnToHeading(270).waitUntilDone();
-
-  // move to park Y using distance sensor
-  diff = frontDistance.get_distance() - mmDistanceBeforePark;
-  while (diff > 5) {
-    if (fabs(diff) < 30) {
-      chassis.move(10);
-    } else {
-      chassis.move(35);
-    }
-    pros::delay(10);
-    diff = frontDistance.get_distance() - mmDistanceBeforePark;
-  }
-  chassis.move(0);
-
-  chassis.turnToHeading(190, {.voltMax = 60}).waitUntilDone();
-
-  loaderPiston.setValue(true);
-  pros::delay(500);
+  chassis.moveToPoint(-54, 21, {.voltMax = 60, .voltMin = 2.5, .exitRange = 1}).waitUntilDone();
+  pros::delay(100);
+  chassis
+      .swingToHeading(180, {.voltMax = 50,
+                            .voltMin = 5,
+                            .lockedSide = DriveSide::LEFT,
+                            .direction = AngularDirection::CCW_COUNTERCLOCKWISE,
+                            .timeout = 1250})
+      .waitUntilDone();
+  scorer.setIntakeDirection(OUTTAKE);
+  pros::delay(100);
 
   // park
-  scorer.setIntakeDirection(OUTTAKE);
-  chassis.move(90);
+  chassis.move(75);
   pros::delay(1000);
+  chassis.move(0);
 
   // move back slightly
   chassis.move(0);
