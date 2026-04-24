@@ -114,10 +114,10 @@ void auton::four_three_counter() {
 
     // drive to blocks under goal
     if (side == RIGHT) {
-      chassis.turnToPoint(-12, 41, {.voltMin = 15, .exitRange = 2}).waitUntilDone();
-      chassis.moveToPoint(-12, 41, {.voltMax = 80, .voltMin = 20, .exitRange = 7}).waitUntilDone();
+      chassis.turnToPoint(-11, 41.5, {.voltMin = 15, .exitRange = 2}).waitUntilDone();
+      chassis.moveToPoint(-11, 41.5, {.voltMax = 80, .voltMin = 20, .exitRange = 7}).waitUntilDone();
       loaderPiston.setValue(true);
-      chassis.moveToPoint(-12, 41, {.voltMax = 20, .voltMin = 10, .exitRange = 1, .timeout = 500}).waitUntilDone();
+      chassis.moveToPoint(-11, 41.5, {.voltMax = 20, .voltMin = 10, .exitRange = 1, .timeout = 500}).waitUntilDone();
     } else {
       chassis.turnToPoint(-12, 41, {.voltMin = 15, .exitRange = 2}).waitUntilDone();
       chassis.moveToPoint(-12, 41, {.voltMax = 80, .voltMin = 20, .exitRange = 7}).waitUntilDone();
@@ -156,17 +156,23 @@ void auton::four_three_counter() {
       loaderPiston.setValue(false);
 
       // score 4 blocks in middle goal
-      chassis.turnToPoint(-13.5, 12.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
-      chassis.moveToPoint(-13.5, 12.5, {.voltMin = 40, .exitRange = 3}).waitUntilDone();
+      chassis.turnToPoint(-13.5, 13.5, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+      chassis.moveToPoint(-13.5, 13.5, {.voltMin = 40, .exitRange = 3}).waitUntilDone();
       chassis.move(20);
       pros::delay(200);
       scorer.setIntakeVoltage(60);
       scorer.setIntakeDirection(OUTTAKE);
       chassis.moveDistance(-2, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-      scorer.setIntakeVoltage(85);
-      pros::delay(500);
+      scorer.setIntakeVoltage(70);
+      pros::delay(900);
     }
   }
 
+  // wait until almost end of auton
+  while ((overallStopwatch.get() / 1000.0) < 15) {
+    pros::delay(10);
+  }
+
+  scorer.setIntakeDirection(OFF);
   chassis.move(0);
 }

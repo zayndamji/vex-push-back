@@ -46,7 +46,7 @@ void auton::four_wing() {
   } else {
     chassis.move(-127, 0);
   }
-  pros::delay(325);
+  pros::delay(300);
   loaderPiston.setValue(false);
 
   // score
@@ -69,7 +69,7 @@ void auton::four_wing() {
     } else {
       chassis.turnToHeading(210, {.voltMin = 40, .exitRange = 5}).waitUntilDone();
       chassis.move(40);
-      pros::delay(125);
+      pros::delay(150);
       chassis.move(0);
       pros::delay(50);
       chassis.turnToHeading(270, {.forwards = false, .voltMin = 15, .exitRange = 4}).waitUntilDone();

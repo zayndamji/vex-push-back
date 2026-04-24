@@ -70,11 +70,11 @@ void auton::four_three() {
 
   if (side == RIGHT) {
     // intake 3-block cluster
-    chassis.turnToPoint(-23.5, 24, {.voltMin = 20, .exitRange = 3, .timeout = 800}).waitUntilDone();
+    chassis.turnToPoint(-24, 24, {.voltMin = 20, .exitRange = 3, .timeout = 800}).waitUntilDone();
     scorer.setIntakeDirection(INTAKE);
-    chassis.moveToPoint(-23.5, 24, {.voltMax = 90, .voltMin = 40, .exitRange = 12}).waitUntilDone();
+    chassis.moveToPoint(-24, 24, {.voltMax = 90, .voltMin = 40, .exitRange = 12}).waitUntilDone();
     loaderPiston.setValue(true);
-    chassis.moveToPoint(-23.5, 24, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+    chassis.moveToPoint(-24, 24, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     loaderPiston.setValue(false);
 
     // score into low goal
@@ -85,8 +85,8 @@ void auton::four_three() {
     scorer.setIntakeVoltage(60);
     scorer.setIntakeDirection(OUTTAKE);
     chassis.moveDistance(-2, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-    scorer.setIntakeVoltage(85);
-    pros::delay(800);
+    scorer.setIntakeVoltage(70);
+    pros::delay(900);
 
     if (wingConfig == ENABLED) {
       scorer.setIntakeDirection(OFF);
