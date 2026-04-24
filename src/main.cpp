@@ -98,6 +98,7 @@ void autonomous() {
         {barc::SOLO_AWP, "Solo AWP"},
         {barc::SOLO_AWP_SAFE, "Solo AWP Safe"},
         {barc::SIX_THREE, "6+3"},
+        {barc::SEVEN_COUNTER, "7 Counter"},
         {barc::SKILLS, "Skills"},
     };
 
@@ -226,6 +227,8 @@ void autonomous() {
     auton::solo_awp_safe();
   } else if (autonType == SIX_THREE) {
     auton::six_three();
+  } else if (autonType == SEVEN_COUNTER) {
+    auton::seven_counter();
   } else if (autonType == SKILLS) {
     auton::skills();
   }

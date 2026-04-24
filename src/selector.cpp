@@ -54,11 +54,14 @@ void refresh_all_buttons() {
   } else if (autonType == barc::SIX_THREE) {
     lv_style_set_border_color(button_map.at(11).style, lv_color_hex(0x39FF14));
     lv_style_set_text_color(button_map.at(11).style, lv_color_hex(0x39FF14));
+  } else if (autonType == barc::SEVEN_COUNTER) {
+    lv_style_set_border_color(button_map.at(12).style, lv_color_hex(0x39FF14));
+    lv_style_set_text_color(button_map.at(12).style, lv_color_hex(0x39FF14));
   }
 
   else if (autonType == barc::SKILLS) {
-    lv_style_set_border_color(button_map.at(12).style, lv_color_hex(0x39FF14));
-    lv_style_set_text_color(button_map.at(12).style, lv_color_hex(0x39FF14));
+    lv_style_set_border_color(button_map.at(13).style, lv_color_hex(0x39FF14));
+    lv_style_set_text_color(button_map.at(13).style, lv_color_hex(0x39FF14));
   }
 
   for (int i = 0; i < button_map.size(); i++) {
@@ -114,9 +117,12 @@ static void event_handler(lv_event_t *e) {
       autonType = SIX_THREE;
       break;
     case 12:
-      autonType = SKILLS;
+      autonType = SEVEN_COUNTER;
       break;
     case 13:
+      autonType = SKILLS;
+      break;
+    case 14:
       distanceResetFront(chassis.getOdometry(), frontDistance);
       break;
     }
@@ -185,6 +191,7 @@ void lvgl_screen_init() {
   create_button("AWP", 75, 30, 85, 145);
   create_button("AWPS", 75, 30, 165, 110);
   create_button("6+3", 75, 30, 165, 145);
+  create_button("7C", 75, 30, 245, 145);
 
   create_button("Skills", 250, 30, 5, 180);
 
