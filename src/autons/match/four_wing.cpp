@@ -33,9 +33,9 @@ void auton::four_wing() {
 
   // turn to goal
   if (side == LEFT) {
-    chassis.turnToPoint(-31, 48, {.forwards = false, .voltMin = 20, .exitRange = 2}).waitUntilDone();
+    chassis.turnToPoint(-29.75, 48, {.forwards = false, .voltMin = 20, .exitRange = 2}).waitUntilDone();
   } else {
-    chassis.turnToPoint(-31, 48, {.forwards = false, .voltMin = 20, .exitRange = 2}).waitUntilDone();
+    chassis.turnToPoint(-29.75, 48, {.forwards = false, .voltMin = 20, .exitRange = 2}).waitUntilDone();
   }
   // pros::delay(200);
   chassis.moveDistance(-12, {.forwards = false, .voltMin = 127, .exitRange = 2}).waitUntilDone();

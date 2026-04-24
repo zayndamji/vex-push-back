@@ -20,7 +20,7 @@ AutonSide side = barc::RIGHT;
 WingConfiguration wingConfig = barc::ENABLED;
 
 // auton program to run by default (can be changed on brain)
-AutonType autonType = barc::SEVEN_COUNTER;
+AutonType autonType = barc::FOUR_WING;
 
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
