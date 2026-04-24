@@ -18,7 +18,7 @@ void auton::skills() {
   Pose longGoalBottomRight = {21, -48};
   float distanceFromAlignerToCenter = 7.25;
   float mmDistanceBeforeTurnToGoal = 495.0;
-  float mmDistanceBeforeTurnToLoader = 620.0;
+  float mmDistanceBeforeTurnToLoader = 600.0;
   float mmDistanceBeforePark = 220.0;
 
   chassis.getOdometry().setPose({-48 - 7.25f + chassis.getOdometry().getPose().y,
@@ -51,7 +51,7 @@ void auton::skills() {
     pros::delay(200);
   }
   chassis.move(15);
-  pros::delay(1000);
+  pros::delay(1250);
 
   // get ready to go to other side
   chassis.moveDistance(-12, {.forwards = false, .voltMax = 50, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -130,7 +130,7 @@ void auton::skills() {
     pros::delay(200);
   }
   chassis.move(15);
-  pros::delay(1000);
+  pros::delay(1250);
 
   // drive back to goal
   chassis.moveToPoint(36, 47.75, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -203,7 +203,7 @@ void auton::skills() {
     pros::delay(200);
   }
   chassis.move(15);
-  pros::delay(1000);
+  pros::delay(1250);
 
   // get ready to go to other side
   chassis.moveDistance(-12, {.forwards = false, .voltMax = 50}).waitUntilDone();
@@ -282,7 +282,7 @@ void auton::skills() {
     pros::delay(200);
   }
   chassis.move(15);
-  pros::delay(1000);
+  pros::delay(1250);
 
   // drive back to goal
   chassis.moveToPoint(-36, -47.5, {.forwards = false, .voltMax = 80, .voltMin = 10, .exitRange = 1}).waitUntilDone();
@@ -313,7 +313,7 @@ void auton::skills() {
                                  curHeading},
                                 true);
   chassis.getOdometry().printPose(false);
-
+  /*
   //
   // PART E: MIDDLE GOAL
   //
@@ -343,11 +343,38 @@ void auton::skills() {
   pros::delay(400);
   scorer.score(60);
   pros::delay(600);
+  */
 
   //
   // PART F: PARK
   //
+  chassis.move(60);
+  pros::delay(250);
+  chassis.move(0);
+  scorer.setArmTargetGoal(barc::MIDDLE_GOAL);
+  chassis.turnToPoint(-63.75, -12, {.voltMax = 80, .voltMin = 2.5, .exitRange = 1}).waitUntilDone();
+  pros::delay(100);
+  chassis.moveToPoint(-63.75, -12, {.voltMax = 80, .voltMin = 2.5, .exitRange = 1}).waitUntilDone();
+  chassis
+      .swingToHeading(0, {.voltMax = 50,
+                          .voltMin = 5,
+                          .lockedSide = DriveSide::RIGHT,
+                          .direction = AngularDirection::CW_CLOCKWISE,
+                          .timeout = 750})
+      .waitUntilDone();
+  pros::delay(100);
 
+  // climb over park
+  chassis.move(-40);
+  pros::delay(100);
+  chassis.move(0);
+  scorer.setIntakeDirection(OUTTAKE);
+  pros::delay(100);
+  chassis.move(75);
+  pros::delay(1000);
+  chassis.move(0);
+
+  /*
   // go to park zone
   chassis.moveToPoint(-54, 21, {.voltMax = 60, .voltMin = 2.5, .exitRange = 1}).waitUntilDone();
   pros::delay(100);
@@ -375,5 +402,5 @@ void auton::skills() {
   // off
   loaderPiston.setValue(false);
   chassis.move(0);
-  scorer.setIntakeDirection(OFF);
+  scorer.setIntakeDirection(OFF);*/
 }
