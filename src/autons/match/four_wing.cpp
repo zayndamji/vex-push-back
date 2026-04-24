@@ -35,9 +35,9 @@ void auton::four_wing() {
   if (side == LEFT) {
     chassis.turnToPoint(-31, 48, {.forwards = false, .voltMin = 20, .exitRange = 2}).waitUntilDone();
   } else {
-    chassis.turnToPoint(-32, 48, {.forwards = false, .voltMin = 20, .exitRange = 2}).waitUntilDone();
+    chassis.turnToPoint(-31, 48, {.forwards = false, .voltMin = 20, .exitRange = 2}).waitUntilDone();
   }
-  pros::delay(200);
+  // pros::delay(200);
   chassis.moveDistance(-12, {.forwards = false, .voltMin = 127, .exitRange = 2}).waitUntilDone();
   chassis.move(-127);
   pros::delay(300);
@@ -46,7 +46,7 @@ void auton::four_wing() {
   } else {
     chassis.move(-127, 0);
   }
-  pros::delay(250);
+  pros::delay(325);
   loaderPiston.setValue(false);
 
   // score

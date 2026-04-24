@@ -52,9 +52,9 @@ void auton::six_wing() {
 
   // turn to goal
   if (side == LEFT) {
-    chassis.turnToPoint(-33.75, 48, {.forwards = false, .voltMin = 20, .exitRange = 2}).waitUntilDone();
+    chassis.turnToPoint(-31, 48, {.forwards = false, .voltMin = 20, .exitRange = 2}).waitUntilDone();
   } else {
-    chassis.turnToPoint(-33.75, 48, {.forwards = false, .voltMin = 20, .exitRange = 2}).waitUntilDone();
+    chassis.turnToPoint(-31.75, 48, {.forwards = false, .voltMin = 20, .exitRange = 2}).waitUntilDone();
   }
   chassis.moveDistance(-12, {.forwards = false, .voltMin = 127, .exitRange = 2}).waitUntilDone();
   chassis.move(-127);
@@ -64,14 +64,14 @@ void auton::six_wing() {
   } else {
     chassis.move(-127, 0);
   }
-  pros::delay(325);
+  pros::delay(375);
   loaderPiston.setValue(false);
 
   // score
   chassis.move(-15);
   pros::delay(100);
-  scorer.score(85);
-  pros::delay(600);
+  scorer.score(100);
+  pros::delay(700);
   loaderPiston.setValue(false);
 
   if (wingConfig == ENABLED) {
@@ -88,7 +88,7 @@ void auton::six_wing() {
     } else {
       chassis.turnToHeading(210, {.voltMin = 40, .exitRange = 5}).waitUntilDone();
       chassis.move(40);
-      pros::delay(125);
+      pros::delay(150);
       chassis.move(0);
       pros::delay(50);
       chassis.turnToHeading(270, {.forwards = false, .voltMin = 15, .exitRange = 4}).waitUntilDone();
