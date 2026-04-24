@@ -59,17 +59,17 @@ void auton::seven_counter() {
   chassis.moveDistance(4.25, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
 
   chassis.turnToHeading(265, {.voltMin = 20, .exitRange = 1}).waitUntilDone();
-  chassis.moveDistance(-4.75, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  pros::delay(650);
+  chassis.moveDistance(-5.25, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  pros::delay(600);
   wingPiston.setValue(false);
-  pros::delay(100);
-  chassis.moveDistance(17, {.voltMin = 15, .exitRange = 2}).waitUntilDone();
+  pros::delay(50);
+  chassis.moveDistance(17, {.voltMin = 15, .exitRange = 1}).waitUntilDone();
   wingPiston.setValue(true);
 
-  chassis.turnToPoint(-37, 46.5, {.voltMin = 15, .exitRange = 2}).waitUntilDone();
-  chassis.moveToPoint(-37, 46.5, {.voltMin = 15, .exitRange = 1}).waitUntilDone();
+  chassis.turnToPoint(-37, 46.5, {.voltMin = 15, .exitRange = 5}).waitUntilDone();
+  chassis.moveToPoint(-37, 46.5, {.voltMin = 15, .exitRange = 2}).waitUntilDone();
   pros::delay(50);
-  chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(270, {.voltMin = 10, .exitRange = 2}).waitUntilDone();
 
   // drive back to goal
   chassis.move(-80);
@@ -97,27 +97,27 @@ void auton::seven_counter() {
   pros::delay(500);
   chassis.move(15);
   if (side == RIGHT) {
-    pros::delay(200);
+    pros::delay(150);
   } else {
     pros::delay(150);
   }
 
   if (side == RIGHT) {
     // move to middle
-    chassis.moveDistance(-8, {.forwards = false, .voltMin = 10, .exitRange = 2}).waitUntilDone();
+    chassis.moveDistance(-8, {.forwards = false, .voltMin = 20, .exitRange = 2}).waitUntilDone();
     scorer.setIntakeDirection(INTAKE);
     loaderPiston.setValue(false);
 
     // score 4 blocks in middle goal
-    chassis.turnToPoint(-11.25, 14, {.exitRange = 2}).waitUntilDone();
+    chassis.turnToPoint(-11.25, 14, {.voltMin = 10, .exitRange = 2}).waitUntilDone();
     chassis.moveToPoint(-12.25, 14, {.voltMin = 40, .exitRange = 3}).waitUntilDone();
-    chassis.move(20);
-    pros::delay(200);
+    chassis.move(40);
+    pros::delay(100);
     scorer.setIntakeVoltage(60);
     scorer.setIntakeDirection(OUTTAKE);
     chassis.moveDistance(-2, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
     scorer.setIntakeVoltage(70);
-    pros::delay(900);
+    pros::delay(500);
 
     // wait until almost end of auton
     while ((overallStopwatch.get() / 1000.0) < 15) {
