@@ -107,7 +107,7 @@ void auton::six_three() {
     scorer.setIntakeVoltage(60);
     scorer.setIntakeDirection(OUTTAKE);
     chassis.moveDistance(-2, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-    scorer.setIntakeVoltage(70);
+    scorer.setIntakeVoltage(127);
     pros::delay(900);
 
     if (wingConfig == ENABLED) {

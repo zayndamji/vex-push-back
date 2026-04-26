@@ -163,7 +163,7 @@ void auton::four_three_counter() {
       scorer.setIntakeVoltage(60);
       scorer.setIntakeDirection(OUTTAKE);
       chassis.moveDistance(-2, {.forwards = false, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-      scorer.setIntakeVoltage(70);
+      scorer.setIntakeVoltage(127);
       pros::delay(900);
     }
   }
