@@ -23,6 +23,8 @@ extern barc::Chassis chassis;
 extern barc::PID curvePID;
 extern barc::PID swingPID;
 
+void printPIDs();
+
 extern barc::Odometry twoWheelOdometry;
 
 extern pros::Rotation horizontal;

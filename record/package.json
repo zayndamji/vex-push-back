@@ -1,0 +1,10 @@
+{
+  "name": "record",
+  "private": true,
+  "description": "Records an auton run and posts it to Slack",
+  "dependencies": {
+    "@nut-tree/nut-js": "npm:@nut-tree-fork/nut-js@^4.2.6",
+    "@slack/web-api": "^7.19.0",
+    "dotenv": "^16.6.1"
+  }
+}

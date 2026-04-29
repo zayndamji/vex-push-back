@@ -1,4 +1,5 @@
 #include "barc/test.hpp"
+#include "barc/distanceReset.hpp"
 #include "config.hpp"
 #include "pros/misc.hpp"
 #include <cmath>
@@ -124,4 +125,72 @@ void barc::test::pistonTest(Piston &piston, pros::Controller &controller, int nu
       pros::delay(delayTime);
     }
   }
+}
+
+void barc::test::curve(Chassis &chassis, Odometry &odometry) {
+  chassis.moveToPoint(-12, 24, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  pros::delay(1000);
+  odometry.printPose();
+  chassis.moveToPoint(0, 48, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  pros::delay(1000);
+  odometry.printPose();
+}
+
+void barc::test::curveAroundField(Chassis &chassis) {
+  chassis.moveToPoint(0, 60, {.voltMax = 100, .voltMin = 10, .exitRange = 4}).waitUntilDone();
+  chassis.moveToPoint(-36, 76, {.voltMax = 100, .voltMin = 10, .exitRange = 4}).waitUntilDone();
+  chassis.moveToPoint(-60, 60, {.voltMax = 100, .voltMin = 10, .exitRange = 4}).waitUntilDone();
+  chassis.moveToPoint(-36, 36, {.voltMax = 100, .voltMin = 10, .exitRange = 4}).waitUntilDone();
+  chassis.moveToPoint(0, 60, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+  chassis.turnToHeading(0).waitUntilDone();
+}
+
+void barc::test::distanceReset(Odometry &odometry, pros::Distance &distance) {
+  odometry.setPose({-30, 48, 270}, false);
+  distanceResetRight(odometry, distance);
+}
+
+void barc::test::exitRange(Chassis &chassis) {
+  chassis.moveToPoint(0, 24, {.voltMin = 40, .exitRange = 16}).waitUntilDone();
+  chassis.moveToPoint(0, 24, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
+}
+
+void barc::test::longMovement(Chassis &chassis, Odometry &odometry) {
+  chassis.moveToPoint(-24, 72).waitUntilDone();
+  pros::delay(1000);
+  Pose pose = odometry.getPose();
+  printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+  chassis.moveToPoint(0, -24, {.forwards = false}).waitUntilDone();
+  pros::delay(1000);
+  pose = odometry.getPose();
+  printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+  chassis.moveToPoint(0, 0).waitUntilDone();
+  pros::delay(1000);
+  pose = odometry.getPose();
+  printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+}
+
+void barc::test::driveDistance(Chassis &chassis, Odometry &odometry) {
+  chassis.turnToHeading(50).waitUntilDone();
+  chassis.moveDistance(24).waitUntilDone();
+  pros::delay(1000);
+  Pose pose = odometry.getPose();
+  printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+  chassis.turnToHeading(250).waitUntilDone();
+  chassis.moveDistance(24).waitUntilDone();
+  pros::delay(1000);
+  pose = odometry.getPose();
+  printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
+}
+
+void barc::test::swingToHeading(Chassis &chassis) {
+  chassis
+      .swingToHeading(180, {.voltMin = 10,
+                            .exitRange = 1,
+                            .lockedSide = barc::DriveSide::RIGHT,
+                            .direction = barc::AngularDirection::CW_CLOCKWISE})
+      .waitUntilDone();
+
+  chassis.turnToHeading(180, {.voltMin = 10, .exitRange = 1, .direction = barc::AngularDirection::CW_CLOCKWISE})
+      .waitUntilDone();
 }

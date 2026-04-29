@@ -97,6 +97,20 @@ DynamicPID angularPID_180{.pid = PID{1.6, 0, 10.4}, .minThreshold = 140, .maxThr
 PID curvePID{5.0, 0, 10};
 PID swingPID{3.0, 0, 10};
 
+void printPIDs() {
+  logMessage(DEBUG, "Lateral PID 2ft: %s\n", lateralPID_2ft.pid.toString().c_str());
+  logMessage(DEBUG, "Lateral PID 4ft: %s\n", lateralPID_4ft.pid.toString().c_str());
+  logMessage(DEBUG, "Angular PID 15: %s\n", angularPID_15.pid.toString().c_str());
+  logMessage(DEBUG, "Angular PID 30: %s\n", angularPID_30.pid.toString().c_str());
+  logMessage(DEBUG, "Angular PID 45: %s\n", angularPID_45.pid.toString().c_str());
+  logMessage(DEBUG, "Angular PID 60: %s\n", angularPID_60.pid.toString().c_str());
+  logMessage(DEBUG, "Angular PID 90: %s\n", angularPID_90.pid.toString().c_str());
+  logMessage(DEBUG, "Angular PID 120: %s\n", angularPID_120.pid.toString().c_str());
+  logMessage(DEBUG, "Angular PID 180: %s\n", angularPID_180.pid.toString().c_str());
+  logMessage(DEBUG, "Curve PID: %s\n", curvePID.toString().c_str());
+  logMessage(DEBUG, "Swing PID: %s\n", swingPID.toString().c_str());
+}
+
 // when to exit in turning movements
 
 // 1 200, 3 500

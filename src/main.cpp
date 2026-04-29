@@ -1,6 +1,5 @@
 #include "main.h"
 #include "barc/chassis.hpp"
-#include "barc/distanceReset.hpp"
 #include "barc/log.hpp"
 #include "barc/scorer.hpp"
 #include "barc/test.hpp"
@@ -40,14 +39,8 @@ void initialize() {
 
   lvgl_screen_init();
 
-  // chassis.getOdometry().setPose({-30, 48, 270}, false);
-
   // print PIDs for debugging
-  // logMessage(DEBUG, "Lateral PID: %s\n", lateralPID.pid.toString().c_str());
-  // logMessage(DEBUG, "Angular PID Short: %s\n", angularPIDShort.pid.toString().c_str());
-  // logMessage(DEBUG, "Angular PID Long: %s\n", angularPIDLong.pid.toString().c_str());
-  // logMessage(DEBUG, "Curve PID: %s\n", curvePID.toString().c_str());
-  // logMessage(DEBUG, "Swing PID: %s\n", swingPID.toString().c_str());
+  // printPIDs();
 }
 
 /**
@@ -122,98 +115,18 @@ void autonomous() {
   scorer.setHoodOverrideEnabled(false);
   scorer.setArmPositionHoldEnabled(false);
 
-  // testing curve
-  // chassis.moveToPoint(-12, 24, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  // pros::delay(1000);
-  // chassis.getOdometry().printPose();
-  // chassis.moveToPoint(0, 48, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  // pros::delay(1000);
-  // chassis.getOdometry().printPose();
-  // return;
-
-  // testing curve around field
-  // chassis.moveToPoint(0, 60, {.voltMax = 100, .voltMin = 10, .exitRange = 4}).waitUntilDone();
-  // chassis.moveToPoint(-36, 76, {.voltMax = 100, .voltMin = 10, .exitRange = 4}).waitUntilDone();
-  // chassis.moveToPoint(-60, 60, {.voltMax = 100, .voltMin = 10, .exitRange = 4}).waitUntilDone();
-  // chassis.moveToPoint(-36, 36, {.voltMax = 100, .voltMin = 10, .exitRange = 4}).waitUntilDone();
-  // chassis.moveToPoint(0, 60, {.voltMax = 100, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-  // chassis.turnToHeading(0).waitUntilDone();
-  // return;
-
-  // testing distance reset
-  // chassis.getOdometry().setPose({-30, 48, 270}, false);
-  // distanceResetRight(chassis.getOdometry(), rightDistance);
-  // return;
-
-  // printf("%d\n", overallStopwatch.get());
-  // scorer.score();
-  // return;
-
   // testing functions (un-comment functions to test various autonomous functions)
   // test::driveSquare(chassis, chassis.getOdometry(), 96);
   // test::driveForward(chassis, chassis.getOdometry(), 36, 2, false);
   // test::turnToHeading(chassis, chassis.getOdometry());
+  // test::curve(chassis, chassis.getOdometry());
+  // test::curveAroundField(chassis);
+  // test::distanceReset(chassis.getOdometry(), rightDistance);
+  // test::exitRange(chassis);
+  // test::longMovement(chassis, chassis.getOdometry());
+  // test::driveDistance(chassis, chassis.getOdometry());
+  // test::swingToHeading(chassis);
   // return;
-
-  // testing exit
-  // chassis.moveToPoint(0, 24, {.voltMin = 40, .exitRange = 16}).waitUntilDone();
-  // chassis.moveToPoint(0, 24, {.voltMax = 40, .voltMin = 10, .exitRange = 1}).waitUntilDone();
-
-  // return;
-
-  // testing long movement
-  // chassis.moveToPoint(-24, 72).waitUntilDone();
-  // pros::delay(1000);
-  // Pose pose = chassis.getOdometry().getPose();
-  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  // chassis.moveToPoint(0, -24, {.forwards = false}).waitUntilDone();
-  // pros::delay(1000);
-  // pose = chassis.getOdometry().getPose();
-  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  // chassis.moveToPoint(0, 0).waitUntilDone();
-  // pros::delay(1000);
-  // pose = chassis.getOdometry().getPose();
-  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-
-  // testing drive distance movements
-  // chassis.turnToHeading(50).waitUntilDone();
-  // chassis.moveDistance({.distance = 24}).waitUntilDone();
-  // pros::delay(1000);
-  // Pose pose = chassis.getOdometry().getPose();
-  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-  // chassis.turnToHeading(250).waitUntilDone();
-  // chassis.moveDistance({.distance = 24}).waitUntilDone();
-  // pros::delay(1000);
-  // pose = chassis.getOdometry().getPose();
-  // printf("%f, %f, %f\n", pose.x, pose.y, pose.theta);
-
-  // return;
-
-  // scorer.setState(barc::SCORING_NEUTRAL);
-  // pros::delay(700);
-  // chassis.move(-127);
-  // pros::delay(400);
-  // chassis.move(-60);
-  // while (fabs(imu.get_roll()) < 16) {
-  //   pros::delay(10);
-  // }
-  // scorer.setState(barc::IDLE_DOWN);
-  // pros::delay(200);
-  // chassis.move(127);
-  // pros::delay(150);
-  // chassis.move(0);
-
-  // return;
-
-  // chassis
-  //     .swingToHeading(180, {.voltMin = 10,
-  //                           .exitRange = 1,
-  //                           .lockedSide = barc::DriveSide::RIGHT,
-  //                           .direction = barc::AngularDirection::CW_CLOCKWISE})
-  //     .waitUntilDone();
-
-  // chassis.turnToHeading(180, {.voltMin = 10, .exitRange = 1, .direction = barc::AngularDirection::CW_CLOCKWISE})
-  //     .waitUntilDone();
 
   if (autonType == SIX_WING) {
     auton::six_wing();

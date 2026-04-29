@@ -6,7 +6,7 @@ const rl = readline.createInterface({
 });
 
 async function main() {
-  await ;
+  await requestInput('Press enter to continue...');
   rl.close();
 } main();
 

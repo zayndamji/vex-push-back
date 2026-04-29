@@ -21,3 +21,4 @@ temp.errors
 
 # NodeJS
 .env
+node_modules/
